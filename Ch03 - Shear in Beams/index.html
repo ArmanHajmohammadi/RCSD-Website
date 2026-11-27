@@ -614,15 +614,13 @@ details.sol summary { cursor: pointer; font-weight: 600; }
       <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn" id="lab-reset" type="button">Reset defaults</button><button class="btn" id="lab-ex" type="button">Load worked example</button></div>
     </aside>
     <div class="stack">
-      <section class="card" aria-label="Factored shear diagram">
-        <div class="chart-head"><div><h2>Factored shear V<sub>u</sub>(x) and design strengths</h2>
+      <section class="card" aria-label="Factored shear diagram and stirrup layout">
+        <div class="chart-head"><div><h2>Shear diagram and stirrup layout</h2>
+          <p class="sub" style="margin:0 0 4px">The beam below the diagram shares its x-axis, so each stirrup sits directly under the shear it resists.</p>
           <div class="legend"><span><i style="border-color:var(--text)"></i>V<sub>u</sub></span><span><i style="border-color:var(--ok)"></i>φ(V<sub>c</sub>+V<sub>s</sub>) provided</span><span><i style="border-color:var(--primary);border-top-style:dashed"></i>φV<sub>c</sub>; no-stirrup limit 0.083φλ√f'c b<sub>w</sub>d</span><span><i style="border-color:var(--bad);border-top-style:dotted"></i>Section limit φ(V<sub>c</sub>+0.66√f'c b<sub>w</sub>d)</span></div></div></div>
         <div class="svgbox"><svg id="lab-chart" viewBox="0 0 760 330" role="img" aria-label="Shear force diagram with design strength lines"></svg><div class="tip" id="lab-tip"></div></div>
+        <div class="svgbox"><svg id="lab-elev" viewBox="0 0 760 150" role="img" aria-label="Beam elevation with stirrups, aligned with the shear diagram"></svg><div class="celebrate" id="lab-confetti"></div></div>
         <div class="legend" style="margin-top:4px"><span><span class="zone-key" style="background:color-mix(in srgb,var(--bad) 18%,transparent)"></span>Computed stirrups (V<sub>u</sub> &gt; φV<sub>c</sub>)</span><span><span class="zone-key" style="background:color-mix(in srgb,var(--accent) 22%,transparent)"></span>Minimum stirrups A<sub>v,min</sub></span><span><span class="zone-key" style="background:var(--surface-2);border:1px solid var(--border)"></span>No shear steel required</span></div>
-      </section>
-      <section class="card" aria-label="Beam elevation with stirrups">
-        <div class="chart-head"><div><h2>Elevation: stirrups at their real spacing</h2><p class="sub" style="margin:0" id="lab-elev-sub">Drawn to scale horizontally.</p></div></div>
-        <div class="svgbox"><svg id="lab-elev" viewBox="0 0 760 170" role="img" aria-label="Beam elevation with stirrups"></svg><div class="celebrate" id="lab-confetti"></div></div>
         <div class="layout-str" id="lab-layout" style="margin-top:8px"></div>
         <div class="explain" id="lab-explain" style="margin-top:10px" aria-live="polite"></div>
       </section>
@@ -1895,29 +1893,36 @@ const lab = (function labModule() {
   // ---------------- elevation ----------------
   let EL = null;
   function drawElev() {
+    // The elevation shares the shear chart's x-axis: same width, same left/right margins,
+    // so every stirrup sits directly under the point of the V diagram it serves.
     const r = R, box = elevSvg.parentElement.getBoundingClientRect();
-    const W = Math.max(320, box.width || 760), pad = W < 520 ? 16 : 30;
-    const kx = (W - 2 * pad) / (r.ln * 1e3), ky = Math.min(kx, 110 / r.p.h), hp = r.p.h * ky, oy = 30, H = Math.round(oy + hp + 52);
+    const W = CH ? CH.W : Math.max(320, box.width || 760);
+    const L0 = CH ? CH.l : 58, R0 = W - (CH ? CH.rr : 14);
+    const kx = (R0 - L0) / (r.ln * 1e3), ky = Math.min(kx, 100 / r.p.h), hp = r.p.h * ky, oy = 22, H = Math.round(oy + hp + 40);
     elevSvg.setAttribute('viewBox', `0 0 ${W} ${H}`); elevSvg.style.height = H + 'px';
-    const X = xmm => pad + xmm * kx;
-    EL = { X, kx, pad, W };
-    let o = `<rect x="${pad}" y="${oy}" width="${W - 2 * pad}" height="${hp}" style="fill:var(--surface-2);stroke:var(--text-muted);stroke-width:1.2"/>`;
-    o += `<line x1="${pad + 3}" x2="${W - pad - 3}" y1="${oy + hp - 40 * ky - 4}" y2="${oy + hp - 40 * ky - 4}" style="stroke:var(--text-muted);stroke-width:3;opacity:.7"/>`;
-    o += `<line x1="${pad + 3}" x2="${W - pad - 3}" y1="${oy + 40 * ky + 3}" y2="${oy + 40 * ky + 3}" style="stroke:var(--text-muted);stroke-width:1.6;opacity:.6"/>`;
-    o += `<path d="M${pad},${oy + hp} l-9,14 h18 z M${W - pad},${oy + hp} l-9,14 h18 z" style="fill:var(--surface);stroke:var(--text-muted)"/>`;
+    const X = xmm => L0 + xmm * kx;
+    EL = { X, kx, L0, R0, W };
+    let o = '';
+    // zone boundaries carried down from the chart
+    [[r.x2, 'x₂'], [r.x1, 'x₁']].forEach(([x, lb]) => { if (x > 0 && x < r.half) [x, r.ln - x].forEach(xx => (o += `<line x1="${X(xx * 1e3)}" x2="${X(xx * 1e3)}" y1="0" y2="${oy + hp + 6}" style="stroke:var(--text);stroke-dasharray:2 3;opacity:.35"/>`)); });
+    const narrow = W < 560;
+    o += `<text x="${L0}" y="${oy - 8}" style="font-size:10.5px;fill:var(--text);font-weight:600">${narrow ? 'Elevation' : 'Elevation · stirrups at real spacing'}</text>`;
+    o += `<rect x="${L0}" y="${oy}" width="${R0 - L0}" height="${hp}" style="fill:var(--surface-2);stroke:var(--text-muted);stroke-width:1.2"/>`;
+    o += `<line x1="${L0 + 3}" x2="${R0 - 3}" y1="${oy + hp - 40 * ky - 4}" y2="${oy + hp - 40 * ky - 4}" style="stroke:var(--text-muted);stroke-width:3;opacity:.7"/>`;
+    o += `<line x1="${L0 + 3}" x2="${R0 - 3}" y1="${oy + 40 * ky + 3}" y2="${oy + 40 * ky + 3}" style="stroke:var(--text-muted);stroke-width:1.6;opacity:.6"/>`;
+    o += `<path d="M${L0},${oy + hp} l-8,12 h16 z M${R0},${oy + hp} l-8,12 h16 z" style="fill:var(--surface);stroke:var(--text-muted)"/>`;
     const all = []; r.pos.forEach(p => { all.push(p); if (Math.abs(p - r.half * 1e3) > 1e-6) all.push(r.ln * 1e3 - p); });
-    all.sort((a, b) => a - b).forEach((p, i) => {
+    all.sort((a, b) => a - b).forEach(p => {
       const xh = Math.min(p, r.ln * 1e3 - p) / 1e3, z = r.at(xh).zone;
-      o += `<line x1="${X(p)}" x2="${X(p)}" y1="${oy + 4}" y2="${oy + hp - 4}" style="stroke:${z === 'none' ? 'var(--text-muted)' : ZCOL[z]};stroke-width:${Math.max(1.4, Math.min(3, 1.2 + st.db / 8))};opacity:.9"/>`;
+      o += `<line x1="${X(p)}" x2="${X(p)}" y1="${oy + 3}" y2="${oy + hp - 3}" style="stroke:${z === 'none' ? 'var(--text-muted)' : ZCOL[z]};stroke-width:${Math.max(1.4, Math.min(3, 1.2 + st.db / 8))};opacity:.9"/>`;
     });
-    if (r.xc > 0) o += `<line x1="${X(r.xc * 1e3)}" x2="${X(r.xc * 1e3)}" y1="${oy - 8}" y2="${oy + hp + 8}" style="stroke:var(--text);stroke-dasharray:2 3;opacity:.6"/><text x="${X(r.xc * 1e3) + 3}" y="${oy - 10}" style="font-size:10.5px">d</text>`;
+    if (r.xc > 0) o += `<line x1="${X(r.xc * 1e3)}" x2="${X(r.xc * 1e3)}" y1="${oy - 4}" y2="${oy + hp + 6}" style="stroke:var(--text);stroke-dasharray:2 3;opacity:.6"/>`;
     // group dimensions (left half)
-    let y = oy + hp + 30; const gp = r.groups;
-    gp.forEach(g => { const a = X(g.a * 1e3), b = X(Math.min(g.b, r.half) * 1e3); if (b - a > 26) o += `<line x1="${a}" x2="${b}" y1="${y - 10}" y2="${y - 10}" style="stroke:var(--text-muted)"/><line x1="${a}" x2="${a}" y1="${y - 14}" y2="${y - 6}" style="stroke:var(--text-muted)"/><text x="${(a + b) / 2}" y="${y + 4}" text-anchor="middle" style="font-size:10.5px;fill:var(--text)">s = ${g.s}</text>`; });
-    o += `<text x="${W - pad}" y="${oy - 10}" text-anchor="end" style="font-size:10.5px">ℓ<tspan baseline-shift="sub" font-size="8">n</tspan> = ${fmt(r.ln, 2)} m · h = ${r.p.h} mm</text>`;
+    const y = oy + hp + 26;
+    r.groups.forEach(g => { const a = X(g.a * 1e3), b = X(Math.min(g.b, r.half) * 1e3); if (b - a > 26) o += `<line x1="${a}" x2="${b}" y1="${y - 8}" y2="${y - 8}" style="stroke:var(--text-muted)"/><line x1="${a}" x2="${a}" y1="${y - 12}" y2="${y - 4}" style="stroke:var(--text-muted)"/><text x="${(a + b) / 2}" y="${y + 6}" text-anchor="middle" style="font-size:10.5px;fill:var(--text)">s = ${g.s}</text>`; });
+    o += `<text x="${R0}" y="${oy - 8}" text-anchor="end" style="font-size:10.5px">${narrow ? '' : `ℓ<tspan baseline-shift="sub" font-size="8">n</tspan> = ${fmt(r.ln, 2)} m · h = ${r.p.h} mm · `}${Math.abs(ky - kx) < 1e-9 ? 'to scale' : `vertical ×${fmt(ky / kx, 1)}`}</text>`;
     o += `<g id="elev-hover"></g>`;
     elevSvg.innerHTML = o;
-    $('lab-elev-sub').textContent = Math.abs(ky - kx) < 1e-9 ? 'Drawn to scale. Colours follow the zone each stirrup sits in.' : `Horizontal to scale; vertical scale ×${fmt(ky / kx, 2)} so the beam stays visible. Colours follow the zone.`;
   }
   // ---------------- hover explanation ----------------
   function explain(xm) {
@@ -1942,7 +1947,7 @@ const lab = (function labModule() {
     svg.addEventListener('pointermove', move); svg.addEventListener('pointerdown', move);
   };
   hoverFrom(chartSvg, px => (px - CH.l) / (CH.W - CH.l - CH.rr) * R.ln);
-  hoverFrom(elevSvg, px => (px - EL.pad) / (EL.W - 2 * EL.pad) * R.ln);
+  hoverFrom(elevSvg, px => (px - EL.L0) / (EL.R0 - EL.L0) * R.ln);
   chartSvg.tabIndex = 0; chartSvg.addEventListener('keydown', e => { const d = { ArrowLeft: -0.05, ArrowRight: 0.05 }[e.key]; if (d == null) return; e.preventDefault(); ui.hx = clamp((ui.hx ?? R.xc) + d * R.ln / 6, 0, R.ln); explain(ui.hx); });
 
   // ---------------- derived, warnings, result ----------------
