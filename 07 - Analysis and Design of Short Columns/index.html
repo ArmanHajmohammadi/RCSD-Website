@@ -412,12 +412,12 @@ table.steel td { font-family: var(--font-mono); }
   <!-- ============ EQUATIONS ============ -->
   <section class="card" style="margin-top: var(--gap);" aria-label="Governing equations">
     <h2>Governing equations</h2>
-    <p class="sub">Course notation (RCSD notes, Ch. 7, PDF pp. 67–70 and 79–80); code provisions per ACI CODE-318-25. Depths d<sub>i</sub> are measured from the extreme compression fibre; steel strain and stress are positive in compression.</p>
+    <p class="sub">Code provisions per ACI CODE-318-25. Depths d<sub>i</sub> are measured from the extreme compression fibre; steel strain and stress are positive in compression.</p>
     <div class="eq-grid" id="eq-host"></div>
     <ul class="notes">
       <li>Moments are taken about mid-depth h/2. Reinforcement here is always symmetric, so mid-depth is also the plastic centroid.</li>
       <li>Steel is elastic–perfectly plastic. Bars inside the stress block (d<sub>i</sub> &lt; a) deduct the displaced concrete, 0.85f'c.</li>
-      <li>ε<sub>ty</sub> = f<sub>y</sub>/E<sub>s</sub> with E<sub>s</sub> = 200 000 MPa (ACI 318-25 21.2.2.1, 20.2.2.2). Tension-controlled sections have ε<sub>t</sub> ≥ ε<sub>ty</sub> + 0.003 (Table 21.2.2); older texts, including the notes, use 0.005.</li>
+      <li>ε<sub>ty</sub> = f<sub>y</sub>/E<sub>s</sub> with E<sub>s</sub> = 200 000 MPa (ACI 318-25 21.2.2.1, 20.2.2.2). Tension-controlled sections have ε<sub>t</sub> ≥ ε<sub>ty</sub> + 0.003 (Table 21.2.2).</li>
       <li>Between 0.1f'<sub>c</sub>A<sub>g</sub> and P<sub>n,bal</sub>, φ is also capped by linear interpolation between 0.90 and the compression-controlled φ (ACI 318-25 21.2.2.3, new in the 2025 code). f<sub>y</sub> is limited to 550 MPa (22.4.2.1).</li>
       <li>The spiral option changes only φ and the axial cap. It assumes a code-compliant spiral (ρ<sub>s</sub> ≥ 0.45(A<sub>g</sub>/A<sub>ch</sub> − 1)f'c/f<sub>yt</sub>), with f<sub>yt</sub> ≤ 690 MPa (ACI 318-25 25.7.3.3), which is unusual for rectangular sections.</li>
       <li>Short-column capacity only: no slenderness effects, no biaxial bending. Use for learning; check designs by hand.</li>
@@ -628,7 +628,7 @@ function pinCurve() {
   $('btnUnpin').hidden = false; $('lgGhost').hidden = false; renderChart();
 }
 
-/* Derived properties and detailing checks (ACI 318-25 10.6.1.1, 25.2.3, 25.7.2.2, 25.7.3.2; notes p. 74–75) */
+/* Derived properties and detailing checks (ACI 318-25 10.6.1.1, 25.2.3, 25.7.2.2, 25.7.3.2) */
 function renderDerived() {
   const { p, g, Ag, ey } = state.res, rho = g.Ast / Ag;
   const sFace = p.nFace > 1 ? (p.b - 2 * (p.cover + p.ds) - p.nFace * p.db) / (p.nFace - 1) : Infinity;
@@ -642,7 +642,7 @@ function renderDerived() {
   const w = [];
   if (rho < 0.01) w.push(`ρ<sub>t</sub> = ${fmt(rho * 100, 2)}% is below the 1% minimum (ACI 318-25 10.6.1.1).`);
   if (rho > 0.08) w.push(`ρ<sub>t</sub> = ${fmt(rho * 100, 2)}% exceeds the 8% maximum (ACI 318-25 10.6.1.1).`);
-  else if (rho > 0.04) w.push(`ρ<sub>t</sub> above 4%: allowed, but the notes advise against it (congestion, honeycombing).`);
+  else if (rho > 0.04) w.push(`ρ<sub>t</sub> above 4%: allowed by the code, but hard to place and compact (congestion, honeycombing).`);
   if (Math.min(sFace, sSide) < sMin) w.push(`Clear bar spacing ${fmt(Math.min(sFace, sSide), 0)} mm is less than max(40 mm, 1.5d<sub>b</sub>) = ${fmt(sMin, 0)} mm (ACI 318-25 25.2.3; also check (4/3)d<sub>agg</sub>).`);
   if (!p.spiral && p.ds < (p.db >= 36 ? 12.7 : 9.5)) w.push(`Tie bar ${p.ds} mm is too small: ties must be at least ${p.db >= 36 ? 'No. 13 (12.7 mm) for longitudinal bars of 36 mm or larger' : 'No. 10 (9.5 mm) for longitudinal bars up to No. 32'} (ACI 318-25 25.7.2.2).`);
   if (p.spiral && p.ds < 10) w.push(`Spiral bar ${p.ds} mm is below the 10 mm minimum (ACI 318-25 25.7.3.2).`);

@@ -48,16 +48,13 @@ Rules:
 - **Citations of other documents keep their own numbers**: Nilson chapters, sections, equations and
   figures ("Nilson Ch. 5", "§5.3b", "Eq. 5.21"), ACI chapters and sections ("ACI 318-25 Chapter 23",
   "9.9.1.1"), and page numbers ("p. 26").
-- The RCSD course notes are cited with the course chapter number from this table and the PDF page,
-  for example "RCSD notes, Ch. 7, PDF pp. 67–70".
 - Section and tab numbers inside a chapter page (01–10) are not chapter numbers.
 
 ## Code basis
 
 Every chapter follows **ACI CODE-318-25** (SI units). Cite clauses, tables and equations by their 318-25
 numbers (for example "Table 21.2.2", "22.4.2.1"), and set each chapter's `code` field in `CHAPTERS` to
-`'ACI 318-25'`. Where the RCSD course notes follow an older rule (for example the 0.005 tension-controlled
-strain limit), the page uses the 318-25 rule and says how it differs from the notes.
+`'ACI 318-25'`.
 
 ## Adding or publishing a chapter
 

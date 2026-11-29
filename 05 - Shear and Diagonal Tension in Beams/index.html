@@ -684,18 +684,6 @@ details.sol summary { cursor: pointer; font-weight: 600; }
         <div class="ctrl-row" id="lab-eqs" style="margin-top:8px"></div>
         <p class="mini" style="margin:10px 0 0"><b>Note on the SI edition.</b> The ACI 318M-25 PDF prints 9.6.3.1 as "V<sub>u</sub> &gt; ϕλ√f'c b<sub>w</sub>d", which is the inch-pound coefficient (√f'c in psi). Because 1√psi = 0.083√MPa, the SI threshold is 0.083ϕλ√f'c b<sub>w</sub>d, the same 0.083 that 22.5.5.1.1 uses as the lower bound on V<sub>c</sub>. The lab uses 0.083. The same PDF prints f<sub>r</sub> = 0.062λ√f'c in 19.2.3.1; section 03 uses the correct SI value, 0.62λ√f'c (7.5√f'c psi).</p>
       </details>
-      <details class="sol"><summary>What changed from the course notes (ACI 318-25 values are used everywhere on this page)</summary>
-        <div class="tbl-wrap"><table class="dt" style="margin-top:8px"><thead><tr><th>Item</th><th>Course notes</th><th>ACI 318-25</th></tr></thead><tbody>
-          <tr><td>V<sub>c</sub> with stirrups</td><td>λ√f'c b<sub>w</sub>d/6</td><td>max(0.17λ√f'c, 0.66λρ<sub>w</sub><sup>1/3</sup>√f'c) b<sub>w</sub>d</td></tr>
-          <tr><td>V<sub>c</sub> without stirrups</td><td>same as above</td><td>0.66λ<sub>s</sub>λρ<sub>w</sub><sup>1/3</sup>√f'c b<sub>w</sub>d (size effect)</td></tr>
-          <tr><td>No stirrups needed if</td><td>V<sub>u</sub> ≤ 0.5φV<sub>c</sub></td><td>V<sub>u</sub> ≤ 0.083φλ√f'c b<sub>w</sub>d (and ≤ φV<sub>c</sub>)</td></tr>
-          <tr><td>Section limit</td><td>V<sub>s</sub> ≤ ⅔√f'c b<sub>w</sub>d (5φV<sub>c</sub>)</td><td>V<sub>u</sub> ≤ φ(V<sub>c</sub> + 0.66√f'c b<sub>w</sub>d)</td></tr>
-          <tr><td>A<sub>v,min</sub>/s</td><td>max(√f'c/16, 1/3)·b<sub>w</sub>/f<sub>y</sub></td><td>max(0.062√f'c, 0.35)·b<sub>w</sub>/f<sub>yt</sub></td></tr>
-          <tr><td>s<sub>max</sub> switch</td><td>V<sub>s</sub> &lt; ⅓√f'c b<sub>w</sub>d</td><td>V<sub>s</sub> ≤ 0.33√f'c b<sub>w</sub>d; also leg spacing across the width</td></tr>
-          <tr><td>√f'c ≤ 8.3 MPa</td><td>stated for punching and development (pp. 36, 138)</td><td>for V<sub>c</sub>; may be exceeded where A<sub>v</sub> ≥ A<sub>v,min</sub></td></tr>
-        </tbody></table></div>
-        <p class="mini">Unchanged: φ = 0.75, w<sub>u</sub> = max(1.4D, 1.2D + 1.6L), V<sub>s</sub> = A<sub>v</sub>f<sub>yt</sub>d/s, critical section at d, f<sub>yt</sub> ≤ 420 MPa.</p>
-      </details>
     </div>
   </div>
 </section>
@@ -797,7 +785,7 @@ const fmt = (x, d = 0) => (Number.isFinite(x) ? x.toLocaleString('en-US', { mini
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 const smooth = t => t * t * (3 - 2 * t);
-const floor10 = s => Math.floor(s / 10 + 1e-9) * 10;              // spacing rounded DOWN to 10 mm (course notes p. 26)
+const floor10 = s => Math.floor(s / 10 + 1e-9) * 10;              // spacing rounded DOWN to 10 mm
 const cssVar = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -849,8 +837,8 @@ function whenVisible(el, cb) { new IntersectionObserver(es => es.forEach(e => cb
 const PHI_V = 0.75;          // shear φ, Table 21.2.1(b)
 const SQRT_FC_CAP = 8.3;     // √f'c ≤ 8.3 MPa for Vc (22.5.3.1); may be exceeded where Av ≥ Av,min (22.5.3.2)
 const FYT_MAX = 420;         // fyt used for shear design ≤ 420 MPa (22.5.3.3, Table 20.2.2.4(a))
-const D_OFFSET = 65;         // d ≈ h − 65 mm, one layer (course notes pp. 6–7)
-const COVER = 40;            // clear cover to stirrup, beams (course notes p. 9)
+const D_OFFSET = 65;         // d ≈ h − 65 mm, one layer
+const COVER = 40;            // clear cover to stirrup, beams
 
 const SHEAR = {
   wu(D, L) { return Math.max(1.4 * D, 1.2 * D + 1.6 * L); },               // Eqs. (5.3.1a), (5.3.1b)
@@ -921,7 +909,7 @@ const SHEAR = {
     const x2 = edge(iCalc, q => q.zone === 'calc' || q.zone === 'fail');   // end of computed-stirrup zone (V = φVc)
     const x1 = edge(iSteel, q => q.zone !== 'none');                        // end of steel zone (Vu = no-stirrup limit, 9.6.3.1)
 
-    // ---- Spacing groups (course notes p. 27): (0, xm) with s at the critical section, (xm, x2) with s at xm, (x2, x1) minimum ----
+    // ---- Spacing groups: (0, xm) with s at the critical section, (xm, x2) with s at xm, (x2, x1) minimum ----
     const minReq = (a, b) => { let m = Infinity; S.forEach(q => { if (q.x >= a - 1e-9 && q.x <= b + 1e-9) m = Math.min(m, q.sReq); }); return Math.min(m, at(a).sReq, at(b).sReq); };
     const groups = [];
     if (iCalc >= 0) {
@@ -2066,7 +2054,7 @@ const lab = (function labModule() {
     ['Minimum steel, Table 9.6.3.4', String.raw`\frac{A_{v,\min}}{s} = \max\!\left(0.062\sqrt{f'_c}\,\frac{b_w}{f_{yt}},\ 0.35\,\frac{b_w}{f_{yt}}\right)`],
     ['Maximum spacing, Table 9.7.6.2.2', String.raw`V_s \le 0.33\sqrt{f'_c}\,b_wd:\ s\le\min(d/2,600),\ \text{legs}\le\min(d,600);\quad \text{else } \min(d/4,300),\ \min(d/2,300)`],
     ['Critical section, 9.4.3.2', String.raw`V_u = V(d)\ \text{for}\ x<d\ \text{if the reaction compresses the end, loads act on top, and no concentrated load lies within } d`],
-    ['Practical spacing (course notes p. 26)', String.raw`s = \frac{A_v f_{yt} d}{V_u/\phi - V_c}\ \ \text{rounded down to 10 mm}`]
+    ['Practical spacing', String.raw`s = \frac{A_v f_{yt} d}{V_u/\phi - V_c}\ \ \text{rounded down to 10 mm}`]
   ];
   $('lab-eqs').innerHTML = EQS.map(([c, t]) => `<div class="eq"><div class="cap">${c}</div><div class="tex" data-tex="${t.replace(/"/g, '&quot;')}"></div></div>`).join('');
 
@@ -2139,11 +2127,11 @@ window.__lab = lab;
     { h: 'Spacing at the critical section', q: 's (rounded down to 10 mm) =', unit: 'mm', ans: sCrit, tol: 0.001, abs: 0.5,
       sol: T(String.raw`s=\frac{A_vf_{yt}d}{V_s}=\frac{${f(E.Av, 0)}\cdot420\cdot560}{${f(c.Vs)}\times10^3}=${f(c.sStr)}\ \text{mm}\ \Rightarrow\ \mathbf{${sCrit}\ \text{mm}}`) +
         T(String.raw`\frac{A_{v,\min}}{s}=\max\!\left(0.062\sqrt{28}\,\frac{400}{420},\;0.35\,\frac{400}{420}\right)=${fmt(E.Av / E.sAvmin, 4)}\ \Rightarrow\ s\le${f(E.sAvmin, 0)}\ \text{mm}`) +
-        `<p>Strength governs: ${sCrit} mm &lt; s<sub>max</sub> = ${f(Math.min(p.d / 2, 600), 0)} mm &lt; ${f(E.sAvmin, 0)} mm. Round <b>down</b> to 10 mm (course notes p. 26). <span class="cite">Eq. (22.5.8.5.3), Table 9.6.3.4</span></p>` },
+        `<p>Strength governs: ${sCrit} mm &lt; s<sub>max</sub> = ${f(Math.min(p.d / 2, 600), 0)} mm &lt; ${f(E.sAvmin, 0)} mm. Round <b>down</b> to 10 mm. <span class="cite">Eq. (22.5.8.5.3), Table 9.6.3.4</span></p>` },
     { h: 'Economy: a second spacing group', q: 'spacing for (x<sub>m</sub>, x₂) =', unit: 'mm', ans: sB, tol: 0.001, abs: 0.5,
       sol: T(String.raw`x_m=\frac{x_2+d}{2}=\frac{${f(E.x2, 3)}+0.56}{2}=${f(xm, 3)}\ \text{m},\quad V_u(x_m)=${f(qm.Vu)}\ \text{kN}`) +
         T(String.raw`V_s=\frac{${f(qm.Vu)}}{0.75}-${f(c.Vc)}=${f(qm.Vs)}\ \text{kN}\ \Rightarrow\ s=${f(qm.sStr, 0)}\ \text{mm}\ \rightarrow\ \min(\,\cdot\,,s_{\max}=${f(qm.smax, 0)})=\mathbf{${sB}\ \text{mm}}`) +
-        `<p>Splitting (d, x₂) at (x₂ + d)/2 and designing the far part for V<sub>u</sub> at the split saves steel (course notes p. 27). Here s<sub>max</sub> already governs, so this group merges with the minimum-steel zone.</p>` },
+        `<p>Splitting (d, x₂) at (x₂ + d)/2 and designing the far part for V<sub>u</sub> at the split saves steel. Here s<sub>max</sub> already governs, so this group merges with the minimum-steel zone.</p>` },
     { h: 'Layout', q: 'stirrups per half span =', unit: '', ans: nHalf, tol: 0.001, abs: 0.5,
       sol: `<p class="layout-str" style="white-space:normal">${SHEAR.layoutText(E)}</p>` +
         `<p>The first stirrup sits at s/2 from the face (Nilson Ex. 5.3). The ${sCrit} mm spacing continues until a stirrup lies beyond x<sub>m</sub> = ${f(xm, 2)} m. The ${sB} mm spacing then runs until the last stirrup inside x₁ = ${f(E.x1, 2)} m. That gives <b>${nHalf} stirrups per half</b> and ${2 * nHalf} in the beam. Load it into the lab to hover over every check: <button class="btn primary" type="button" id="ex-to-lab" style="height:28px">Open in the design lab →</button></p>` +
