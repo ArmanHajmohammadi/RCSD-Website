@@ -336,18 +336,22 @@ img { max-inline-size: 100%; }
 .steps h3 { font-size: var(--fs-2); }
 .steps p { color: var(--text-muted); font-size: 15px; }
 
-/* ---- Team ---- */
-.team { display: grid; gap: var(--s3); }
-@media (min-width: 760px) { .team { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* ---- About: instructor first, website author below (one column) ---- */
+.people { display: grid; gap: var(--s3); max-inline-size: 760px; }
 .person { display: grid; grid-template-columns: auto 1fr; gap: var(--s3); align-items: center; padding: var(--s3); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
-.photo { inline-size: clamp(96px, 24vw, 140px); aspect-ratio: 4 / 5; border-radius: 12px; overflow: hidden; background: var(--primary-soft); position: relative; margin: 0; }
-.photo img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: var(--focal, 50% 30%); }
+/* Circular portrait frame. The photo is positioned by JS from its face box so every face is centred and the same size. */
+.photo { inline-size: clamp(104px, 22vw, 136px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--primary-soft); position: relative; margin: 0; flex: none;
+  box-shadow: 0 0 0 1px var(--border), 0 0 0 4px var(--surface), 0 0 0 5px color-mix(in srgb, var(--primary) 35%, var(--border)); }
+/* physical left/top on purpose: a photo is not mirrored in a right-to-left layout */
+.photo img { position: absolute; display: block; max-inline-size: none; max-width: none; }
+.photo img.cover { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
 .photo .monogram { position: absolute; inset: 0; display: grid; place-items: center; font: 700 clamp(28px, 6vw, 40px) var(--font-head); color: var(--primary); letter-spacing: 1px; }
 .person .role { font: 700 12px var(--font-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--primary); }
 .person h3 { font-size: var(--fs-2); margin-block: 4px; }
 .person .aff { font-size: 14px; color: var(--text-muted); }
+.person .note { font-size: 14.5px; margin-block-start: 6px; }
 .person .contact { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-block-start: var(--s1); }
-@media (max-width: 420px) { .person { grid-template-columns: 1fr; } }
+@media (max-width: 420px) { .person { grid-template-columns: 1fr; justify-items: start; } }
 
 /* ---- References ---- */
 .refs { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s2); max-inline-size: 90ch; }
@@ -383,7 +387,7 @@ img { max-inline-size: 100%; }
     </a>
     <div class="header-spacer"></div>
     <nav class="hnav" aria-label="On this page">
-      <a href="#available">Chapters</a><a href="#roadmap">Roadmap</a><a href="#team">Teaching team</a>
+      <a href="#available">Chapters</a><a href="#roadmap">Roadmap</a><a href="#about">About</a>
     </nav>
     <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -511,14 +515,14 @@ img { max-inline-size: 100%; }
   </div>
 </section>
 
-<!-- ============ TEACHING TEAM ============ -->
-<section class="section" id="team" aria-labelledby="h-team">
+<!-- ============ ABOUT: INSTRUCTOR AND WEBSITE AUTHOR ============ -->
+<section class="section" id="about" aria-labelledby="h-about">
   <div class="container">
     <div class="sec-head reveal">
-      <p class="kicker">Teaching team</p>
-      <h2 id="h-team">Who runs the course</h2>
+      <p class="kicker">About</p>
+      <h2 id="h-about">Course instructor and website author</h2>
     </div>
-    <div class="team" id="teamHost"></div>
+    <div class="people" id="peopleHost"></div>
   </div>
 </section>
 
@@ -538,7 +542,7 @@ img { max-inline-size: 100%; }
 <!-- ============ FOOTER (same component as the chapters) ============ -->
 <footer class="site-footer">
   <div class="footer-inner">
-    <div>Instructor: <strong>Prof. Kiarash Mohtasham Dolatshahi</strong> | Teaching Assistant: <strong>Arman Hajmohammadi</strong></div>
+    <div>Instructor: <strong>Prof. Kiarash Mohtasham Dolatshahi</strong> | Website by <strong>Arman Hajmohammadi</strong></div>
     <div>Reinforced Concrete Structures Design · Sharif University of Technology</div>
   </div>
 </footer>
@@ -548,23 +552,29 @@ img { max-inline-size: 100%; }
    CONFIG — people and references. Edit here.
    TODO entries are placeholders: anything left empty is simply not shown.
    Photos are plain files next to this page; overwrite them with the same
-   name (any size or aspect ratio — the frame crops with object-fit).
-   `focal` = CSS object-position for the crop (e.g. '50% 20%' keeps the top).
+   name. Each photo is shown in a circle, positioned from its face box:
+     face: { cx, cy, h } = face centre (x, y) and face height (forehead to
+     chin), all as fractions of the photo's width / height.
+   Every face is centred and drawn at FACE_SIZE × the circle's diameter, so
+   faces from different photos come out the same size. After replacing a
+   photo, update its `face` (or delete it: the photo is then simply centred).
    ===================================================================== */
+const FACE_SIZE = 0.53;   // face height ÷ circle diameter (0.53 lets both current photos fill the circle with the face exactly centred)
 const CONFIG = {
   people: [
     {
       name: 'Prof. Kiarash Mohtasham Dolatshahi', role: 'Course Instructor', initials: 'KMD',
       affiliation: 'Department of Civil Engineering, Sharif University of Technology',
-      photo: ['Kiarash.jpg'], focal: '50% 30%',
+      photo: ['Kiarash.jpg'], face: { cx: 0.5075, cy: 0.425, h: 0.45 },   // measured with OpenCV face detection (400 × 400 photo)
       alt: 'Portrait of Prof. Kiarash Mohtasham Dolatshahi',
       links: [ /* TODO: e.g. { label: 'Email', href: 'mailto:…' }, { label: 'Faculty page', href: 'https://…' } */ ],
     },
     {
-      name: 'Arman Hajmohammadi', role: 'Teaching Assistant', initials: 'AH',
-      affiliation: 'Department of Civil Engineering, Sharif University of Technology',
+      name: 'Arman Hajmohammadi', role: 'Website author', initials: 'AH',
+      affiliation: 'Teaching Assistant, Department of Civil Engineering, Sharif University of Technology',
+      note: 'Designs, builds and maintains this website.',
       // If the photo file is missing, an initials monogram is shown instead.
-      photo: ['Arman.png'], focal: '50% 30%',
+      photo: ['Arman.png'], face: { cx: 0.5, cy: 0.5195, h: 0.3887 },     // measured with OpenCV face detection (1024 × 1024 photo)
       alt: 'Portrait of Arman Hajmohammadi',
       links: [ /* TODO: e.g. { label: 'Email', href: 'mailto:…' }, { label: 'Office hours', href: '…' } */ ],
     },
@@ -729,19 +739,30 @@ $('roadmapHost').innerHTML = PARTS.map(p => {
   </section>`;
 }).join('');
 
-// teaching team (photo files can be swapped; failing files fall back in order, then to initials)
-$('teamHost').replaceChildren(...CONFIG.people.map(p => {
+// instructor and website author (photo files can be swapped; failing files fall back in order, then to initials)
+/* Scale and shift a photo inside its circle so the face box is centred and FACE_SIZE × the diameter tall.
+   Sizes are % of the circle, so the crop is the same at every screen size. Never leaves a gap at an edge. */
+function placeFace(img, face) {
+  const W = img.naturalWidth, H = img.naturalHeight;
+  if (!face || !W || !H) { img.className = 'cover'; return; }
+  const s = Math.max(FACE_SIZE / (face.h * H), 1 / Math.min(W, H));    // circle diameters per image pixel
+  const w = W * s, h = H * s, fit = (v, lo) => Math.min(0, Math.max(lo, v));
+  const left = fit(0.5 - face.cx * w, 1 - w), top = fit(0.5 - face.cy * h, 1 - h);
+  Object.assign(img.style, { width: `${w * 100}%`, height: `${h * 100}%`, left: `${left * 100}%`, top: `${top * 100}%` });
+}
+$('peopleHost').replaceChildren(...CONFIG.people.map(p => {
   const card = document.createElement('article');
   card.className = 'person reveal';
-  card.innerHTML = `<figure class="photo" style="--focal:${esc(p.focal || '50% 30%')}"></figure>
-    <div><p class="role">${esc(p.role)}</p><h3>${esc(p.name)}</h3><p class="aff">${esc(p.affiliation || '')}</p>
+  card.innerHTML = `<figure class="photo"></figure>
+    <div><p class="role">${esc(p.role)}</p><h3>${esc(p.name)}</h3><p class="aff">${esc(p.affiliation || '')}</p>${p.note ? `<p class="note">${esc(p.note)}</p>` : ''}
     ${(p.links || []).filter(l => l && l.href).length ? `<p class="contact">${p.links.filter(l => l && l.href).map(l => `<a class="textlink" href="${esc(l.href)}">${esc(l.label)}</a>`).join('')}</p>` : ''}</div>`;
   const fig = card.querySelector('.photo'), srcs = [...(p.photo || [])];
   const mono = () => { fig.innerHTML = `<span class="monogram" role="img" aria-label="${esc(p.alt)} (photo unavailable)">${esc(p.initials)}</span>`; };
   const next = () => {
     const src = srcs.shift(); if (!src) return mono();
-    const img = new Image(320, 400);
+    const img = new Image(400, 400);
     img.alt = p.alt; img.decoding = 'async'; img.loading = 'lazy';
+    img.onload = () => placeFace(img, p.face);
     img.onerror = () => { img.remove(); next(); };
     img.src = src; fig.replaceChildren(img);
   };

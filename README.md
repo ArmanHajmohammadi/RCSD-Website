@@ -1,8 +1,8 @@
 # RCSD course website
 
 Interactive chapters for **Reinforced Concrete Structures Design** (Department of Civil Engineering,
-Sharif University of Technology). Instructor: Prof. Kiarash Mohtasham Dolatshahi. Teaching assistant:
-Arman Hajmohammadi.
+Sharif University of Technology). Instructor: Prof. Kiarash Mohtasham Dolatshahi. Website designed, built and maintained by
+Arman Hajmohammadi (teaching assistant).
 
 Live site: https://armanhajmohammadi.github.io/RCSD-Website/
 
@@ -22,8 +22,9 @@ NN - <Title>/         One folder per chapter, numbered with the course numbering
 .nojekyll             Disables Jekyll if the site is ever served from a branch.
 ```
 
-Photos can be replaced at any size or aspect ratio: the frame crops them (`object-fit: cover`), and the
-crop point is `focal` in `CONFIG.people` (for example `'50% 20%'` keeps more of the top).
+Photos can be replaced at any size or aspect ratio. Each is shown in a circle, scaled and shifted from its
+`face` box in `CONFIG.people` (face centre and height as fractions of the photo) so that every face is
+centred and the same size (`FACE_SIZE`). After replacing a photo, update its `face` values.
 
 ## Chapter numbering
 
