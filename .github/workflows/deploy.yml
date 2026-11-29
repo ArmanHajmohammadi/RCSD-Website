@@ -1,8 +1,20 @@
+# Deploys the whole course site to GitHub Pages on every push to main.
+#
+# ONE-TIME SETUP: Settings -> Pages -> Build and deployment -> Source must be
+# set to "GitHub Actions" (not "Deploy from a branch"), or this workflow's
+# deployment is ignored.
+#
+# The site is assembled by EXCLUSION: everything in the repo is published
+# except the files listed in the "Assemble _site" step, so a new chapter
+# folder with an index.html goes live without editing this file.
+# Old chapter URLs keep working through the small redirect pages kept in
+# .github/redirects/ (copied to the same paths in the site).
+
 name: Deploy to Pages
+
 on:
   push:
     branches: [main]
-    paths: ["Ch03 - Shear in Beams/**"]
   workflow_dispatch:
 
 permissions:
@@ -10,17 +22,59 @@ permissions:
   pages: write
   id-token: write
 
+# One Pages deployment at a time; a newer push waits instead of cancelling a run in progress.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  SITE_DIR: _site
+
 jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v6
+
+      - name: Assemble _site
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir "$SITE_DIR"
+          # Copy the repository, leaving out repo plumbing and non-site files.
+          tar -cf - \
+            --exclude=.git --exclude=.github --exclude="$SITE_DIR" \
+            --exclude=.gitkeep --exclude=.gitattributes --exclude=.gitignore --exclude=.editorconfig \
+            --exclude='*.md' --exclude='*.pdf' \
+            --exclude=.vscode --exclude=.idea --exclude=node_modules \
+            --exclude=.DS_Store --exclude=Thumbs.db --exclude=desktop.ini \
+            . | tar -xf - -C "$SITE_DIR"
+          # Redirect pages for old chapter URLs.
+          if [ -d .github/redirects ]; then cp -R .github/redirects/. "$SITE_DIR"/; fi
+          # Coming-soon folders are empty once .gitkeep is left out; drop them.
+          find "$SITE_DIR" -mindepth 1 -type d -empty -delete
+          # Sanity checks.
+          test -f "$SITE_DIR/index.html"
+          test -f "$SITE_DIR/404.html"
+          if find "$SITE_DIR" -name .gitkeep | grep -q .; then echo "::error::.gitkeep found in site"; exit 1; fi
+          echo "Published files:"; (cd "$SITE_DIR" && find . -type f | sort)
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: ${{ env.SITE_DIR }}
+
   deploy:
+    needs: build
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: ./my-folder
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

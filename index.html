@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reinforced Concrete Structures Design · RCSD · Sharif University of Technology</title>
+<meta name="description" content="Interactive chapters for Reinforced Concrete Structures Design (RCSD) at Sharif University of Technology: see how reinforced concrete beams and columns carry load, then design them to the ACI code.">
+<meta name="theme-color" content="#f7f7fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0f19" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://armanhajmohammadi.github.io/RCSD-Website/">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<!-- Open Graph (absolute URLs are required by link-preview crawlers) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RCSD · Sharif University of Technology">
+<meta property="og:title" content="Reinforced Concrete Structures Design · Interactive chapters">
+<meta property="og:description" content="Interactive explainers for RCSD at Sharif University of Technology, based on Nilson's Design of Concrete Structures and the ACI 318 code.">
+<meta property="og:url" content="https://armanhajmohammadi.github.io/RCSD-Website/">
+<meta property="og:image" content="https://armanhajmohammadi.github.io/RCSD-Website/logo.png">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+
+<!-- Theme before first paint: saved choice (localStorage, shared by every page of the site) or the OS preference. -->
+<script>
+(function () {
+  var t = null, d = document.documentElement;
+  try { t = localStorage.getItem('rcsd-theme'); } catch (e) {}
+  if (t !== 'light' && t !== 'dark') t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  d.setAttribute('data-theme', t);
+  d.className += ' js';
+})();
+</script>
+
+<!-- Fonts (Google Fonts, with system fallbacks declared in --font-* tokens) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+
+<style>
+/* =====================================================================
+   RCSD SIMULATION DESIGN SYSTEM — :root tokens copied verbatim from the
+   chapter pages (05 - Shear and Diagonal Tension in Beams/index.html).
+   ===================================================================== */
+:root {
+  /* ---- Light theme ---- */
+  --primary: #0025c6;        /* logo blue (exact pixel colour) */
+  --primary-strong: #001d99; /* hover / pressed */
+  --primary-soft: #e8ecff;   /* tinted backgrounds */
+  --accent: #a87800;         /* complementary amber (≥3:1 on surface) */
+  --accent-soft: #fff3d6;
+  --bg: #f7f7fb;
+  --surface: #ffffff;
+  --surface-2: #f0f1f7;
+  --border: #d8dae4;
+  --text: #141829;
+  --text-muted: #5a5e72;
+  --ok: #178250;
+  --bad: #c5202b;
+  --ok-soft: color-mix(in srgb, var(--ok) 12%, transparent);
+  --bad-soft: color-mix(in srgb, var(--bad) 12%, transparent);
+  --grid: color-mix(in srgb, var(--text) 8%, transparent);
+  --shadow: 0 1px 2px rgba(20,24,41,.06), 0 8px 24px rgba(20,24,41,.06);
+  --logo-badge: #ffffff;
+  /* Tab categories, built from the template's own colours and made to look clearly different:
+     Understand = soft blue tint (blue text), Design = solid logo blue (white text),
+     Practice = solid ink (white text). bg/fg pairs pass WCAG AA; -line colours are ≥ 3:1 graphics. */
+  --cat-learn-bg: #e8ecff;   --cat-learn-fg: #0025c6;   --cat-learn-line: #6f86ee;
+  --cat-design-bg: #0025c6;  --cat-design-fg: #ffffff;  --cat-design-line: #0025c6;
+  --cat-practice-bg: #141829; --cat-practice-fg: #ffffff; --cat-practice-line: #141829;
+
+  /* ---- Type, shape, motion (theme-independent) ---- */
+  --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-head: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --radius: 14px;
+  --radius-sm: 8px;
+  --gap: clamp(12px, 2vw, 20px);
+  --t-theme: 280ms ease;     /* theme cross-fade */
+  --t-fast: 160ms ease;
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --primary: #7a93ff;
+  --primary-strong: #adbdff;
+  --primary-soft: #192143;
+  --accent: #ffc73d;
+  --accent-soft: #3b3116;
+  --bg: #0d0f19;
+  --surface: #161925;
+  --surface-2: #1e2231;
+  --border: #323648;
+  --text: #e8eaf3;
+  --text-muted: #a2a6b9;
+  --ok: #59cf98;
+  --bad: #f4717a;
+  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 30px rgba(0,0,0,.35);
+  --logo-badge: #f4f6ff;     /* the blue mark sits on a light disc in dark mode */
+  /* dark theme: the same three looks, inverted where needed (tint / solid blue / solid light) */
+  --cat-learn-bg: #192143;   --cat-learn-fg: #adbdff;   --cat-learn-line: #5d79ff;
+  --cat-design-bg: #7a93ff;  --cat-design-fg: #0d0f19;  --cat-design-line: #7a93ff;
+  --cat-practice-bg: #e8eaf3; --cat-practice-fg: #0d0f19; --cat-practice-line: #e8eaf3;
+  color-scheme: dark;
+}
+
+/* =====================================================================
+   HOME-PAGE SYSTEM (built only from the tokens above)
+   Type scale 1.25 on 16 px · 8-pt spacing · 12 columns in 1320 px
+   ===================================================================== */
+:root {
+  --fs-0: 0.8125rem;  /* 13 */
+  --fs-1: 1rem;       /* 16 */
+  --fs-2: 1.25rem;    /* 20 */
+  --fs-3: 1.5625rem;  /* 25 */
+  --fs-4: 1.9375rem;  /* 31 */
+  --fs-5: 2.4375rem;  /* 39 */
+  --fs-6: 3.0625rem;  /* 49 */
+  --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 48px; --s6: 64px; --s7: 96px;
+  --t-ui: 200ms cubic-bezier(.2,.8,.2,1);
+  --tap: 44px;
+}
+
+/* ---- Base (same as chapters) ---- */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 96px; scroll-behavior: smooth; }
+body {
+  margin: 0; font-family: var(--font-ui); font-size: var(--fs-1); line-height: 1.6;
+  color: var(--text); background: var(--bg); overflow-x: clip;
+  transition: background-color var(--t-theme), color var(--t-theme);
+}
+.card, .site-header, .site-footer, button, .pill, .tile, .feature, .person { transition: background-color var(--t-theme), color var(--t-theme), border-color var(--t-theme), box-shadow var(--t-theme); }
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.2; margin: 0; }
+p { margin: 0; }
+.mono, .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+a { color: var(--primary); }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 4px; }
+img { max-inline-size: 100%; }
+.sr-only { position: absolute !important; inline-size: 1px; block-size: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip { position: absolute; inset-inline-start: var(--s2); inset-block-start: -100px; z-index: 50; padding: 10px 16px; border-radius: var(--radius-sm);
+  background: var(--primary); color: var(--surface); font-weight: 600; text-decoration: none; }
+.skip:focus { inset-block-start: var(--s1); }
+
+/* ---- Header (same component as the chapters) ---- */
+.site-header {
+  position: sticky; top: 0; z-index: 20;
+  background: color-mix(in srgb, var(--surface) 86%, transparent);
+  backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.header-inner { max-width: 1320px; margin: 0 auto; padding: 10px var(--gap); display: flex; align-items: center; gap: 14px; }
+.home-link { display: flex; align-items: center; gap: 14px; min-width: 0; color: inherit; text-decoration: none; border-radius: 999px; }
+.logo-badge {
+  width: 52px; height: 52px; flex: none; border-radius: 50%; display: grid; place-items: center;
+  background: var(--logo-badge); box-shadow: 0 0 0 1px var(--border);
+}
+.logo-badge img { width: 44px; height: 44px; display: block; }
+.brand { min-width: 0; }
+.brand .course, .brand .uni { display: block; }
+.brand .course { font-family: var(--font-head); font-weight: 700; font-size: clamp(15px, 2.1vw, 19px); letter-spacing: .1px; line-height: 1.3; }
+.brand .uni { font-size: 12.5px; color: var(--text-muted); line-height: 1.4; }
+.header-spacer { flex: 1; }
+.hnav { display: flex; gap: 2px; }
+.hnav a { display: inline-flex; align-items: center; height: 38px; padding: 0 12px; border-radius: 999px; color: var(--text); text-decoration: none; font: 500 13.5px var(--font-ui); position: relative; }
+.hnav a:hover { background: var(--surface-2); color: var(--primary); }
+.theme-toggle {
+  display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 12px;
+  border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+  font: 500 13px var(--font-ui); cursor: pointer; position: relative;
+}
+.theme-toggle::before, .hnav a::before { content: ""; position: absolute; inset: -3px 0; } /* 44 px hit area, 38 px visual (matches chapters) */
+.theme-toggle:hover { border-color: var(--primary); }
+.theme-toggle svg { width: 18px; height: 18px; transition: transform 500ms cubic-bezier(.3,1.4,.5,1); }
+[data-theme="dark"] .theme-toggle svg { transform: rotate(-180deg); }
+.theme-toggle .lbl-dark, [data-theme="dark"] .theme-toggle .lbl-light { display: none; }
+[data-theme="dark"] .theme-toggle .lbl-dark { display: inline; }
+@media (max-width: 860px) { .hnav { display: none; } }
+@media (max-width: 560px) {
+  .theme-toggle .lbl-light, .theme-toggle .lbl-dark, [data-theme="dark"] .theme-toggle .lbl-dark { display: none; }
+  .theme-toggle { padding: 0 10px; }
+  .logo-badge { width: 44px; height: 44px; } .logo-badge img { width: 37px; height: 37px; }
+  .brand .uni { display: none; }
+  .brand .course { line-height: 1.4; }
+}
+@media (max-width: 400px) { .brand .course { font-size: 13.5px; } }
+
+/* ---- Footer (same component as the chapters) ---- */
+.site-footer { border-top: 1px solid var(--border); background: var(--surface); margin-top: var(--s6); }
+.footer-inner { max-width: 1320px; margin: 0 auto; padding: 18px var(--gap); display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: space-between; font-size: 13px; color: var(--text-muted); }
+.footer-inner strong { color: var(--text); font-weight: 600; }
+
+/* ---- Layout ---- */
+.container { max-width: 1320px; margin-inline: auto; padding-inline: var(--gap); }
+.section { padding-block: clamp(var(--s5), 7vw, var(--s7)) 0; }
+.sec-head { display: grid; gap: var(--s1); margin-block-end: var(--s4); max-inline-size: 70ch; }
+.kicker { font: 700 12px/1.4 var(--font-ui); letter-spacing: .1em; text-transform: uppercase; color: var(--primary); }
+.sec-head h2 { font-size: clamp(var(--fs-3), 3.2vw, var(--fs-5)); letter-spacing: -.3px; }
+.sec-head p:not(.kicker) { color: var(--text-muted); font-size: var(--fs-1); }
+@media (min-width: 960px) { .g12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s3); } }
+
+/* ---- Buttons & pills ---- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: var(--tap); padding: 0 18px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text); font: 600 15px var(--font-ui); text-decoration: none; cursor: pointer;
+  transition: background-color var(--t-ui), border-color var(--t-ui), color var(--t-ui), transform var(--t-ui), box-shadow var(--t-ui); }
+.btn:hover { border-color: var(--primary); color: var(--primary); }
+.btn:active { transform: translateY(1px); }
+.btn.primary { background: var(--primary); border-color: var(--primary); color: var(--surface); box-shadow: 0 6px 18px color-mix(in srgb, var(--primary) 28%, transparent); }
+.btn.primary:hover { background: var(--primary-strong); border-color: var(--primary-strong); color: var(--surface); }
+.btn.lg { min-height: 48px; padding: 0 22px; font-size: 16px; }
+.btn .arr { transition: transform var(--t-ui); }
+.btn:hover .arr { transform: translateX(3px); }
+.textlink { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 600; text-decoration: none; color: var(--primary); }
+.textlink:hover { text-decoration: underline; text-underline-offset: 3px; }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; line-height: 1.5; background: var(--primary-soft); color: var(--primary); border: 1px solid transparent; white-space: nowrap; }
+.pill.muted { background: var(--surface-2); color: var(--text-muted); }
+.pill.live { background: var(--accent-soft); color: var(--text); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+.pill.live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.pill.soon { background: transparent; color: var(--text-muted); border: 1px dashed var(--border); }
+.chip { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 8px; font-size: 13px; font-weight: 500; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+
+/* ---- Hero ---- */
+.hero { padding-block: clamp(var(--s4), 6vw, var(--s6)) 0; position: relative; }
+.hero::before { /* hairline blueprint grid, fading out */
+  content: ""; position: absolute; inset: 0 0 -80px; z-index: -1; pointer-events: none;
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 32px 32px; -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 90%); mask-image: linear-gradient(to bottom, #000 0%, transparent 90%);
+}
+.hero-text { grid-column: 1 / span 6; align-self: center; display: grid; gap: var(--s3); }
+.hero h1 { font-size: clamp(2.125rem, 5.2vw, 3.8125rem); letter-spacing: -.8px; line-height: 1.08; }
+.hero h1 .grad { background: linear-gradient(90deg, var(--primary), color-mix(in srgb, var(--primary) 55%, var(--accent))); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero .promise { font: 600 clamp(var(--fs-1), 1.6vw, var(--fs-2))/1.45 var(--font-head); max-inline-size: 46ch; }
+.hero .basis { color: var(--text-muted); font-size: 14.5px; max-inline-size: 56ch; }
+.progress-line { display: grid; gap: 10px; }
+.rail { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 4px; max-inline-size: 440px; }
+.rail span { block-size: 8px; border-radius: 2px; background: transparent; border: 1px dashed color-mix(in srgb, var(--text-muted) 70%, transparent); }
+.rail span.on { background: var(--accent); border: 1px solid var(--accent); }
+.progress-line p { font-size: 14.5px; color: var(--text-muted); }
+.progress-line p strong { color: var(--text); font-family: var(--font-mono); font-weight: 600; }
+.cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s3); }
+.hero-fig { grid-column: 7 / span 6; margin: 0; align-self: center; }
+.hero-fig svg { display: block; inline-size: 100%; block-size: auto; }
+@media (max-width: 959px) { .hero-fig { margin-block-start: var(--s4); max-inline-size: 620px; margin-inline: auto; } }
+@media (max-width: 600px) { .hf-note { display: none; } .hf-lbl { font-size: 22px; } }
+
+/* Hero drawing (all colours are tokens) */
+.hf-line { fill: none; stroke: var(--text); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.hf-beam { fill: var(--surface); stroke: var(--text); stroke-width: 1.6; }
+.hf-steel { fill: none; stroke: var(--primary); stroke-width: 1.6; stroke-linecap: round; }
+.hf-bar { fill: none; stroke: var(--primary); stroke-width: 3; stroke-linecap: round; }
+.hf-crack { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.hf-crack.flex { stroke: var(--text-muted); stroke-width: 1.6; }
+.hf-soft { fill: var(--primary-soft); stroke: var(--primary); stroke-width: 1.4; }
+.hf-axis { fill: none; stroke: var(--text-muted); stroke-width: 1.3; stroke-linecap: round; }
+.hf-curve { fill: none; stroke: var(--primary); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.hf-curve.design { stroke-width: 1.6; stroke-dasharray: 5 5; opacity: .8; }
+.hf-dot { fill: var(--accent); stroke: var(--surface); stroke-width: 2; }
+.hf-bardot { fill: var(--primary); }
+.hf-lbl { font: 500 12.5px var(--font-mono); fill: var(--text-muted); }
+.hf-lbl.ink { fill: var(--text); font-weight: 600; }
+.hf-dim { fill: none; stroke: var(--text-muted); stroke-width: 1; }
+.hf-arrow { fill: var(--text); }
+.draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: hf-draw 700ms cubic-bezier(.5,0,.2,1) forwards; animation-delay: var(--d, 0ms); }
+.fade { animation: hf-fade 300ms ease both; animation-delay: var(--d, 0ms); }
+@keyframes hf-draw { to { stroke-dashoffset: 0; } }
+@keyframes hf-fade { from { opacity: 0; } }
+
+/* ---- Feature cards (available now) ---- */
+.features { display: grid; gap: var(--s3); }
+@media (min-width: 900px) { .features { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.feature { position: relative; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow); overflow: hidden; transition: transform var(--t-ui), box-shadow var(--t-ui), border-color var(--t-ui); }
+.feature:hover { transform: translateY(-3px); border-color: var(--primary); box-shadow: var(--shadow), 0 14px 32px color-mix(in srgb, var(--primary) 14%, transparent); }
+.feature:focus-within { border-color: var(--primary); }
+.feature .preview { background: var(--surface-2); border-block-end: 1px solid var(--border); aspect-ratio: 480 / 220; position: relative;
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 24px 24px; }
+.feature .preview svg { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; display: block; }
+.feature .body { display: flex; flex-direction: column; gap: var(--s2); padding: clamp(var(--s2), 2.4vw, var(--s4)); flex: 1; }
+.f-head { display: grid; grid-template-columns: auto 1fr; gap: 2px var(--s2); align-items: center; }
+.bignum { font: 700 clamp(44px, 5vw, 60px)/.9 var(--font-head); color: transparent; -webkit-text-stroke: 1.5px var(--primary); grid-row: span 2; letter-spacing: -1px; }
+.f-kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font: 700 12px var(--font-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); }
+.feature h3 { font-size: clamp(var(--fs-2), 2.2vw, var(--fs-3)); letter-spacing: -.2px; }
+.feature .desc { font-size: 15.5px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.meta-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.practice { font-size: 14.5px; color: var(--text-muted); border-inline-start: 3px solid var(--accent); padding-inline-start: 12px; }
+.practice b { color: var(--text); font-weight: 600; }
+.f-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2); margin-block-start: auto; padding-block-start: var(--s1); }
+.f-foot .tool { font-size: 13px; color: var(--text-muted); }
+.btn-open::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); } /* whole card is the target, one tab stop */
+.feature .preview .pv-lbl { font: 500 12px var(--font-mono); fill: var(--text-muted); }
+.feature .preview .pv-eq { font: italic 600 15px var(--font-head); fill: var(--text); }
+
+/* ---- Roadmap ---- */
+.roadmap { position: relative; display: grid; gap: var(--s4); }
+.roadmap::before { /* the load path */
+  content: ""; position: absolute; inset-block: 18px 18px; inset-inline-start: 17px; border-inline-start: 2px dashed color-mix(in srgb, var(--primary) 35%, var(--border));
+}
+.part { position: relative; display: grid; gap: var(--s2); padding-inline-start: 56px; }
+@media (min-width: 960px) { .part { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); column-gap: var(--s3); } }
+.part-node { position: absolute; inset-inline-start: 0; inset-block-start: 0; inline-size: 36px; block-size: 36px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--surface); border: 2px solid var(--primary); color: var(--primary); font: 700 14px var(--font-head); }
+.part-head { display: grid; gap: 4px; align-content: start; padding-block-start: 4px; }
+.part-head .range { font: 600 12px var(--font-mono); color: var(--text-muted); letter-spacing: .04em; }
+.part-head h3 { font-size: var(--fs-2); }
+.part-head p { font-size: 14px; color: var(--text-muted); }
+.tiles { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); align-content: start; }
+.tiles li { display: flex; }
+.tile { flex: 1; display: grid; grid-template-columns: 40px 1fr; grid-template-rows: auto 1fr auto; column-gap: 12px; row-gap: 4px; min-block-size: 112px;
+  padding: 14px; border-radius: 12px; text-decoration: none; color: var(--text); }
+.tile .ico { grid-row: 1 / span 3; inline-size: 40px; block-size: 40px; border-radius: 10px; display: grid; place-items: center; }
+.tile .ico svg { inline-size: 28px; block-size: 28px; }
+.tile .tnum { font: 600 12.5px var(--font-mono); color: var(--text-muted); letter-spacing: .04em; }
+.tile .ttl { font: 600 15px/1.35 var(--font-ui); }
+.tile .tfoot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-block-start: 6px; }
+.tile.live { background: var(--surface); border: 1.5px solid var(--primary); box-shadow: var(--shadow); transition: transform var(--t-ui), box-shadow var(--t-ui), background-color var(--t-ui); }
+.tile.live .ico { background: var(--primary-soft); color: var(--primary); }
+.tile.live .tnum { color: var(--primary); }
+.tile.live .go { color: var(--primary); font-weight: 700; white-space: nowrap; transition: transform var(--t-ui); }
+.tile.live:hover { transform: translateY(-2px); box-shadow: var(--shadow), 0 10px 24px color-mix(in srgb, var(--primary) 16%, transparent); }
+.tile.live:hover .go { transform: translateX(3px); }
+.tile.live:active { transform: translateY(0); }
+.tile.soon { background: transparent; border: 1.5px dashed var(--border); cursor: default; }
+.tile.soon .ico { background: var(--surface-2); color: var(--text-muted); }
+.tile.soon .ttl { font-weight: 500; }
+@media (max-width: 599px) {
+  .tile.soon { min-block-size: 0; grid-template-columns: 32px 1fr auto; grid-template-rows: auto auto; align-items: center; padding: 10px 12px; }
+  .tile.soon .ico { grid-row: 1 / span 2; inline-size: 32px; block-size: 32px; } .tile.soon .ico svg { inline-size: 24px; block-size: 24px; }
+  .tile.soon .tnum { grid-column: 2; grid-row: 1; } .tile.soon .ttl { grid-column: 2 / span 2; grid-row: 2; font-size: 14.5px; }
+  .tile.soon .tfoot { grid-column: 3; grid-row: 1; margin: 0; }
+}
+
+/* ---- How to use ---- */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s3); counter-reset: st; }
+@media (min-width: 820px) { .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.steps li { counter-increment: st; display: grid; gap: var(--s1); padding-block-start: var(--s2); border-block-start: 2px solid var(--border); }
+.steps li::before { content: counter(st, decimal-leading-zero); font: 600 13px var(--font-mono); color: var(--primary); }
+.steps h3 { font-size: var(--fs-2); }
+.steps p { color: var(--text-muted); font-size: 15px; }
+
+/* ---- Team ---- */
+.team { display: grid; gap: var(--s3); }
+@media (min-width: 760px) { .team { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.person { display: grid; grid-template-columns: auto 1fr; gap: var(--s3); align-items: center; padding: var(--s3); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+.photo { inline-size: clamp(96px, 24vw, 140px); aspect-ratio: 4 / 5; border-radius: 12px; overflow: hidden; background: var(--primary-soft); position: relative; margin: 0; }
+.photo img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: var(--focal, 50% 30%); }
+.photo .monogram { position: absolute; inset: 0; display: grid; place-items: center; font: 700 clamp(28px, 6vw, 40px) var(--font-head); color: var(--primary); letter-spacing: 1px; }
+.person .role { font: 700 12px var(--font-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--primary); }
+.person h3 { font-size: var(--fs-2); margin-block: 4px; }
+.person .aff { font-size: 14px; color: var(--text-muted); }
+.person .contact { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-block-start: var(--s1); }
+@media (max-width: 420px) { .person { grid-template-columns: 1fr; } }
+
+/* ---- References ---- */
+.refs { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s2); max-inline-size: 90ch; }
+.refs li { padding-inline-start: var(--s2); border-inline-start: 3px solid var(--border); font-size: 15px; }
+.refs li span { display: block; font-size: 13.5px; color: var(--text-muted); }
+
+/* ---- Reveal on scroll (only when JS runs) ---- */
+.js .reveal { opacity: 0; transform: translateY(12px); transition: opacity 300ms ease, transform 300ms cubic-bezier(.2,.8,.2,1); }
+.js .reveal.in { opacity: 1; transform: none; }
+
+/* ---- Reduced motion: final states, no movement ---- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .draw { stroke-dashoffset: 0; }
+  .js .reveal { opacity: 1; transform: none; }
+  .feature:hover, .tile.live:hover { transform: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ HEADER (same component as the chapters) ============ -->
+<header class="site-header">
+  <div class="header-inner">
+    <a class="home-link" href="./" aria-label="RCSD course home">
+      <span class="logo-badge"><img src="logo.png" width="44" height="44" alt=""></span>
+      <span class="brand">
+        <span class="course">Reinforced Concrete Structures Design</span>
+        <span class="uni">Sharif University of Technology · Department of Civil Engineering</span>
+      </span>
+    </a>
+    <div class="header-spacer"></div>
+    <nav class="hnav" aria-label="On this page">
+      <a href="#available">Chapters</a><a href="#roadmap">Roadmap</a><a href="#team">Teaching team</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/>
+      </svg>
+      <span class="lbl-light">Light</span><span class="lbl-dark">Dark</span>
+    </button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- ============ HERO ============ -->
+<section class="hero" aria-labelledby="h-hero">
+  <div class="container g12">
+    <div class="hero-text">
+      <p class="kicker">Course website · Interactive chapters</p>
+      <h1 id="h-hero"><span class="grad">Reinforced Concrete</span> Structures Design</h1>
+      <p class="promise">See how reinforced concrete beams and columns carry load — then design them, one interactive chapter at a time.</p>
+      <div class="progress-line">
+        <div class="rail" id="rail" aria-hidden="true"></div>
+        <p id="progressText"><strong>2 of 13</strong> chapters available · the rest are coming soon</p>
+      </div>
+      <div class="cta-row">
+        <a class="btn primary lg" href="#available">Explore available chapters <span class="arr" aria-hidden="true">↓</span></a>
+        <a class="textlink" href="#roadmap">See the full roadmap →</a>
+      </div>
+      <p class="basis">Built on Nilson's <i>Design of Concrete Structures</i> and the ACI 318 building code, with SI units throughout.</p>
+    </div>
+
+    <figure class="hero-fig">
+      <svg viewBox="0 0 640 450" role="img" aria-labelledby="hf-title">
+        <title id="hf-title">A simply supported beam with stirrups develops inclined shear cracks near its supports; below it, a column section and its axial load–moment interaction curve.</title>
+        <!-- Beam (Ch. 5): third-point loading, stirrups, inclined cracks in the shear spans -->
+        <g class="fade" style="--d:0ms">
+          <path class="hf-line" d="M236.7 14V48M403.3 14V48"/>
+          <path class="hf-arrow" d="M230.7 44l6 12l6-12zM397.3 44l6 12l6-12z"/>
+          <text class="hf-lbl" x="246" y="28">P</text><text class="hf-lbl" x="413" y="28">P</text>
+          <rect class="hf-beam" x="40" y="60" width="560" height="70" rx="3"/>
+          <path class="hf-line" d="M70 130l-12 20h24zM570 130l-12 20h24zM50 156h40M550 156h40"/>
+        </g>
+        <g class="fade" style="--d:150ms">
+          <path class="hf-steel" d="M90 67V123M113 67V123M136 67V123M159 67V123M182 67V123M205 67V123M435 67V123M458 67V123M481 67V123M504 67V123M527 67V123M550 67V123M260 67V123M320 67V123M380 67V123"/>
+          <path class="hf-bar" d="M50 120H590"/>
+        </g>
+        <path class="hf-crack flex draw" pathLength="1" style="--d:350ms" d="M300 130l1.5-12l-2-9M330 130l-1-15l1.5-7M360 130l1.2-13l-1.4-6"/>
+        <path class="hf-crack draw" pathLength="1" style="--d:550ms" d="M104 130l7-9l6-5l7-11l8-7l6-10l9-6"/>
+        <path class="hf-crack draw" pathLength="1" style="--d:650ms" d="M146 130l7-10l5-6l8-11l7-7l6-9l8-6"/>
+        <path class="hf-crack draw" pathLength="1" style="--d:600ms" d="M536 130l-7-9l-6-5l-7-11l-8-7l-6-10l-9-6"/>
+        <path class="hf-crack draw" pathLength="1" style="--d:700ms" d="M494 130l-7-10l-5-6l-8-11l-7-7l-6-9l-8-6"/>
+        <!-- Shear diagram -->
+        <g class="fade" style="--d:900ms">
+          <path class="hf-axis" d="M70 196H570"/>
+          <rect class="hf-soft" x="70" y="174" width="166.7" height="22"/>
+          <rect class="hf-soft" x="403.3" y="196" width="166.7" height="22"/>
+          <text class="hf-lbl ink" x="40" y="201">V</text>
+          <text class="hf-lbl hf-note" x="84" y="168">inclined cracks where V is high</text>
+        </g>
+        <!-- Column section + P–M interaction (Ch. 7) -->
+        <g class="fade" style="--d:1100ms">
+          <rect class="hf-beam" x="70" y="292" width="104" height="128" rx="3"/>
+          <path class="hf-steel" d="M80 302H164V410H80Z" stroke-dasharray="0" style="opacity:.55"/>
+          <circle class="hf-bardot" cx="88" cy="310" r="5"/><circle class="hf-bardot" cx="122" cy="310" r="5"/><circle class="hf-bardot" cx="156" cy="310" r="5"/>
+          <circle class="hf-bardot" cx="88" cy="356" r="5"/><circle class="hf-bardot" cx="156" cy="356" r="5"/>
+          <circle class="hf-bardot" cx="88" cy="402" r="5"/><circle class="hf-bardot" cx="122" cy="402" r="5"/><circle class="hf-bardot" cx="156" cy="402" r="5"/>
+          <path class="hf-dim" d="M70 432H174M70 428v8M174 428v8"/><text class="hf-lbl" x="114" y="448">b</text>
+          <path class="hf-axis" d="M250 440V258M250 400H610"/>
+          <path class="hf-arrow" d="M245 262l5-10l5 10zM606 395l10 5l-10 5z"/>
+          <text class="hf-lbl ink" x="262" y="262">P</text><text class="hf-lbl ink" x="596" y="420">M</text>
+        </g>
+        <path class="hf-curve draw" pathLength="1" style="--d:1250ms" d="M250 272H318C420 280 520 318 540 354C552 378 470 404 398 410C330 416 290 424 252 432"/>
+        <path class="hf-curve design fade" style="--d:1700ms" d="M250 307H296C366 312 434 338 448 362C456 378 400 396 352 400C304 404 278 410 252 416"/>
+        <g class="fade" style="--d:1800ms">
+          <circle class="hf-dot" cx="540" cy="354" r="6"/>
+          <text class="hf-lbl hf-note" x="554" y="344">balanced</text>
+          <text class="hf-lbl hf-note" x="330" y="296">nominal</text>
+          <text class="hf-lbl hf-note" x="300" y="384">design (φ)</text>
+        </g>
+      </svg>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ AVAILABLE NOW ============ -->
+<section class="section" id="available" aria-labelledby="h-available">
+  <div class="container">
+    <div class="sec-head reveal">
+      <p class="kicker">Available now</p>
+      <h2 id="h-available">Start with a live chapter</h2>
+      <p>Each chapter is a single interactive page: predict, change the inputs, and watch the mechanics respond. Works on phones, laptops and the classroom projector.</p>
+    </div>
+    <div class="features" id="featureHost">
+      <noscript>
+        <p><a href="05%20-%20Shear%20and%20Diagonal%20Tension%20in%20Beams/">Ch. 5 · Shear and Diagonal Tension in Beams</a></p>
+        <p><a href="07%20-%20Analysis%20and%20Design%20of%20Short%20Columns/">Ch. 7 · Analysis and Design of Short Columns</a></p>
+      </noscript>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ROADMAP ============ -->
+<section class="section" id="roadmap" aria-labelledby="h-roadmap">
+  <div class="container">
+    <div class="sec-head reveal">
+      <p class="kicker">Course roadmap</p>
+      <h2 id="h-roadmap">Thirteen chapters, one load path</h2>
+      <p>The course follows the path a load takes: from the material, through beams and columns, to slab systems and finally the ground. Live chapters open; the others are on their way.</p>
+    </div>
+    <div class="roadmap" id="roadmapHost"></div>
+  </div>
+</section>
+
+<!-- ============ HOW TO USE ============ -->
+<section class="section" id="how" aria-labelledby="h-how">
+  <div class="container">
+    <div class="sec-head reveal">
+      <p class="kicker">How to use this site</p>
+      <h2 id="h-how">Three steps per chapter</h2>
+    </div>
+    <ol class="steps reveal">
+      <li><h3>Open a chapter</h3><p>Pick a live chapter from the cards or the roadmap. Each one is a self-contained page; the header button brings you back here.</p></li>
+      <li><h3>Predict, then interact</h3><p>Guess the result first, then drag the sliders and hover the diagrams to see why the member behaves the way it does.</p></li>
+      <li><h3>Check against the references</h3><p>Every page cites the textbook and code clauses it follows. Use worked examples and quizzes to test yourself, and check designs by hand.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ TEACHING TEAM ============ -->
+<section class="section" id="team" aria-labelledby="h-team">
+  <div class="container">
+    <div class="sec-head reveal">
+      <p class="kicker">Teaching team</p>
+      <h2 id="h-team">Who runs the course</h2>
+    </div>
+    <div class="team" id="teamHost"></div>
+  </div>
+</section>
+
+<!-- ============ REFERENCES ============ -->
+<section class="section" id="refs" aria-labelledby="h-refs">
+  <div class="container">
+    <div class="sec-head reveal">
+      <p class="kicker">References</p>
+      <h2 id="h-refs">What the chapters are based on</h2>
+    </div>
+    <ul class="refs reveal" id="refsHost"></ul>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER (same component as the chapters) ============ -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>Instructor: <strong>Prof. Kiarash Mohtasham Dolatshahi</strong> | Teaching Assistant: <strong>Arman Hajmohammadi</strong></div>
+    <div>Reinforced Concrete Structures Design · Sharif University of Technology</div>
+  </div>
+</footer>
+
+<script>
+/* =====================================================================
+   CONFIG — people and references. Edit here.
+   TODO entries are placeholders: anything left empty is simply not shown.
+   Photos are plain files next to this page; overwrite them with the same
+   name (any size or aspect ratio — the frame crops with object-fit).
+   `focal` = CSS object-position for the crop (e.g. '50% 20%' keeps the top).
+   ===================================================================== */
+const CONFIG = {
+  people: [
+    {
+      name: 'Prof. Kiarash Mohtasham Dolatshahi', role: 'Course Instructor', initials: 'KMD',
+      affiliation: 'Department of Civil Engineering, Sharif University of Technology',
+      photo: ['Kiarash.jpg'], focal: '50% 30%',
+      alt: 'Portrait of Prof. Kiarash Mohtasham Dolatshahi',
+      links: [ /* TODO: e.g. { label: 'Email', href: 'mailto:…' }, { label: 'Faculty page', href: 'https://…' } */ ],
+    },
+    {
+      name: 'Arman Hajmohammadi', role: 'Teaching Assistant', initials: 'AH',
+      affiliation: 'Department of Civil Engineering, Sharif University of Technology',
+      // Arman.jpg is the intended file; Arman.png is tried next, then an initials monogram.
+      photo: ['Arman.jpg', 'Arman.png'], focal: '50% 30%',
+      alt: 'Portrait of Arman Hajmohammadi',
+      links: [ /* TODO: e.g. { label: 'Email', href: 'mailto:…' }, { label: 'Office hours', href: '…' } */ ],
+    },
+  ],
+  references: [
+    { text: 'Darwin, D., Dolan, C. W., and Nilson, A. H., <i>Design of Concrete Structures</i>, 15th edition, McGraw-Hill Education, 2016.', note: 'Cited as "Nilson" on each chapter (chapter, section, equation and figure numbers refer to this edition).' },
+    { text: 'ACI Committee 318, <i>Building Code for Structural Concrete — Code Requirements and Commentary</i> (ACI CODE-318-25), SI units, American Concrete Institute, 2025.', note: 'Each chapter states the code edition it follows.' },
+    { text: 'RCSD course notes (in Persian), compiled by Arman Hajmohammadi.', note: 'Course notation and page references on the chapter pages point to these notes.' },
+  ],
+};
+
+/* =====================================================================
+   CHAPTERS — the single source of truth for every chapter on this page.
+   To publish a chapter: put its index.html in `folder`, then set
+   status: 'live' and fill description / topics / code / practice.
+   `num` is THIS COURSE's chapter number; `nilson` cites the textbook.
+   ===================================================================== */
+const CHAPTERS = [
+  { num: 1,  title: 'Materials', folder: '01 - Materials', status: 'soon', icon: 'materials',
+    description: 'Properties of concrete and reinforcing steel that govern design.' },
+  { num: 2,  title: 'Flexural Analysis and Design of Beams', folder: '02 - Flexural Analysis and Design of Beams', status: 'soon', icon: 'flexure',
+    description: 'How reinforced concrete beams resist bending, and how to size them.' },
+  { num: 3,  title: 'Analysis and Design of One-Way Slabs', folder: '03 - Analysis and Design of One-Way Slabs', status: 'soon', icon: 'oneway',
+    description: 'Slabs that span in one direction, designed as unit-width strips.' },
+  { num: 4,  title: 'Serviceability', folder: '04 - Serviceability', status: 'soon', icon: 'service',
+    description: 'Control of deflections and crack widths under service loads.' },
+  { num: 5,  title: 'Shear and Diagonal Tension in Beams', folder: '05 - Shear and Diagonal Tension in Beams', status: 'live', icon: 'shear',
+    description: 'Why beams crack at about 45° near the supports, how stirrups carry shear once they do, and how to design them.',
+    topics: ['Diagonal tension', 'Crack types', 'Truss analogy', 'Stirrup design'],
+    code: 'ACI 318-25', nilson: 'Nilson Ch. 5', preview: 'shear',
+    practice: 'size and space stirrups in a design lab, step through a worked example, and answer eight check questions.',
+    tool: '10 short sections · Understand → Design → Practice' },
+  { num: 6,  title: 'Bond, Anchorage, and Development Length', folder: '06 - Bond, Anchorage, and Development Length', status: 'soon', icon: 'bond',
+    description: 'How force passes between bar and concrete, and how far bars must be embedded.' },
+  { num: 7,  title: 'Analysis and Design of Short Columns', folder: '07 - Analysis and Design of Short Columns', status: 'live', icon: 'pm',
+    description: 'Build the axial load–moment interaction diagram of a rectangular tied or spiral column from strain compatibility.',
+    topics: ['P–M interaction', 'Strain compatibility', 'Tied vs. spiral', 'Strength reduction φ'],
+    code: 'ABA 1400 / ACI 318-19', nilson: 'Nilson Ch. 9', preview: 'pm',
+    practice: 'change the section, inspect strains and stresses anywhere on the curve, and check an applied load (P<sub>u</sub>, M<sub>u</sub>).',
+    tool: 'P–M Interaction Explorer' },
+  { num: 8,  title: 'Slender Columns', folder: '08 - Slender columns', status: 'soon', icon: 'slender',
+    description: 'Columns whose length and second-order effects reduce their capacity.' },
+  { num: 9,  title: 'Analysis and Design of Slabs', folder: '09 - Analysis and design of slabs', status: 'soon', icon: 'twoway',
+    description: 'Slab systems that carry load in two directions.' },
+  { num: 10, title: 'Analysis and Design for Torsion', folder: '10 - Analysis and design for torsion', status: 'soon', icon: 'torsion',
+    description: 'Members under twisting moment and the reinforcement that resists it.' },
+  { num: 11, title: 'Footings and Foundations', folder: '11 - Footings and foundations', status: 'soon', icon: 'footing',
+    description: 'Footings that spread column and wall loads into the soil.' },
+  { num: 12, title: 'Retaining Walls', folder: '12 - Retaining walls', status: 'soon', icon: 'wall',
+    description: 'Walls that hold back soil against lateral earth pressure.' },
+  { num: 13, title: 'Seismic Design', folder: '13 - Seismic design', status: 'soon', icon: 'seismic',
+    description: 'Design and detailing of concrete structures for earthquake ground motion.' },
+];
+
+/* Roadmap parts (order of CHAPTERS is kept; parts only group consecutive numbers). */
+const PARTS = [
+  { id: 'I',   name: 'Bending',                  from: 1,  to: 4,  blurb: 'Material behaviour and members in flexure, including slabs that act as wide beams and their behaviour in service.' },
+  { id: 'II',  name: 'Shear and bond',           from: 5,  to: 6,  blurb: 'What keeps a flexural member from failing other than in bending: web reinforcement and bar anchorage.' },
+  { id: 'III', name: 'Columns',                  from: 7,  to: 8,  blurb: 'Compression members: short columns first, then slenderness.' },
+  { id: 'IV',  name: 'Systems and substructures', from: 9,  to: 13, blurb: 'Two-way systems and torsion, then the load path reaches the ground and the building as a whole.' },
+];
+
+/* 13 line icons: 32 × 32 grid, 3 px margin, 1.75 stroke, round caps and joins. */
+const ICONS = {
+  materials: '<path d="M5 4v23h23"/><path d="M5 27C8 18 12 9.5 17 8.6c4-.7 7.5 2.4 10.5 5.4"/><circle class="dot" cx="17" cy="8.6" r="1.4"/>',
+  flexure:   '<rect x="4" y="5" width="10" height="22" rx="1"/><path class="thin" d="M4 13.2h10" stroke-dasharray="1.6 2.2"/><circle class="dot" cx="7" cy="23.5" r="1.3"/><circle class="dot" cx="11" cy="23.5" r="1.3"/><path d="M22 5v22M22 5h3l-8 22h5"/>',
+  oneway:    '<path d="M4 13l10-5l14 7l-10 5z"/><path d="M4 13v3l14 7l10-5v-3M18 20v3"/><path class="thin" d="M19.6 10.8l-10 5M21.7 11.85l-10 5"/>',
+  service:   '<path d="M4 9.5q12 8 24 0"/><path d="M4 13.5q12 8 24 0"/><path d="M4 13.5l-1.8 3.6h3.6zM28 13.5l-1.8 3.6h3.6z"/><path d="M16 17.5l-.6-1.5l.8-1.2l-.4-1.3"/><path class="thin" d="M9 25.5h5.2M17.8 25.5H23M14.2 23.2v4.6M17.8 23.2v4.6"/>',
+  shear:     '<rect x="3" y="8" width="26" height="16" rx="1"/><path class="thin" d="M8 10.5v11M13 10.5v11M18 10.5v11M23 10.5v11"/><path d="M5.5 24l2.6-3.4l.4-2.1l2.6-3l.9-2.6M13.5 24l2.6-3.4l.4-2.1l2.6-3l.9-2.6"/>',
+  bond:      '<rect x="13" y="6" width="15" height="20" rx="1"/><path d="M3.5 15H25"/><path class="thin" d="M16.5 13.5v3M19.5 13.5v3M22.5 13.5v3"/><path d="M6.5 12l-3 3l3 3"/><path class="thin" d="M13 22.5h12M13 21v3M25 21v3"/>',
+  pm:        '<path d="M6 4v24M3 24h25"/><path d="M6 6.5h4c7.5.8 13.5 5.5 14.6 10.2c.7 3.2-5.5 6.6-18.4 9"/><circle class="dot" cx="24.6" cy="16.7" r="1.5"/>',
+  slender:   '<path d="M10 4.5h12M10 27.5h12"/><path d="M13 4.5q8 11.5 0 23M19 4.5q8 11.5 0 23"/><path class="thin" d="M16 4.5v23" stroke-dasharray="1.6 2.4"/>',
+  twoway:    '<path d="M4 12.5l13-6l11 7l-13 6z"/><path d="M4 12.5v8M15 19.5v8M28 13.5v8"/><path class="thin" d="M10.5 9.5l11 7M22.5 10l-13 6"/>',
+  torsion:   '<ellipse cx="8" cy="16" rx="3" ry="7"/><path d="M8 9h15M8 23h15M23 9a3 7 0 0 1 0 14"/><path class="thin" d="M8 9c6 0 9 14 15 14"/><path d="M27.5 9.5a2.5 6.5 0 0 1 0 13M25.6 21.4l1.9 1.1l.2-2.2"/>',
+  footing:   '<path d="M13 3.5v9.5M19 3.5v9.5"/><rect x="5" y="13" width="22" height="6" rx="1"/><path class="thin" d="M5 28.5h22"/><path d="M8 28v-6M13 28v-6M19 28v-6M24 28v-6M6.6 23.4L8 22l1.4 1.4M11.6 23.4L13 22l1.4 1.4M17.6 23.4L19 22l1.4 1.4M22.6 23.4L24 22l1.4 1.4"/>',
+  wall:      '<path d="M9 4h4v19H9zM4 23h20v4H4z"/><path class="thin" d="M13 6l10 17"/><path d="M17.7 14H14.4M15.9 12.5l-1.5 1.5l1.5 1.5M20.9 19.5h-6.5M15.9 18l-1.5 1.5l1.5 1.5"/>',
+  seismic:   '<path class="thin" d="M8 24V7h14v17" stroke-dasharray="1.6 2.4"/><path d="M8 24L11 7h14l-3 17"/><path d="M4 24h24"/><path d="M10 28.5h12M12 27l-2 1.5l2 1.5M20 27l2 1.5l-2 1.5"/>',
+};
+const icon = k => `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><style>.dot{fill:currentColor;stroke:none}.thin{stroke-width:1.25}</style>${ICONS[k] || ''}</svg>`;
+
+/* Feature-card previews (richer drawings of each live chapter). */
+const PREVIEWS = {
+  shear: `<svg viewBox="0 0 480 220" aria-hidden="true" focusable="false">
+    <rect class="hf-beam" x="24" y="44" width="432" height="120" rx="3"/>
+    <path class="hf-line" d="M60 164l-12 20h24zM36 190h48"/>
+    <path class="hf-line" d="M400 6V36"/><path class="hf-arrow" d="M394 32l6 12l6-12z"/>
+    <path class="hf-axis" d="M84 150L124 58M124 150L164 58M164 150L204 58M204 150L244 58M244 150L284 58M284 150L324 58" stroke-dasharray="4 5"/>
+    <path class="hf-steel" d="M104 52V156M144 52V156M184 52V156M224 52V156M264 52V156M304 52V156M344 52V156" style="stroke-width:2.2"/>
+    <path class="hf-bar" d="M32 150H448M32 58H448" style="stroke-width:3.4"/>
+    <path class="hf-crack" d="M118 164l9-13l6-6l9-15l10-9l8-14l11-9l7-12l10-8" />
+    <circle class="hf-dot" cx="144" cy="131" r="5"/><circle class="hf-dot" cx="184" cy="97" r="5"/>
+    <text class="pv-eq" x="300" y="198">V<tspan dy="4" font-size="11">s</tspan><tspan dy="-4"> = A</tspan><tspan dy="4" font-size="11">v</tspan><tspan dy="-4"> f</tspan><tspan dy="4" font-size="11">yt</tspan><tspan dy="-4"> d / s</tspan></text>
+    <text class="pv-lbl" x="140" y="30">stirrups crossing the crack</text>
+  </svg>`,
+  pm: `<svg viewBox="0 0 480 220" aria-hidden="true" focusable="false">
+    <rect class="hf-beam" x="34" y="40" width="96" height="140" rx="3"/>
+    <circle class="hf-bardot" cx="50" cy="56" r="6"/><circle class="hf-bardot" cx="82" cy="56" r="6"/><circle class="hf-bardot" cx="114" cy="56" r="6"/>
+    <circle class="hf-bardot" cx="50" cy="164" r="6"/><circle class="hf-bardot" cx="82" cy="164" r="6"/><circle class="hf-bardot" cx="114" cy="164" r="6"/>
+    <rect x="34" y="40" width="96" height="44" style="fill:var(--primary);opacity:.14"/>
+    <path class="hf-axis" d="M26 98H138" stroke-dasharray="4 4"/><text class="pv-lbl" x="140" y="102">c</text>
+    <path class="hf-axis" d="M200 206V16M200 172H466"/>
+    <path class="hf-curve" d="M200 30H254C334 36 404 70 420 104C430 126 370 152 316 158C268 164 232 172 202 184"/>
+    <path class="hf-curve design" d="M200 62H240C296 66 346 90 358 114C364 128 324 146 286 150C250 154 226 160 202 168"/>
+    <path class="hf-axis" d="M200 172L330 92" stroke-dasharray="3 4"/>
+    <circle cx="300" cy="110" r="6" style="fill:var(--surface);stroke:var(--text);stroke-width:2"/>
+    <circle class="hf-dot" cx="420" cy="104" r="6"/>
+    <text class="pv-lbl" x="210" y="24">P</text><text class="pv-lbl" x="452" y="192">M</text>
+    <text class="pv-lbl" x="222" y="100">(M<tspan baseline-shift="sub" font-size="9">u</tspan>, P<tspan baseline-shift="sub" font-size="9">u</tspan>)</text>
+    <text class="pv-lbl" x="424" y="78" style="font-size:11px">balanced</text>
+  </svg>`,
+};
+
+/* ---------------- Rendering ---------------- */
+const $ = id => document.getElementById(id);
+const two = n => String(n).padStart(2, '0');
+const hrefOf = c => encodeURI(c.folder) + '/';       // relative, works under the /RCSD-Website/ project prefix
+const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+const live = CHAPTERS.filter(c => c.status === 'live');
+
+// hero progress rail + line
+$('rail').innerHTML = CHAPTERS.map(c => `<span class="${c.status === 'live' ? 'on' : ''}" title="Ch. ${c.num} · ${esc(c.title)}"></span>`).join('');
+$('progressText').innerHTML = `<strong>${live.length} of ${CHAPTERS.length}</strong> chapters available · the rest are coming soon`;
+
+// feature cards
+$('featureHost').innerHTML = live.map(c => `
+  <article class="feature reveal" aria-labelledby="f-${c.num}">
+    <div class="preview">${PREVIEWS[c.preview] || ''}</div>
+    <div class="body">
+      <div class="f-head">
+        <span class="bignum" aria-hidden="true">${two(c.num)}</span>
+        <p class="f-kicker"><span>Ch. ${c.num}</span><span class="pill live">Available</span></p>
+        <h3 id="f-${c.num}">${esc(c.title)}</h3>
+      </div>
+      <p class="desc">${esc(c.description)}</p>
+      <ul class="chips" aria-label="Topics">${(c.topics || []).map(t => `<li class="chip">${esc(t)}</li>`).join('')}</ul>
+      <p class="practice"><b>What you'll practise:</b> ${c.practice}</p>
+      <div class="meta-row"><span class="pill">${esc(c.code)}</span>${c.nilson ? `<span class="pill muted">${esc(c.nilson)}</span>` : ''}<span class="pill muted">SI units</span></div>
+      <div class="f-foot">
+        <span class="tool">${esc(c.tool || '')}</span>
+        <a class="btn primary btn-open" href="${hrefOf(c)}">Open chapter<span class="sr-only">: Ch. ${c.num}, ${esc(c.title)}</span> <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </article>`).join('');
+
+// roadmap
+$('roadmapHost').innerHTML = PARTS.map(p => {
+  const items = CHAPTERS.filter(c => c.num >= p.from && c.num <= p.to);
+  return `<section class="part reveal" aria-labelledby="part-${p.id}">
+    <span class="part-node" aria-hidden="true">${p.id}</span>
+    <div class="part-head">
+      <span class="range">Part ${p.id} · Ch. ${p.from}–${p.to}</span>
+      <h3 id="part-${p.id}">${esc(p.name)}</h3>
+      <p>${esc(p.blurb)}</p>
+    </div>
+    <ol class="tiles" role="list">${items.map(c => c.status === 'live'
+      ? `<li><a class="tile live" href="${hrefOf(c)}" aria-label="Ch. ${c.num} · ${esc(c.title)} (available, open chapter)">
+           <span class="ico">${icon(c.icon)}</span><span class="tnum">${two(c.num)}</span><span class="ttl">${esc(c.title)}</span>
+           <span class="tfoot"><span class="pill live">Available</span><span class="go" aria-hidden="true">Open →</span></span></a></li>`
+      : `<li><div class="tile soon" aria-disabled="true" title="${esc(c.description)}">
+           <span class="ico">${icon(c.icon)}</span><span class="tnum">${two(c.num)}</span><span class="ttl">${esc(c.title)}</span>
+           <span class="tfoot"><span class="pill soon">Coming soon</span></span></div></li>`).join('')}</ol>
+  </section>`;
+}).join('');
+
+// teaching team (photo files can be swapped; failing files fall back in order, then to initials)
+$('teamHost').replaceChildren(...CONFIG.people.map(p => {
+  const card = document.createElement('article');
+  card.className = 'person reveal';
+  card.innerHTML = `<figure class="photo" style="--focal:${esc(p.focal || '50% 30%')}"></figure>
+    <div><p class="role">${esc(p.role)}</p><h3>${esc(p.name)}</h3><p class="aff">${esc(p.affiliation || '')}</p>
+    ${(p.links || []).filter(l => l && l.href).length ? `<p class="contact">${p.links.filter(l => l && l.href).map(l => `<a class="textlink" href="${esc(l.href)}">${esc(l.label)}</a>`).join('')}</p>` : ''}</div>`;
+  const fig = card.querySelector('.photo'), srcs = [...(p.photo || [])];
+  const mono = () => { fig.innerHTML = `<span class="monogram" role="img" aria-label="${esc(p.alt)} (photo unavailable)">${esc(p.initials)}</span>`; };
+  const next = () => {
+    const src = srcs.shift(); if (!src) return mono();
+    const img = new Image(320, 400);
+    img.alt = p.alt; img.decoding = 'async'; img.loading = 'lazy';
+    img.onerror = () => { img.remove(); next(); };
+    img.src = src; fig.replaceChildren(img);
+  };
+  next();
+  return card;
+}));
+
+// references
+$('refsHost').innerHTML = CONFIG.references.map(r => `<li>${r.text}<span>${esc(r.note || '')}</span></li>`).join('');
+
+/* ---------------- Theme (shared with every chapter page) ----------------
+   Follows the OS preference until the user clicks the toggle; the manual
+   choice is saved in localStorage ('rcsd-theme') so it carries across pages. */
+(function themeInit() {
+  const root = document.documentElement, btn = $('themeToggle');
+  const mq = window.matchMedia('(prefers-color-scheme: dark)');
+  let userChoice = null;
+  const read = () => { try { const s = localStorage.getItem('rcsd-theme'); return s === 'light' || s === 'dark' ? s : null; } catch (e) { return null; } };
+  const apply = t => { root.dataset.theme = t; btn.setAttribute('aria-pressed', t === 'dark'); };
+  userChoice = read();
+  apply(userChoice || (mq.matches ? 'dark' : 'light'));
+  mq.addEventListener('change', e => { if (!userChoice) apply(e.matches ? 'dark' : 'light'); });
+  btn.addEventListener('click', () => { userChoice = root.dataset.theme === 'dark' ? 'light' : 'dark'; apply(userChoice); try { localStorage.setItem('rcsd-theme', userChoice); } catch (e) {} });
+  window.addEventListener('pageshow', e => { if (e.persisted) { userChoice = read(); apply(userChoice || (mq.matches ? 'dark' : 'light')); } });
+})();
+
+/* ---------------- Reveal on scroll ---------------- */
+(function reveal() {
+  const els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) { els.forEach(el => el.classList.add('in')); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px' });
+  els.forEach(el => io.observe(el));
+})();
+</script>
+</body>
+</html>
