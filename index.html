@@ -266,6 +266,8 @@ img { max-inline-size: 100%; }
 /* ---- Feature cards (available now) ---- */
 .features { display: grid; gap: var(--s3); }
 @media (min-width: 900px) { .features { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 900px) and (max-width: 1199px) { .features > .feature:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; inline-size: calc((100% - var(--s3)) / 2); } }   /* a lone last card stays card-sized, centred */
+@media (min-width: 1200px) { .features { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .feature { position: relative; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
   box-shadow: var(--shadow); overflow: hidden; transition: transform var(--t-ui), box-shadow var(--t-ui), border-color var(--t-ui); }
 .feature:hover { transform: translateY(-3px); border-color: var(--primary); box-shadow: var(--shadow), 0 14px 32px color-mix(in srgb, var(--primary) 14%, transparent); }
@@ -303,14 +305,14 @@ img { max-inline-size: 100%; }
 .part-head h3 { font-size: var(--fs-2); }
 .part-head p { font-size: 14px; color: var(--text-muted); }
 .tiles { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); align-content: start; }
-.tiles li { display: flex; }
-.tile { flex: 1; display: grid; grid-template-columns: 40px 1fr; grid-template-rows: auto 1fr auto; column-gap: 12px; row-gap: 4px; min-block-size: 112px;
+.tiles li { display: flex; min-inline-size: 0; }
+.tile { flex: 1; min-inline-size: 0; display: grid; grid-template-columns: 40px minmax(0, 1fr); grid-template-rows: auto 1fr auto; column-gap: 12px; row-gap: 4px; min-block-size: 112px;
   padding: 14px; border-radius: 12px; text-decoration: none; color: var(--text); }
 .tile .ico { grid-row: 1 / span 3; inline-size: 40px; block-size: 40px; border-radius: 10px; display: grid; place-items: center; }
 .tile .ico svg { inline-size: 28px; block-size: 28px; }
 .tile .tnum { font: 600 12.5px var(--font-mono); color: var(--text-muted); letter-spacing: .04em; }
 .tile .ttl { font: 600 15px/1.35 var(--font-ui); }
-.tile .tfoot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-block-start: 6px; }
+.tile .tfoot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 8px; margin-block-start: 6px; }   /* wraps instead of widening the tile past its column */
 .tile.live { background: var(--surface); border: 1.5px solid var(--primary); box-shadow: var(--shadow); transition: transform var(--t-ui), box-shadow var(--t-ui), background-color var(--t-ui); }
 .tile.live .ico { background: var(--primary-soft); color: var(--primary); }
 .tile.live .tnum { color: var(--primary); }
@@ -428,7 +430,7 @@ img { max-inline-size: 100%; }
       <p class="promise">See how reinforced concrete beams and columns carry load — then design them, one interactive chapter at a time.</p>
       <div class="progress-line">
         <div class="rail" id="rail" aria-hidden="true"></div>
-        <p id="progressText"><strong>2 of 13</strong> chapters available · the rest are coming soon</p>
+        <p id="progressText"><strong>3 of 13</strong> chapters available · the rest are coming soon</p>
       </div>
       <div class="cta-row">
         <a class="btn primary lg" href="#available">Explore available chapters <span class="arr" aria-hidden="true">↓</span></a>
@@ -659,8 +661,12 @@ const CHAPTERS = [
     code: 'ACI 318-25', nilson: 'Nilson Ch. 5', preview: 'shear',
     practice: 'size and space stirrups in a design lab, step through a worked example, and answer eight check questions.',
     tool: '10 short sections · Understand → Design → Practice' },
-  { num: 6,  title: 'Bond, Anchorage, and Development Length', folder: '06 - Bond, Anchorage, and Development Length', status: 'soon', icon: 'bond',
-    description: 'How force passes between bar and concrete, and how far bars must be embedded.' },
+  { num: 6,  title: 'Bond, Anchorage, and Development Length', folder: '06 - Bond, Anchorage, and Development Length', status: 'live', icon: 'bond',
+    description: 'How deformed bars grip concrete, why the concrete splits or the bar pulls out, and how long a bar, hook or splice must be to develop its strength.',
+    topics: ['Flexural bond', 'Development length', 'Hooks and heads', 'Splices and cut-offs'],
+    code: 'ACI 318-25', nilson: 'Nilson Ch. 6', preview: 'bond',
+    practice: 'size anchorages in a lab, drag bar cut-offs along a capacity staircase, step through two worked examples, and answer ten check questions.',
+    tool: '10 short sections · Understand → Design → Practice' },
   { num: 7,  title: 'Analysis and Design of Short Columns', folder: '07 - Analysis and Design of Short Columns', status: 'live', icon: 'pm',
     description: 'Build the axial load–moment interaction diagram of a rectangular tied or spiral column from strain compatibility.',
     topics: ['P–M interaction', 'Strain compatibility', 'Tied vs. spiral', 'Strength reduction φ'],
@@ -720,6 +726,20 @@ const PREVIEWS = {
     <circle class="hf-dot" cx="144" cy="131" r="5"/><circle class="hf-dot" cx="184" cy="97" r="5"/>
     <text class="pv-eq" x="300" y="198">V<tspan dy="4" font-size="11">s</tspan><tspan dy="-4"> = A</tspan><tspan dy="4" font-size="11">v</tspan><tspan dy="-4"> f</tspan><tspan dy="4" font-size="11">yt</tspan><tspan dy="-4"> d / s</tspan></text>
     <text class="pv-lbl" x="140" y="30">stirrups crossing the crack</text>
+  </svg>`,
+  bond: `<svg viewBox="0 0 480 220" aria-hidden="true" focusable="false">
+    <rect class="hf-beam" x="24" y="52" width="300" height="116" rx="3"/>
+    <path class="hf-crack" d="M324 104l-9-8l-4-12l-8-7M324 116l-10 9l-3 12l-9 8M292 104l-6-10l-2-9"/>
+    <path class="hf-bar" d="M450 110H76a16 16 0 0 0-16 16v28" style="stroke-width:7"/>
+    <path class="hf-line" d="M96 104l3-3M118 104l3-3M140 104l3-3M162 104l3-3M184 104l3-3M206 104l3-3M228 104l3-3M250 104l3-3M272 104l3-3M294 104l3-3M340 104l3-3M362 104l3-3M384 104l3-3M406 104l3-3M428 104l3-3"/>
+    <path class="hf-axis" d="M300 90H272M244 90H222M196 90H180M156 90H146"/>
+    <path class="hf-arrow" d="M266 86l-8 4l8 4zM218 86l-8 4l8 4zM176 86l-7 4l7 4zM143 87l-6 3l6 3z"/>
+    <path class="hf-arrow" d="M452 104l14 6l-14 6z"/>
+    <path class="hf-dim" d="M44 38H324M44 32v12M324 32v12"/>
+    <text class="pv-lbl" x="184" y="28" text-anchor="middle">development length</text>
+    <text class="pv-lbl" x="146" y="78">bond on the ribs</text>
+    <text class="pv-lbl" x="392" y="96" text-anchor="middle">pull</text>
+    <text class="pv-eq" x="246" y="200">ℓ<tspan dy="4" font-size="11">d</tspan><tspan dy="-4"> ∝ f</tspan><tspan dy="4" font-size="11">y</tspan><tspan dy="-4"> d</tspan><tspan dy="4" font-size="11">b</tspan><tspan dy="-4"> / √f′</tspan><tspan dy="4" font-size="11">c</tspan></text>
   </svg>`,
   pm: `<svg viewBox="0 0 480 220" aria-hidden="true" focusable="false">
     <rect class="hf-beam" x="34" y="40" width="96" height="140" rx="3"/>
