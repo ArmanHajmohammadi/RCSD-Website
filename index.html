@@ -336,8 +336,28 @@ img { max-inline-size: 100%; }
 .steps h3 { font-size: var(--fs-2); }
 .steps p { color: var(--text-muted); font-size: 15px; }
 
-/* ---- About: instructor first, website author below (one column) ---- */
-.people { display: grid; gap: var(--s3); max-inline-size: 760px; }
+/* ---- About: instructor card on top, developer card below; RC illustration beside them ---- */
+.about-grid { display: grid; gap: var(--s4); align-items: stretch; }
+@media (min-width: 900px) { .about-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--s5); } }
+.people { display: grid; gap: var(--s3); }
+/* RC column illustration beside the cards */
+.rc-art { margin: 0; padding: var(--s3); border: 1px solid var(--border); border-radius: var(--radius); background-color: var(--surface);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 24px 24px; }
+.rc-art { display: grid; place-items: center; }
+.rc-art svg { display: block; inline-size: 100%; block-size: auto; max-block-size: 350px; }
+@media (max-width: 899px) { .rc-art { justify-self: center; inline-size: 100%; max-inline-size: 460px; } }
+.rc-conc { fill: var(--surface-2); stroke: var(--text); stroke-width: 1.6; stroke-linejoin: round; }
+.rc-agg { fill: var(--text-muted); opacity: .38; }
+.rc-bar { fill: none; stroke: var(--primary); stroke-width: 4.5; stroke-linecap: round; }
+.rc-tie { fill: none; stroke: var(--primary); stroke-width: 2; }
+.rc-hidden { fill: none; stroke: var(--primary); stroke-width: 1.6; stroke-dasharray: 5 4; opacity: .6; }
+.rc-dot { fill: var(--primary); }
+.rc-cut { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; }
+.rc-cutarrow { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.rc-lead { fill: none; stroke: var(--text-muted); stroke-width: 1; }
+.rc-lbl { font: 500 12.5px var(--font-mono); fill: var(--text-muted); }
+.rc-lbl.rc-ink { fill: var(--text); font-weight: 600; }
+.rc-lbl.rc-acc { fill: var(--accent); font-weight: 600; }
 .person { display: grid; grid-template-columns: auto 1fr; gap: var(--s3); align-items: center; padding: var(--s3); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
 /* Circular portrait frame. The photo is positioned by JS from its face box so every face is centred and the same size. */
 .photo { inline-size: clamp(104px, 22vw, 136px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--primary-soft); position: relative; margin: 0; flex: none;
@@ -349,9 +369,8 @@ img { max-inline-size: 100%; }
 .person .role { font: 700 12px var(--font-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--primary); }
 .person h3 { font-size: var(--fs-2); margin-block: 4px; }
 .person .aff { font-size: 14px; color: var(--text-muted); }
-.person .note { font-size: 14.5px; margin-block-start: 6px; }
 .person .contact { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-block-start: var(--s1); }
-@media (max-width: 420px) { .person { grid-template-columns: 1fr; justify-items: start; } }
+@media (max-width: 480px) { .person { grid-template-columns: 1fr; justify-items: start; } }   /* photo above text keeps the two-line affiliation intact */
 
 /* ---- References ---- */
 .refs { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s2); max-inline-size: 90ch; }
@@ -515,14 +534,49 @@ img { max-inline-size: 100%; }
   </div>
 </section>
 
-<!-- ============ ABOUT: INSTRUCTOR AND WEBSITE AUTHOR ============ -->
+<!-- ============ ABOUT: COURSE INSTRUCTOR AND DEVELOPER ============ -->
 <section class="section" id="about" aria-labelledby="h-about">
   <div class="container">
     <div class="sec-head reveal">
       <p class="kicker">About</p>
-      <h2 id="h-about">Course instructor and website author</h2>
+      <h2 id="h-about">Course instructor and developer</h2>
     </div>
-    <div class="people" id="peopleHost"></div>
+    <div class="about-grid">
+      <div class="people" id="peopleHost"></div>
+      <figure class="rc-art reveal">
+        <svg viewBox="0 0 480 440" role="img" aria-labelledby="rc-art-t">
+          <title id="rc-art-t">Reinforced concrete column on a footing: the lower part is cast concrete, the upper part shows the exposed cage of longitudinal bars and ties, with cross-section A–A.</title>
+          <!-- footing and cast part of the column (break line where the concrete stops) -->
+          <rect class="rc-conc" x="92" y="380" width="216" height="40" rx="2"/>
+          <path class="rc-conc" d="M152 380V214l12-8 12 10 14-12 14 10 14-12 14 10 16-6V380Z"/>
+          <g class="rc-agg"><circle cx="185.2" cy="246.6" r="1.4"/><circle cx="188.7" cy="232.7" r="1.8"/><circle cx="193.7" cy="348.0" r="1.4"/><circle cx="207.0" cy="233.3" r="2.8"/><circle cx="193.2" cy="305.1" r="2.2"/><circle cx="205.1" cy="326.3" r="1.4"/><circle cx="206.9" cy="319.8" r="2.2"/><circle cx="205.4" cy="316.9" r="2.8"/><circle cx="215.2" cy="288.1" r="2.2"/><circle cx="188.4" cy="261.3" r="1.8"/><circle cx="216.7" cy="260.6" r="2.2"/><circle cx="219.3" cy="267.2" r="1.4"/><circle cx="221.6" cy="246.8" r="2.8"/><circle cx="193.4" cy="368.3" r="1.4"/><circle cx="222.2" cy="310.0" r="2.2"/><circle cx="186.6" cy="276.5" r="2.8"/><circle cx="206.7" cy="292.4" r="1.4"/><circle cx="213.8" cy="233.1" r="2.2"/><circle cx="212.4" cy="373.0" r="2.8"/><circle cx="181.9" cy="281.9" r="2.2"/><circle cx="159.9" cy="293.3" r="1.8"/><circle cx="209.3" cy="298.1" r="1.8"/><circle cx="222.5" cy="243.4" r="1.8"/><circle cx="191.4" cy="361.5" r="2.8"/><circle cx="226.8" cy="353.6" r="2.2"/><circle cx="217.3" cy="372.0" r="2.8"/><circle cx="172.8" cy="258.8" r="1.8"/><circle cx="159.0" cy="348.7" r="1.8"/><circle cx="180.1" cy="224.6" r="2.8"/><circle cx="184.8" cy="242.8" r="1.4"/><circle cx="191.1" cy="296.2" r="2.8"/><circle cx="175.5" cy="248.3" r="2.2"/><circle cx="208.5" cy="239.4" r="1.8"/><circle cx="209.6" cy="234.5" r="1.8"/><circle cx="223.3" cy="391.9" r="2.2"/><circle cx="292.9" cy="403.7" r="2.8"/><circle cx="123.1" cy="410.1" r="2.8"/><circle cx="196.0" cy="396.1" r="1.8"/><circle cx="118.8" cy="396.9" r="2.2"/><circle cx="195.6" cy="406.0" r="1.4"/><circle cx="139.9" cy="412.8" r="2.2"/><circle cx="127.9" cy="402.1" r="1.4"/><circle cx="252.7" cy="395.8" r="1.4"/><circle cx="240.0" cy="394.8" r="2.2"/><circle cx="283.3" cy="397.2" r="1.8"/><circle cx="206.6" cy="408.3" r="2.2"/><circle cx="227.8" cy="403.9" r="1.8"/><circle cx="262.4" cy="409.3" r="1.8"/><circle cx="138.8" cy="400.8" r="1.4"/><circle cx="299.9" cy="408.5" r="2.8"/><circle cx="150.9" cy="406.0" r="2.2"/><circle cx="189.2" cy="412.4" r="2.2"/><circle cx="292.8" cy="397.5" r="1.8"/><circle cx="118.8" cy="400.2" r="2.2"/><circle cx="139.7" cy="404.2" r="1.4"/><circle cx="195.8" cy="405.0" r="1.4"/><circle cx="268.3" cy="391.1" r="2.8"/><circle cx="257.6" cy="407.5" r="2.8"/><circle cx="279.4" cy="399.3" r="2.2"/><circle cx="115.7" cy="412.6" r="2.8"/></g>
+          <!-- bars and ties hidden inside the concrete (dashed, as on a drawing) -->
+          <path class="rc-hidden" d="M166 214V404H128M200 210V404M234 212V404H272 M158 232H242M158 258H242M158 284H242M158 310H242M158 336H242M158 362H242"/>
+          <!-- exposed cage: ties behind, then bars -->
+          <g class="rc-tie"><rect x="157" y="50" width="86" height="9" rx="3"/><rect x="157" y="76" width="86" height="9" rx="3"/><rect x="157" y="102" width="86" height="9" rx="3"/><rect x="157" y="128" width="86" height="9" rx="3"/><rect x="157" y="154" width="86" height="9" rx="3"/><rect x="157" y="180" width="86" height="9" rx="3"/></g>
+          <path class="rc-bar" d="M166 214V34M200 210V30M234 212V34"/>
+          <!-- tie spacing -->
+          <path class="rc-lead" d="M140 106V132M134 106h12M134 132h12"/>
+          <text class="rc-lbl" x="122" y="124">s</text>
+          <!-- labels -->
+          <path class="rc-lead" d="M236 64H258M245 133H258M246 244H258"/>
+          <text class="rc-lbl" x="262" y="68">longitudinal bars</text>
+          <text class="rc-lbl" x="262" y="137">ties</text>
+          <text class="rc-lbl" x="262" y="248">concrete</text>
+          <text class="rc-lbl" x="84" y="405" text-anchor="end">footing</text>
+          <!-- section cut A–A -->
+          <path class="rc-cut" d="M128 300H148M252 300H272"/>
+          <path class="rc-cutarrow" d="M131 300v-12l-5 6M131 288l5 6M269 300v-12l-5 6M269 288l5 6"/>
+          <text class="rc-lbl rc-acc" x="116" y="296">A</text><text class="rc-lbl rc-acc" x="278" y="296">A</text>
+          <!-- cross-section A–A -->
+          <text class="rc-lbl rc-ink" x="384" y="264" text-anchor="middle">A–A</text>
+          <rect class="rc-conc" x="334" y="274" width="100" height="100" rx="2"/>
+          <rect class="rc-tie" x="344" y="284" width="80" height="80" rx="5"/>
+          <g class="rc-dot"><circle cx="352" cy="292" r="5.5"/><circle cx="384" cy="292" r="5.5"/><circle cx="416" cy="292" r="5.5"/><circle cx="352" cy="324" r="5.5"/><circle cx="416" cy="324" r="5.5"/><circle cx="352" cy="356" r="5.5"/><circle cx="384" cy="356" r="5.5"/><circle cx="416" cy="356" r="5.5"/></g>
+          <path class="rc-lead" d="M334 384H434M334 380v8M434 380v8"/><text class="rc-lbl" x="384" y="400" text-anchor="middle">b</text>
+        </svg>
+      </figure>
+    </div>
   </div>
 </section>
 
@@ -542,7 +596,7 @@ img { max-inline-size: 100%; }
 <!-- ============ FOOTER (same component as the chapters) ============ -->
 <footer class="site-footer">
   <div class="footer-inner">
-    <div>Instructor: <strong>Prof. Kiarash Mohtasham Dolatshahi</strong> | Website by <strong>Arman Hajmohammadi</strong></div>
+    <div>Instructor: <strong>Prof. Kiarash Mohtasham Dolatshahi</strong> | Developer: <strong>Arman Hajmohammadi</strong></div>
     <div>Reinforced Concrete Structures Design · Sharif University of Technology</div>
   </div>
 </footer>
@@ -564,15 +618,14 @@ const CONFIG = {
   people: [
     {
       name: 'Prof. Kiarash Mohtasham Dolatshahi', role: 'Course Instructor', initials: 'KMD',
-      affiliation: 'Department of Civil Engineering, Sharif University of Technology',
+      affiliation: ['Department of Civil Engineering,', 'Sharif University of Technology'],   // one entry per line
       photo: ['Kiarash.jpg'], face: { cx: 0.5075, cy: 0.425, h: 0.45 },   // measured with OpenCV face detection (400 × 400 photo)
       alt: 'Portrait of Prof. Kiarash Mohtasham Dolatshahi',
       links: [ /* TODO: e.g. { label: 'Email', href: 'mailto:…' }, { label: 'Faculty page', href: 'https://…' } */ ],
     },
     {
-      name: 'Arman Hajmohammadi', role: 'Website author', initials: 'AH',
-      affiliation: 'Teaching Assistant, Department of Civil Engineering, Sharif University of Technology',
-      note: 'Designs, builds and maintains this website.',
+      name: 'Arman Hajmohammadi', role: 'Developer', initials: 'AH',
+      affiliation: ['Department of Civil Engineering,', 'Sharif University of Technology'],
       // If the photo file is missing, an initials monogram is shown instead.
       photo: ['Arman.png'], face: { cx: 0.5, cy: 0.5195, h: 0.3887 },     // measured with OpenCV face detection (1024 × 1024 photo)
       alt: 'Portrait of Arman Hajmohammadi',
@@ -582,7 +635,6 @@ const CONFIG = {
   references: [
     { text: 'Darwin, D., Dolan, C. W., and Nilson, A. H., <i>Design of Concrete Structures</i>, 15th edition, McGraw-Hill Education, 2016.', note: 'Cited as "Nilson" on each chapter (chapter, section, equation and figure numbers refer to this edition).' },
     { text: 'ACI Committee 318, <i>Building Code for Structural Concrete — Code Requirements and Commentary</i> (ACI CODE-318-25), SI units, American Concrete Institute, 2025.', note: 'The code basis of every chapter (clause, table and equation numbers refer to this edition).' },
-    { text: 'RCSD course notes (in Persian), compiled by Arman Hajmohammadi.', note: 'Course notation and page references on the chapter pages point to these notes.' },
   ],
 };
 
@@ -739,7 +791,7 @@ $('roadmapHost').innerHTML = PARTS.map(p => {
   </section>`;
 }).join('');
 
-// instructor and website author (photo files can be swapped; failing files fall back in order, then to initials)
+// course instructor and developer (photo files can be swapped; failing files fall back in order, then to initials)
 /* Scale and shift a photo inside its circle so the face box is centred and FACE_SIZE × the diameter tall.
    Sizes are % of the circle, so the crop is the same at every screen size. Never leaves a gap at an edge. */
 function placeFace(img, face) {
@@ -754,7 +806,7 @@ $('peopleHost').replaceChildren(...CONFIG.people.map(p => {
   const card = document.createElement('article');
   card.className = 'person reveal';
   card.innerHTML = `<figure class="photo"></figure>
-    <div><p class="role">${esc(p.role)}</p><h3>${esc(p.name)}</h3><p class="aff">${esc(p.affiliation || '')}</p>${p.note ? `<p class="note">${esc(p.note)}</p>` : ''}
+    <div><p class="role">${esc(p.role)}</p><h3>${esc(p.name)}</h3><p class="aff">${[].concat(p.affiliation || []).map(esc).join('<br>')}</p>
     ${(p.links || []).filter(l => l && l.href).length ? `<p class="contact">${p.links.filter(l => l && l.href).map(l => `<a class="textlink" href="${esc(l.href)}">${esc(l.label)}</a>`).join('')}</p>` : ''}</div>`;
   const fig = card.querySelector('.photo'), srcs = [...(p.photo || [])];
   const mono = () => { fig.innerHTML = `<span class="monogram" role="img" aria-label="${esc(p.alt)} (photo unavailable)">${esc(p.initials)}</span>`; };

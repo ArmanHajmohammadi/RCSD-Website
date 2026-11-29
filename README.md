@@ -1,8 +1,8 @@
 # RCSD course website
 
 Interactive chapters for **Reinforced Concrete Structures Design** (Department of Civil Engineering,
-Sharif University of Technology). Instructor: Prof. Kiarash Mohtasham Dolatshahi. Website designed, built and maintained by
-Arman Hajmohammadi (teaching assistant).
+Sharif University of Technology). Instructor: Prof. Kiarash Mohtasham Dolatshahi. Developer:
+Arman Hajmohammadi.
 
 Live site: https://armanhajmohammadi.github.io/RCSD-Website/
 
