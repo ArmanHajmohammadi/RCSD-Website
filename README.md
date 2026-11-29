@@ -14,12 +14,11 @@ index.html            Course home (landing page). All chapter cards and the road
 404.html              "Page not found" page (works at any depth on GitHub Pages).
 logo.png              Logo, also used as the favicon.
 Kiarash.jpg           Instructor photo (placeholder; overwrite with a file of the same name).
-Arman.jpg             TA photo. The page tries Arman.jpg, then Arman.png, then shows initials.
+Arman.png             TA photo (overwrite with a file of the same name). Shows initials if missing.
 NN - <Title>/         One folder per chapter, numbered with the course numbering below.
   index.html          The chapter: one self-contained interactive page.
   .gitkeep            Only in empty (coming-soon) folders, so Git keeps them. Never published.
 .github/workflows/deploy.yml   Builds and deploys the site on every push to main.
-.github/redirects/    Redirect pages for old chapter URLs (copied to the same paths when deploying).
 .nojekyll             Disables Jekyll if the site is ever served from a branch.
 ```
 
@@ -48,10 +47,16 @@ Rules:
 - **Citations of other documents keep their own numbers**: Nilson chapters, sections, equations and
   figures ("Nilson Ch. 5", "§5.3b", "Eq. 5.21"), ACI chapters and sections ("ACI 318-25 Chapter 23",
   "9.9.1.1"), and page numbers ("p. 26").
-- The RCSD course notes PDF still uses the old numbering (short columns are "Ch. 8" inside the PDF), so
-  a page that cites the notes names the chapter as well, for example
-  "RCSD notes, Ch. 7 (Short Columns), PDF pp. 67–70".
+- The RCSD course notes are cited with the course chapter number from this table and the PDF page,
+  for example "RCSD notes, Ch. 7, PDF pp. 67–70".
 - Section and tab numbers inside a chapter page (01–10) are not chapter numbers.
+
+## Code basis
+
+Every chapter follows **ACI CODE-318-25** (SI units). Cite clauses, tables and equations by their 318-25
+numbers (for example "Table 21.2.2", "22.4.2.1"), and set each chapter's `code` field in `CHAPTERS` to
+`'ACI 318-25'`. Where the RCSD course notes follow an older rule (for example the 0.005 tension-controlled
+strain limit), the page uses the 318-25 rule and says how it differs from the notes.
 
 ## Adding or publishing a chapter
 
@@ -66,8 +71,6 @@ Rules:
 4. Commit and push to `main`. The workflow publishes everything except repo files (`.git`, `.github`,
    `.gitkeep`, `*.md`, `*.pdf`, editor folders), so no workflow change is needed.
 
-If a chapter folder is ever renamed, add a redirect page for the old path in `.github/redirects/`
-(see the existing ones) so old links keep working.
 
 ## Deployment
 

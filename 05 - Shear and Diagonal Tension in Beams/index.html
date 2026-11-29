@@ -1095,7 +1095,7 @@ const PREDICTS = {
     e: 'Each stirrup carries V·s·tanθ / z, so flatter struts reach across more stirrups and each one is pulled less. The price: the longitudinal tension rises by ΔN = V cotθ, and the strut stress V/(b<sub>w</sub>z sinθ cosθ) rises too (Nilson Eqs. 5.21–5.23).' },
   lab: { q: 'Starting from the defaults, you make the beam deeper (h from 600 to 700 mm). The required stirrup spacing at the critical section will…',
     o: ['get tighter', 'get wider', 'stay the same'], a: 1,
-    e: 'A deeper section helps twice: V<sub>c</sub> = 0.17λ√f\'c b<sub>w</sub>d grows, so less V<sub>s</sub> is needed, and each stirrup is worth more because V<sub>s</sub> = A<sub>v</sub>f<sub>y</sub>d/s grows with d. Try it with the h slider.' }
+    e: 'A deeper section helps twice: V<sub>c</sub> = 0.17λ√f\'c b<sub>w</sub>d grows, so less V<sub>s</sub> is needed, and each stirrup is worth more because V<sub>s</sub> = A<sub>v</sub>f<sub>yt</sub>d/s grows with d. Try it with the h slider.' }
 };
 function buildPredicts() {
   document.querySelectorAll('.predict[data-pid]').forEach(card => {
@@ -1501,7 +1501,7 @@ function renderTex(root = document) {
       if (V < s.Vcw || M >= s.Mcr) return;
       const len = s.h * clamp(0.28 + (V / s.Vcw - 1) * 4, 0.28, 0.75), cx = X(c.x), cy = Y(s.h / 2), a = 42 * Math.PI / 180, dx = Math.cos(a) * len * k / 2, dy = Math.sin(a) * len * k / 2;
       cr.push({ d: `M${cx - c.side * dx},${cy + dy} Q${cx},${cy + 2} ${cx + c.side * dx},${cy - dy}`, type: 'ws', x: c.x, M, V,
-        extra: `V = ${fmt(V, 0)} kN ≥ 0.29√f'c b<sub>w</sub>d = ${fmt(s.Vcw, 0)} kN (Nilson Eq. 5.2a; the same value as ACI 318-25 V<sub>cw</sub> with f<sub>pc</sub> = 0), while M = ${fmt(M, 0)} &lt; M<sub>cr</sub>: no flexural crack exists here. Diagonal tension at the neutral axis reached the tensile strength first.` });
+        extra: `V = ${fmt(V, 0)} kN ≥ 0.29√f'c b<sub>w</sub>d = ${fmt(s.Vcw, 0)} kN (Nilson Eq. 5.2a; the same form as ACI 318-25 V<sub>cw</sub>, Eq. 22.5.6.2.2, written for prestressed members, with f<sub>pc</sub> = 0 and V<sub>p</sub> = 0), while M = ${fmt(M, 0)} &lt; M<sub>cr</sub>: no flexural crack exists here. Diagonal tension at the neutral axis reached the tensile strength first.` });
     });
     const failed = st.t >= 99.5;
     const names = { flex: 'Flexural crack', fs: 'Flexure-shear crack', ws: 'Web-shear crack' };
@@ -1753,7 +1753,7 @@ function renderTex(root = document) {
     const spanD = 2 * p.ad + 2, el = $('ad-mode');
     let cls = 'ok', head, body;
     if (p.ad <= 2) { cls = 'ok'; head = 'Deep: arch action after cracking';
-      body = `With the load this close to the support, the compression can flow directly from load to support while the bars act as a tie. These members can carry well above the cracking load. ACI 318-25 calls them deep beams when a concentrated load lies within 2h of the support (or ℓ<sub>n</sub> ≤ 4h) and designs them by the strut-and-tie method, not by V<sub>c</sub> + V<sub>s</sub>. <span class="cite">ACI 318-25 9.9.1.1, Chapter 23</span>`; }
+      body = `With the load this close to the support, the compression can flow directly from load to support while the bars act as a tie. These members can carry well above the cracking load. ACI 318-25 calls them deep beams when they are loaded on one face and supported on the opposite face, and a concentrated load lies within 2h of the support (or ℓ<sub>n</sub> ≤ 4h) and designs them by the strut-and-tie method, not by V<sub>c</sub> + V<sub>s</sub>. <span class="cite">ACI 318-25 9.9.1.1, Chapter 23</span>`; }
     else if (spanD < 8) { cls = 'ok'; head = 'Behaviour 2: may find a new equilibrium';
       body = `Span/depth ≈ ${fmt(spanD, 1)} &lt; 8. The diagonal crack may stop short of the compression face and the beam may carry more load. Nilson stresses that this reserve is erratic, so design ignores it.`; }
     else { cls = 'bad'; head = 'Behaviour 1: fails as the diagonal crack forms';
@@ -2186,7 +2186,7 @@ const QUIZ = [
     e: 'The left reaction is 3P/4, so the short left segment carries three times the shear of the right one. Diagonal cracks run parallel to the compression struts, from the support region up toward the load (section 02: perpendicular to the principal tension).' },
   { q: 'Spot the error. Layout for a uniformly loaded simple beam, from the support face toward midspan: first stirrup at 50 mm, then 4 @ 250, 6 @ 180, 8 @ 120 mm. What is wrong?',
     o: ['The spacing is reversed: it must be tightest near the support, where V<sub>u</sub> is largest', 'The first stirrup must sit exactly at the face', 'Nothing. Any order works if the total steel is right', 'All spacings must be equal along the beam'], a: 0,
-    e: 'V<sub>u</sub> is largest at the supports and falls linearly to zero at midspan, so the required s = A<sub>v</sub>f<sub>y</sub>d/(V<sub>u</sub>/φ − V<sub>c</sub>) grows toward midspan. The tightest group belongs at the ends (section 07 elevation).' },
+    e: 'V<sub>u</sub> is largest at the supports and falls linearly to zero at midspan, so the required s = A<sub>v</sub>f<sub>yt</sub>d/(V<sub>u</sub>/φ − V<sub>c</sub>) grows toward midspan. The tightest group belongs at the ends (section 07 elevation).' },
   { q: 'Choose the governing check (ACI 318-25). At a section: required V<sub>s</sub> = 100 kN, b<sub>w</sub> = 300 mm, d = 500 mm, f\'c = 25 MPa, 2φ10 (A<sub>v</sub> = 157 mm²), f<sub>yt</sub> = 420 MPa. The strength spacing is A<sub>v</sub>f<sub>yt</sub>d/V<sub>s</sub> = 330 mm. Which limit governs?',
     o: ['Strength, s = 330 mm', 's<sub>max</sub> = d/2 = 250 mm', 'A<sub>v,min</sub>, s ≤ 628 mm', 'The section is inadequate'], a: 1,
     e: '0.33√f\'c b<sub>w</sub>d = 247.5 kN ≥ V<sub>s</sub>, so s<sub>max</sub> = min(d/2, 600) = 250 mm (Table 9.7.6.2.2). A<sub>v,min</sub>/s = max(0.062√25·300/420, 0.35·300/420) = 0.25 gives s ≤ 628 mm (Table 9.6.3.4). The smallest limit, 250 mm, governs.' },

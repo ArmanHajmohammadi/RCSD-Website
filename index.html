@@ -563,15 +563,15 @@ const CONFIG = {
     {
       name: 'Arman Hajmohammadi', role: 'Teaching Assistant', initials: 'AH',
       affiliation: 'Department of Civil Engineering, Sharif University of Technology',
-      // Arman.jpg is the intended file; Arman.png is tried next, then an initials monogram.
-      photo: ['Arman.jpg', 'Arman.png'], focal: '50% 30%',
+      // If the photo file is missing, an initials monogram is shown instead.
+      photo: ['Arman.png'], focal: '50% 30%',
       alt: 'Portrait of Arman Hajmohammadi',
       links: [ /* TODO: e.g. { label: 'Email', href: 'mailto:…' }, { label: 'Office hours', href: '…' } */ ],
     },
   ],
   references: [
     { text: 'Darwin, D., Dolan, C. W., and Nilson, A. H., <i>Design of Concrete Structures</i>, 15th edition, McGraw-Hill Education, 2016.', note: 'Cited as "Nilson" on each chapter (chapter, section, equation and figure numbers refer to this edition).' },
-    { text: 'ACI Committee 318, <i>Building Code for Structural Concrete — Code Requirements and Commentary</i> (ACI CODE-318-25), SI units, American Concrete Institute, 2025.', note: 'Each chapter states the code edition it follows.' },
+    { text: 'ACI Committee 318, <i>Building Code for Structural Concrete — Code Requirements and Commentary</i> (ACI CODE-318-25), SI units, American Concrete Institute, 2025.', note: 'The code basis of every chapter (clause, table and equation numbers refer to this edition).' },
     { text: 'RCSD course notes (in Persian), compiled by Arman Hajmohammadi.', note: 'Course notation and page references on the chapter pages point to these notes.' },
   ],
 };
@@ -602,7 +602,7 @@ const CHAPTERS = [
   { num: 7,  title: 'Analysis and Design of Short Columns', folder: '07 - Analysis and Design of Short Columns', status: 'live', icon: 'pm',
     description: 'Build the axial load–moment interaction diagram of a rectangular tied or spiral column from strain compatibility.',
     topics: ['P–M interaction', 'Strain compatibility', 'Tied vs. spiral', 'Strength reduction φ'],
-    code: 'ABA 1400 / ACI 318-19', nilson: 'Nilson Ch. 9', preview: 'pm',
+    code: 'ACI 318-25', nilson: 'Nilson Ch. 9', preview: 'pm',
     practice: 'change the section, inspect strains and stresses anywhere on the curve, and check an applied load (P<sub>u</sub>, M<sub>u</sub>).',
     tool: 'P–M Interaction Explorer' },
   { num: 8,  title: 'Slender Columns', folder: '08 - Slender columns', status: 'soon', icon: 'slender',

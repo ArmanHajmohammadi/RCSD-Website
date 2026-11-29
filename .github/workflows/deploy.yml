@@ -7,8 +7,6 @@
 # The site is assembled by EXCLUSION: everything in the repo is published
 # except the files listed in the "Assemble _site" step, so a new chapter
 # folder with an index.html goes live without editing this file.
-# Old chapter URLs keep working through the small redirect pages kept in
-# .github/redirects/ (copied to the same paths in the site).
 
 name: Deploy to Pages
 
@@ -53,8 +51,6 @@ jobs:
             --exclude=.vscode --exclude=.idea --exclude=node_modules \
             --exclude=.DS_Store --exclude=Thumbs.db --exclude=desktop.ini \
             . | tar -xf - -C "$SITE_DIR"
-          # Redirect pages for old chapter URLs.
-          if [ -d .github/redirects ]; then cp -R .github/redirects/. "$SITE_DIR"/; fi
           # Coming-soon folders are empty once .gitkeep is left out; drop them.
           find "$SITE_DIR" -mindepth 1 -type d -empty -delete
           # Sanity checks.
