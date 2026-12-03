@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bond, Anchorage &amp; Development Length · RCSD · Sharif University of Technology</title>
-<meta name="description" content="Interactive explainer: how reinforcing bars grip concrete, and how to design development lengths, hooks, splices and bar cut-offs (SI units, Ch. 6 / Nilson Ch. 6).">
+<meta name="description" content="Interactive explainer: how reinforcing bars grip concrete, and how to design development lengths, hooks, splices and bar cut-offs (SI units, Ch. 6 / Darwin &amp; Dolan).">
 <!-- Theme before first paint: the saved choice (localStorage, shared by every page of the site) or the OS preference -->
 <script>(function () { var t = null; try { t = localStorage.getItem('rcsd-theme'); } catch (e) {} if (t !== 'light' && t !== 'dark') t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; document.documentElement.setAttribute('data-theme', t); })();</script>
 
@@ -532,7 +532,7 @@ table.dt td.txt { font-family: var(--font-ui); white-space: normal; text-align: 
 <section class="hero2 tab" id="hero" data-cat="learn" aria-label="Introduction">
   <div class="hero-top">
    <div>
-    <div class="tags"><span class="pill">Ch. 6 · Bond</span><span class="pill muted">Nilson Ch. 6</span><span class="pill muted">ACI 318-25</span><span class="pill muted">SI · mm · MPa · kN</span></div>
+    <div class="tags"><span class="pill">Ch. 6 · Bond</span><span class="pill muted">Darwin &amp; Dolan</span><span class="pill muted">ACI 318-25</span><span class="pill muted">SI · mm · MPa · kN</span></div>
     <div class="cat-legend" aria-label="Tab categories"><span data-cat="learn">Understand · 01–06</span><span data-cat="design">Design · 07–08</span><span data-cat="practice">Practice · 09–10</span></div>
     <h1><span class="grad">Bond, Anchorage</span> &amp; Development Length</h1>
     <p class="hook" id="hero-hook">How long must a bar be? Area decides how much force a bar <em>could</em> carry; length decides whether the concrete can grip it hard enough to get there.</p>
@@ -551,10 +551,10 @@ table.dt td.txt { font-family: var(--font-ui); white-space: normal; text-align: 
 </section>
 
 <!-- =====================================================================
-     02 · FLEXURAL BOND (Nilson §6.1, Eqs. 6.1–6.2, Figs. 6.1–6.5)
+     02 · FLEXURAL BOND (Darwin & Dolan)
      ===================================================================== -->
 <section class="chapter tab" id="s-flex" data-cat="learn" aria-labelledby="h-flex">
-  <div class="chap-head reveal"><div class="chap-num">02</div><div class="kicker">Nilson §6.1 · Figs. 6.1–6.5</div><h2 id="h-flex">Flexural bond: the steel force must change along the beam</h2></div>
+  <div class="chap-head reveal"><div class="chap-num">02</div><div class="kicker">Darwin &amp; Dolan · flexural bond</div><h2 id="h-flex">Flexural bond: the steel force must change along the beam</h2></div>
   <p class="lead reveal">The tension in the bars is <i>T</i> = <i>M</i>/<i>jd</i>. Wherever the moment changes, the bar force changes, and the only thing that can push or pull on a bar along its length is the concrete gripping it. That grip per unit length is the <b>bond force</b> <i>U</i> = d<i>T</i>/d<i>x</i>. Simple theory says it follows the shear. Real cracked beams disagree.</p>
   <div class="predict reveal" data-pid="flex"></div>
   <div class="grid2 reveal">
@@ -566,19 +566,19 @@ table.dt td.txt { font-family: var(--font-ui); white-space: normal; text-align: 
     </div>
     <div class="stack">
       <div class="card"><h2>At the cursor</h2><p class="sub" id="fx-where">Beam 300 × 550 mm, span 6 m, 3φ25 (Σo = 236 mm), jd ≈ 0.875d</p><div class="readouts" id="fx-ro"></div></div>
-      <div class="eq"><div class="cap">Bond force per unit length <span class="cite">Nilson Eq. 6.1</span></div><div class="tex" data-tex="U = \frac{dT}{dx},\qquad T=\frac{M}{jd}\;\Rightarrow\; U=\frac{1}{jd}\frac{dM}{dx}=\frac{V}{jd}"></div></div>
-      <div class="eq"><div class="cap">Nominal flexural bond stress <span class="cite">Nilson Eq. 6.2</span></div><div class="tex" data-tex="u = \frac{U}{\Sigma_o} = \frac{V}{\Sigma_o\, jd},\qquad \Sigma_o=\text{total bar perimeter}"></div></div>
-      <div class="callout"><b>Why the code dropped Eq. 6.2:</b> at every crack the concrete stops carrying tension, so the bar force jumps up and the bond next to the crack spikes far above <i>V</i>/(Σ<sub>o</sub><i>jd</i>). Small local slips there are harmless. What matters is that the bar is anchored: from any point of stress <i>f</i><sub>s</sub> to its free end there must be at least the length needed to develop it. Since 1971 the ACI Code checks <b>development length</b> instead of flexural bond stress. <span class="cite">Nilson §6.1–6.2</span></div>
+      <div class="eq"><div class="cap">Bond force per unit length <span class="cite">Darwin &amp; Dolan</span></div><div class="tex" data-tex="U = \frac{dT}{dx},\qquad T=\frac{M}{jd}\;\Rightarrow\; U=\frac{1}{jd}\frac{dM}{dx}=\frac{V}{jd}"></div></div>
+      <div class="eq"><div class="cap">Nominal flexural bond stress <span class="cite">Darwin &amp; Dolan</span></div><div class="tex" data-tex="u = \frac{U}{\Sigma_o} = \frac{V}{\Sigma_o\, jd},\qquad \Sigma_o=\text{total bar perimeter}"></div></div>
+      <div class="callout"><b>Why the code dropped the bond-stress check:</b> at every crack the concrete stops carrying tension, so the bar force jumps up and the bond next to the crack spikes far above <i>V</i>/(Σ<sub>o</sub><i>jd</i>). Small local slips there are harmless. What matters is that the bar is anchored: from any point of stress <i>f</i><sub>s</sub> to its free end there must be at least the length needed to develop it. Since 1971 the ACI Code checks <b>development length</b> instead of flexural bond stress. <span class="cite">Darwin &amp; Dolan</span></div>
     </div>
   </div>
-  <p class="mini reveal" style="margin-top:10px">Real-beam curves: between cracks the concrete still carries part of the tension (tension stiffening), taken here as up to 30 % of the cracking force M<sub>cr</sub>/jd, zero at each crack and nearly constant between cracks about 220 mm apart <span class="assume" title="Nilson Figs. 6.4–6.5 are qualitative. The 30 % share, its shape and the 220 mm crack spacing are illustrative choices that reproduce their shape.">Assumption</span>. Cracks open where M ≥ M<sub>cr</sub> = f<sub>r</sub>S with f<sub>r</sub> = 0.62√f'c (ACI 318-25 19.2.3.1). Before cracking, the steel force follows the uncracked transformed section and is small.</p>
+  <p class="mini reveal" style="margin-top:10px">Real-beam curves: between cracks the concrete still carries part of the tension (tension stiffening), taken here as up to 30 % of the cracking force M<sub>cr</sub>/jd, zero at each crack and nearly constant between cracks about 220 mm apart <span class="assume" title="The textbook's pictures of this are qualitative. The 30 % share, its shape and the 220 mm crack spacing are illustrative choices that reproduce their shape.">Assumption</span>. Cracks open where M ≥ M<sub>cr</sub> = f<sub>r</sub>S with f<sub>r</sub> = 0.62√f'c (ACI 318-25 19.2.3.1). Before cracking, the steel force follows the uncracked transformed section and is small.</p>
 </section>
 
 <!-- =====================================================================
-     03 · HOW BOND FAILS (Nilson §6.2, Figs. 6.6–6.7)
+     03 · HOW BOND FAILS (Darwin & Dolan)
      ===================================================================== -->
 <section class="chapter tab" id="s-fail" data-cat="learn" aria-labelledby="h-fail">
-  <div class="chap-head reveal"><div class="chap-num">03</div><div class="kicker">Nilson §6.2 · Figs. 6.6–6.7</div><h2 id="h-fail">How bond fails: pull-out or splitting</h2></div>
+  <div class="chap-head reveal"><div class="chap-num">03</div><div class="kicker">Darwin &amp; Dolan · bond strength</div><h2 id="h-fail">How bond fails: pull-out or splitting</h2></div>
   <p class="lead reveal">Modern bars grip the concrete through their ribs. Each rib bears on the concrete in front of it at a steep angle, so the bearing force has two parts: one along the bar (that is the bond) and one pushing <b>outward</b>, wedging the concrete apart. If the cover is generous, the concrete in front of the ribs crushes and the bar <b>pulls out</b>. If the cover or the spacing is small, the ring of concrete around the bar <b>splits</b> first. In beams, splitting is the usual winner.</p>
   <div class="predict reveal" data-pid="fail"></div>
   <div class="grid2 even reveal">
@@ -603,17 +603,17 @@ table.dt td.txt { font-family: var(--font-ui); white-space: normal; text-align: 
     </div>
     <div class="stack">
       <div class="card"><h2>This section</h2><div class="readouts" id="sec-ro"></div><div class="result" id="sec-res" style="margin-top:10px"></div></div>
-      <div class="eq"><div class="cap">Development length basis (behaviour model) <span class="cite">Nilson Eq. 6.3</span></div><div class="tex" data-tex="\begin{aligned}\ell_d&=\frac{f_s\,d_b}{1.1\sqrt{f'_c}\,(c_b+K_{tr})/d_b}\ u_{avg}&=\frac{f_s d_b}{4\ell_d}=0.275\sqrt{f'_c}\,\frac{c_b+K_{tr}}{d_b}\end{aligned}"></div></div>
+      <div class="eq"><div class="cap">Development length basis (behaviour model) <span class="cite">Darwin &amp; Dolan</span></div><div class="tex" data-tex="\begin{aligned}\ell_d&=\frac{f_s\,d_b}{1.1\sqrt{f'_c}\,(c_b+K_{tr})/d_b}\ u_{avg}&=\frac{f_s d_b}{4\ell_d}=0.275\sqrt{f'_c}\,\frac{c_b+K_{tr}}{d_b}\end{aligned}"></div></div>
     </div>
   </div>
-  <p class="mini reveal" style="margin-top:10px">The chart uses Nilson's Eq. 6.3 (the statistical fit behind ACI's Eq. 25.4.2.4a, converted to SI) as a <b>behaviour model</b>: average bond stress at failure grows with the confinement index until about 2.5, where splitting is suppressed and the bar pulls out instead (R25.4.2.4). Mean test strengths are higher than this design-basis line. K<sub>tr</sub> = 40A<sub>tr</sub>/(sn) counts the stirrup legs that cross the splitting plane (Eq. 25.4.2.4b); it does not depend on f<sub>yt</sub> because stirrups rarely yield in a bond failure.</p>
+  <p class="mini reveal" style="margin-top:10px">The chart uses the textbook's development-length basis (the statistical fit behind ACI's Eq. 25.4.2.4a, converted to SI) as a <b>behaviour model</b>: average bond stress at failure grows with the confinement index until about 2.5, where splitting is suppressed and the bar pulls out instead (R25.4.2.4). Mean test strengths are higher than this design-basis line. K<sub>tr</sub> = 40A<sub>tr</sub>/(sn) counts the stirrup legs that cross the splitting plane (Eq. 25.4.2.4b); it does not depend on f<sub>yt</sub> because stirrups rarely yield in a bond failure.</p>
 </section>
 
 <!-- =====================================================================
      04 · ANATOMY OF ℓd (ACI 318-25 25.4.2)
      ===================================================================== -->
 <section class="chapter tab" id="s-ld" data-cat="learn" aria-labelledby="h-ld">
-  <div class="chap-head reveal"><div class="chap-num">04</div><div class="kicker">Nilson §6.3 · ACI 318-25 25.4.2</div><h2 id="h-ld">Anatomy of ℓ<sub>d</sub>: what each factor costs</h2></div>
+  <div class="chap-head reveal"><div class="chap-num">04</div><div class="kicker">Darwin &amp; Dolan · ACI 318-25 25.4.2</div><h2 id="h-ld">Anatomy of ℓ<sub>d</sub>: what each factor costs</h2></div>
   <p class="lead reveal">ACI's general equation is a product of physical effects. Change a condition and watch the bar stretch: every factor appears as its own coloured piece of length, so you can see which one is expensive.</p>
   <div class="predict reveal" data-pid="ld"></div>
   <div class="grid2 lab reveal">
@@ -658,10 +658,10 @@ table.dt td.txt { font-family: var(--font-ui); white-space: normal; text-align: 
 </section>
 
 <!-- =====================================================================
-     05 · HOOKS AND HEADS (Nilson §6.4–6.5; ACI 318-25 25.3, 25.4.3, 25.4.4)
+     05 · HOOKS AND HEADS (Darwin & Dolan; ACI 318-25 25.3, 25.4.3, 25.4.4)
      ===================================================================== -->
 <section class="chapter tab" id="s-hooks" data-cat="learn" aria-labelledby="h-hooks">
-  <div class="chap-head reveal"><div class="chap-num">05</div><div class="kicker">Nilson §6.4–6.5 · ACI 318-25 25.3, 25.4.3, 25.4.4</div><h2 id="h-hooks">Hooks and heads: anchorage when there is no room</h2></div>
+  <div class="chap-head reveal"><div class="chap-num">05</div><div class="kicker">Darwin &amp; Dolan · ACI 318-25 25.3, 25.4.3, 25.4.4</div><h2 id="h-hooks">Hooks and heads: anchorage when there is no room</h2></div>
   <p class="lead reveal">Where a bar must develop its strength inside a column or at the end of a beam, there is rarely room for a straight ℓ<sub>d</sub>. A hook bears on the concrete inside its bend; a head bears on the concrete in front of a plate. Both are far shorter than a straight bar.</p>
   <div class="predict reveal" data-pid="hooks"></div>
   <div class="grid2 reveal">
@@ -691,7 +691,7 @@ table.dt td.txt { font-family: var(--font-ui); white-space: normal; text-align: 
     <div class="card">
       <div class="chart-head"><div><h2>Code evolution: one hook, three editions</h2><p class="sub" style="margin:0">History only. Design on this site uses ACI 318-25.</p></div><span class="pill muted">History</span></div>
       <div class="ctrl"><label for="evo">edition</label><div class="numwrap"><input type="number" id="evo-n" min="0" max="2" step="1" readonly tabindex="-1"><span class="unit"></span></div><input type="range" id="evo" min="0" max="2" step="1" value="2" aria-label="Code edition: 318-14, 318-19 or 318-25"></div>
-      <div class="legend" style="justify-content:space-between"><span>ACI 318-14 (Nilson)</span><span>ACI 318-19</span><span>ACI 318-25</span></div>
+      <div class="legend" style="justify-content:space-between"><span>ACI 318-14</span><span>ACI 318-19</span><span>ACI 318-25</span></div>
       <div class="eq" style="margin-top:8px"><div class="cap" id="evo-cap"></div><div class="tex" id="evo-tex" data-tex="\ell_{dh}"></div></div>
       <div class="svgbox" style="margin-top:8px"><svg id="evo-svg" viewBox="0 0 640 170" role="img" aria-label="Hook development length in three ACI editions"></svg></div>
       <p class="mini" id="evo-note" style="margin:6px 0 0"></p>
@@ -699,16 +699,16 @@ table.dt td.txt { font-family: var(--font-ui); white-space: normal; text-align: 
     <section class="gofurther" aria-label="Going further: headed bars and stirrup anchorage">
       <h3>Heads, and how stirrups are anchored</h3>
       <p style="margin:0 0 8px;font-size:14px">A headed bar (25.4.4) needs a bar no larger than No. 36 (φ36), normalweight concrete, a net head area of at least 4A<sub>b</sub> (6A<sub>b</sub> for Grade 550 and 690), clear cover ≥ 2d<sub>b</sub> and c/c spacing ≥ 3d<sub>b</sub>. Then ℓ<sub>dt</sub> = f<sub>y</sub>ψ<sub>e</sub>ψ<sub>p</sub>ψ<sub>o</sub>ψ<sub>c</sub>d<sub>b</sub><sup>1.5</sup>/(38√f'c) ≥ max(8d<sub>b</sub>, 150), with ψ<sub>p</sub> = 2 − s/(8d<sub>b</sub>) ≤ 1.6 for closely spaced heads unless parallel ties A<sub>tt</sub> ≥ 0.3A<sub>hs</sub> confine them in a joint (Table 25.4.4.3). Heads and hooks never develop bars in compression (25.4.1.2).</p>
-      <p style="margin:0;font-size:14px">Stirrups are too short for a straight ℓ<sub>d</sub>, so they rely on hooks around a longitudinal bar (25.7.1.3): φ16 and smaller simply hook; φ18–φ25 with f<sub>yt</sub> &gt; 280 MPa also need 0.17d<sub>b</sub>f<sub>yt</sub>/(λ√f'c) of embedment between mid-depth and the end of the hook. Their bends are tighter than bar hooks: 4d<sub>b</sub> for φ16 and smaller, 6d<sub>b</sub> for φ18–φ25 (Table 25.3.2). Every bend of a stirrup must enclose a longitudinal bar (25.7.1.2). <span class="cite">Nilson §6.6</span></p>
+      <p style="margin:0;font-size:14px">Stirrups are too short for a straight ℓ<sub>d</sub>, so they rely on hooks around a longitudinal bar (25.7.1.3): φ16 and smaller simply hook; φ18–φ25 with f<sub>yt</sub> &gt; 280 MPa also need 0.17d<sub>b</sub>f<sub>yt</sub>/(λ√f'c) of embedment between mid-depth and the end of the hook. Their bends are tighter than bar hooks: 4d<sub>b</sub> for φ16 and smaller, 6d<sub>b</sub> for φ18–φ25 (Table 25.3.2). Every bend of a stirrup must enclose a longitudinal bar (25.7.1.2). <span class="cite">Darwin &amp; Dolan</span></p>
     </section>
   </div>
 </section>
 
 <!-- =====================================================================
-     06 · SPLICES, COMPRESSION BARS AND BUNDLES (Nilson §6.8, 6.9, 6.13; ACI 25.4.9, 25.5, 25.6)
+     06 · SPLICES, COMPRESSION BARS AND BUNDLES (Darwin & Dolan; ACI 25.4.9, 25.5, 25.6)
      ===================================================================== -->
 <section class="chapter tab" id="s-splice" data-cat="learn" aria-labelledby="h-splice">
-  <div class="chap-head reveal"><div class="chap-num">06</div><div class="kicker">Nilson §6.8, 6.9, 6.13 · ACI 318-25 25.4.9, 25.5, 25.6</div><h2 id="h-splice">Splices, compression bars and bundles</h2></div>
+  <div class="chap-head reveal"><div class="chap-num">06</div><div class="kicker">Darwin &amp; Dolan · ACI 318-25 25.4.9, 25.5, 25.6</div><h2 id="h-splice">Splices, compression bars and bundles</h2></div>
   <p class="lead reveal">Bars come in 12 m lengths, so they must be joined. In a lap splice the two bars never touch in a useful way: one bar hands its force to the concrete through bond, and the concrete hands it to the other bar through inclined compression struts. The lap is two development lengths fighting over the same concrete.</p>
   <div class="predict reveal" data-pid="splice"></div>
   <div class="card reveal">
@@ -782,7 +782,7 @@ table.dt td.txt { font-family: var(--font-ui); white-space: normal; text-align: 
       <div class="seg" role="group" aria-label="Location" id="lab-loc"><button type="button" data-v="int" aria-pressed="true">Within a span</button><button type="button" data-v="end" aria-pressed="false">Noncont. support</button></div>
       <div class="opts" id="lab-flags" style="flex-direction:column;margin-top:8px"></div>
       <div class="derived" id="lab-derived"></div>
-      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn" id="lab-reset" type="button">Reset defaults</button><button class="btn" id="lab-ex1" type="button">Load Ex. 6.1</button><button class="btn" id="lab-ex2" type="button">Load Ex. 6.2</button></div>
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn" id="lab-reset" type="button">Reset defaults</button><button class="btn" id="lab-ex1" type="button">Load example, part 1</button><button class="btn" id="lab-ex2" type="button">Load example, part 2</button></div>
     </aside>
     <div class="stack">
       <div class="result" id="lab-result" aria-live="polite"></div>
@@ -800,10 +800,10 @@ table.dt td.txt { font-family: var(--font-ui); white-space: normal; text-align: 
   </div>
   <div class="grid2 reveal" style="margin-top:var(--gap)">
     <div class="card">
-      <h2>Worked example: Nilson Ex. 6.1 and 6.2 in SI, to ACI 318-25</h2>
-      <p style="margin:6px 0 10px">A <b>250 × 530 mm</b> beam frames into an exterior column (<b>530 mm</b> deep along the beam, 400 mm wide). The negative steel required at the column face is <b>A<sub>s,req</sub> = 1870 mm²</b>; <b>2φ36</b> top bars (2036 mm²) are used, inside <b>φ10</b> stirrups at <b>125 mm</b>, clear cover 40 mm. <b>f'<sub>c</sub> = 28 MPa</b>, <b>f<sub>y</sub> = 420 MPa</b>, normalweight, uncoated. (1) How far must the bars run into the span from the face (Ex. 6.1)? (2) Can a 90° standard hook develop them inside the column with 50 mm clear to its back face (Ex. 6.2)?</p>
+      <h2>Worked example: an exterior joint from Darwin &amp; Dolan, in SI, to ACI 318-25</h2>
+      <p style="margin:6px 0 10px">A <b>250 × 530 mm</b> beam frames into an exterior column (<b>530 mm</b> deep along the beam, 400 mm wide). The negative steel required at the column face is <b>A<sub>s,req</sub> = 1870 mm²</b>; <b>2φ36</b> top bars (2036 mm²) are used, inside <b>φ10</b> stirrups at <b>125 mm</b>, clear cover 40 mm. <b>f'<sub>c</sub> = 28 MPa</b>, <b>f<sub>y</sub> = 420 MPa</b>, normalweight, uncoated. (1) How far must the bars run into the span from the face (part 1)? (2) Can a 90° standard hook develop them inside the column with 50 mm clear to its back face (part 2)?</p>
       <details class="sol"><summary>How the US example was converted</summary>
-        <div class="tbl-wrap"><table class="dt" style="margin-top:6px"><thead><tr><th>Quantity</th><th>Nilson (US)</th><th>Used here</th></tr></thead><tbody>
+        <div class="tbl-wrap"><table class="dt" style="margin-top:6px"><thead><tr><th>Quantity</th><th>Original (US)</th><th>Used here</th></tr></thead><tbody>
           <tr><td>b × h</td><td>10 × 21 in.</td><td>250 × 530 mm</td></tr>
           <tr><td>Bars</td><td>2 No. 11 (No. 36), 3.12 in²</td><td>2φ36, 2036 mm²</td></tr>
           <tr><td>A<sub>s,req</sub></td><td>2.90 in²</td><td>1870 mm²</td></tr>
@@ -811,7 +811,7 @@ table.dt td.txt { font-family: var(--font-ui); white-space: normal; text-align: 
           <tr><td>Column depth</td><td>21 in., 2 in. clear</td><td>530 mm, 50 mm clear</td></tr>
           <tr><td>f'<sub>c</sub>, f<sub>y</sub></td><td>4000, 60,000 psi</td><td>28, 420 MPa</td></tr>
         </tbody></table></div>
-        <p class="mini">φ36 maps to ACI No. 36, the same bar as Nilson's. Nilson's answers (ACI 318-14): ℓ<sub>d</sub> = 52 in. (1321 mm) with the general equation and ℓ<sub>dh</sub> = 18 in. (457 mm), both after an A<sub>s,req</sub>/A<sub>s,prov</sub> = 0.93 reduction.</p>
+        <p class="mini">φ36 maps to ACI No. 36, the same bar as in the original. The original answers (ACI 318-14): ℓ<sub>d</sub> = 52 in. (1321 mm) with the general equation and ℓ<sub>dh</sub> = 18 in. (457 mm), both after an A<sub>s,req</sub>/A<sub>s,prov</sub> = 0.93 reduction.</p>
       </details>
     </div>
     <div class="card">
@@ -825,10 +825,10 @@ table.dt td.txt { font-family: var(--font-ui); white-space: normal; text-align: 
 </section>
 
 <!-- =====================================================================
-     08 · BAR CUT-OFF LAB (Nilson §6.10–6.12; ACI 318-25 9.7.3, 9.7.7)
+     08 · BAR CUT-OFF LAB (Darwin & Dolan; ACI 318-25 9.7.3, 9.7.7)
      ===================================================================== -->
 <section class="chapter tab" id="s-cutoff" data-cat="design" aria-labelledby="h-cutoff">
-  <div class="chap-head reveal"><div class="chap-num">08</div><div class="kicker">Nilson §6.10–6.12 · ACI 318-25 9.7.3, 9.7.7</div><h2 id="h-cutoff">Bar cut-off lab: the capacity staircase</h2></div>
+  <div class="chap-head reveal"><div class="chap-num">08</div><div class="kicker">Darwin &amp; Dolan · ACI 318-25 9.7.3, 9.7.7</div><h2 id="h-cutoff">Bar cut-off lab: the capacity staircase</h2></div>
   <p class="lead reveal">Steel is needed where the moment is large, so some bars can stop early. Drag the round handles on the elevation to cut bars. The capacity diagram φM<sub>n</sub>(x) steps down where bars end, and ramps up over ℓ<sub>d</sub> from every bar end, because a bar cannot carry stress it has not yet developed.</p>
   <div class="predict reveal" data-pid="cut"></div>
   <div class="grid2 lab reveal">
@@ -839,7 +839,7 @@ table.dt td.txt { font-family: var(--font-ui); white-space: normal; text-align: 
       <div id="cut-ctrl-host"></div>
       <div class="opts" id="cut-flags" style="flex-direction:column;margin-top:8px"></div>
       <div class="derived" id="cut-derived"></div>
-      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn" id="cut-reset" type="button">Reset preset</button><button class="btn" id="cut-auto" type="button">Cut at the code limit</button><button class="btn" id="cut-ex" type="button">Load Ex. 6.4</button></div>
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn" id="cut-reset" type="button">Reset preset</button><button class="btn" id="cut-auto" type="button">Cut at the code limit</button><button class="btn" id="cut-ex" type="button">Load the T-beam example</button></div>
     </aside>
     <div class="stack">
       <section class="card" aria-label="Moment and capacity diagram with the beam elevation">
@@ -857,17 +857,17 @@ table.dt td.txt { font-family: var(--font-ui); white-space: normal; text-align: 
   </div>
   <div class="grid2 reveal" style="margin-top:var(--gap)">
     <div class="card">
-      <h2>Worked example: Nilson Ex. 6.4 in SI, to ACI 318-25</h2>
+      <h2>Worked example: a T-beam from Darwin &amp; Dolan, in SI, to ACI 318-25</h2>
       <p style="margin:6px 0 10px">Single-span T-beams on 300 mm masonry walls, <b>8.0 m</b> between wall centres. Service loads: <b>D = 10.8 kN/m</b> (slab and stem), <b>L = 19.3 kN/m</b>, plus two equipment loads <b>P = 70 kN</b> (live) at <b>3.0 m</b> from each support centre. <b>b<sub>w</sub> = 300 mm</b>, <b>h = 560 mm</b>, effective flange <b>b = 2200 mm</b>, <b>h<sub>f</sub> = 125 mm</b>, f'c = 28 MPa, f<sub>y</sub> = 420 MPa, φ10 stirrups at 120 mm near the supports. Steel: <b>4φ28</b> in the bottom layer and <b>4φ25</b> in a second layer. Where can the upper layer stop?</p>
       <details class="sol"><summary>How the US example was converted</summary>
-        <div class="tbl-wrap"><table class="dt" style="margin-top:6px"><thead><tr><th>Quantity</th><th>Nilson (US)</th><th>Used here</th></tr></thead><tbody>
+        <div class="tbl-wrap"><table class="dt" style="margin-top:6px"><thead><tr><th>Quantity</th><th>Original (US)</th><th>Used here</th></tr></thead><tbody>
           <tr><td>Span (support centres)</td><td>26 ft</td><td>8.0 m</td></tr>
           <tr><td>w<sub>u</sub></td><td>3.00 kips/ft</td><td>43.8 kN/m (from D, L)</td></tr>
           <tr><td>P<sub>u</sub> at 10 ft</td><td>25.6 kips</td><td>112 kN at 3.0 m</td></tr>
           <tr><td>b<sub>w</sub> × h, flange</td><td>12 × 22 in., 90 × 5 in.</td><td>300 × 560 mm, 2200 × 125 mm</td></tr>
           <tr><td>Bars</td><td>4 No. 9 + 4 No. 8, two layers</td><td>4φ28 (bottom) + 4φ25 (upper)</td></tr>
         </tbody></table></div>
-        <p class="mini">The layers' centroids follow the course convention: bottom layer at h − 65, upper layer 25 mm clear above it. Nilson cut the upper layer 3.80 ft (1.16 m) from the support centre.</p>
+        <p class="mini">The layers' centroids follow the course convention: bottom layer at h − 65, upper layer 25 mm clear above it. The original (ACI 318-14) solution cut the upper layer 3.80 ft (1.16 m) from the support centre.</p>
       </details>
     </div>
     <div class="card">
@@ -1468,6 +1468,10 @@ function buildPredicts() {
     const yielded = !fail && t >= 1, stretch = yielded ? Math.min(18, (t - 1) * 60) : 0;
     const pr = profile(Math.min(fs, FY * tF * 0.9999));
     const xEnd = XR - ell * K;
+    // Geometry is laid out with the jack on the right, then mirrored so the jack sits on the left and the
+    // embedded end moves right as the slider does. Labels are added unmirrored through txt().
+    let tx = '';
+    const txt = (x, y, anchor, style, s) => { tx += `<text x="${(1000 - x).toFixed(1)}" y="${y}" text-anchor="${anchor === 'middle' ? 'middle' : anchor === 'end' ? 'start' : 'end'}"${style ? ` style="${style}"` : ''}>${s}</text>`; };
     let o = `<defs><linearGradient id="hc-conc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--surface-2)"/><stop offset="1" stop-color="var(--surface)"/></linearGradient>
       <filter id="hc-glow" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="4"/></filter></defs>`;
     // block, aggregate speckle
@@ -1487,7 +1491,7 @@ function buildPredicts() {
         o += `<path d="${cr}" class="crack hot" style="stroke-width:${1.2 + g}"/>`;
       }
     }
-    // bar (moves right by the slip), ribs, bond arrows
+    // bar (slips toward the jack), ribs, bond arrows
     const bx0 = xEnd + slip, bx1 = 860 + slip + stretch;
     o += `<g>`;
     if (yielded) o += `<rect x="${XR + 40}" y="${YC - BH / 2 - 4}" width="${bx1 - XR - 80}" height="${BH + 8}" rx="6" style="fill:var(--accent);opacity:.55" filter="url(#hc-glow)" class="yielding"/>`;
@@ -1509,23 +1513,28 @@ function buildPredicts() {
     // jack + pull arrow
     const jx = 870 + slip + stretch;
     o += `<rect x="${XR + 2}" y="${YC - 44}" width="10" height="88" rx="2" style="fill:var(--surface-2);stroke:var(--text-muted)"/>`;
-    o += `<rect x="${jx}" y="${YC - 26}" width="56" height="52" rx="6" style="fill:var(--surface-2);stroke:var(--text-muted);stroke-width:1.3"/><text x="${jx + 28}" y="${YC + 5}" text-anchor="middle" style="font-weight:600;fill:var(--text)">jack</text>`;
+    o += `<rect x="${jx}" y="${YC - 26}" width="56" height="52" rx="6" style="fill:var(--surface-2);stroke:var(--text-muted);stroke-width:1.3"/>`;
+    txt(jx + 28, YC + 5, 'middle', 'font-weight:600;fill:var(--text)', 'jack');
     const P = fs / FY;
-    o += arrow(jx + 60, YC, jx + 70 + 50 * P, YC, 'var(--accent)', 3) + `<text x="${jx + 64}" y="${YC - 12}" style="fill:var(--accent);font-weight:700">P</text>`;
+    o += arrow(jx + 60, YC, jx + 70 + 50 * P, YC, 'var(--accent)', 3);
+    txt(jx + 64, YC - 12, 'start', 'fill:var(--accent);font-weight:700', 'P');
     // dimensions: embedment ℓ and the code ℓd
     const xLd = XR - LD * K;
     o += `<line x1="${xEnd}" x2="${XR}" y1="${YT - 18}" y2="${YT - 18}" style="stroke:var(--text);stroke-width:1.2"/><line x1="${xEnd}" x2="${xEnd}" y1="${YT - 24}" y2="${YT - 12}" style="stroke:var(--text)"/><line x1="${XR}" x2="${XR}" y1="${YT - 24}" y2="${YT - 12}" style="stroke:var(--text)"/>`;
-    o += `<text x="${(xEnd + XR) / 2}" y="${YT - 24}" text-anchor="middle" style="fill:var(--text);font-weight:600">embedment ℓ = ${ell} mm</text>`;
-    o += `<line x1="${xLd}" x2="${xLd}" y1="${YT - 4}" y2="${YB + 4}" style="stroke:${ell >= LD ? 'var(--ok)' : 'var(--accent)'};stroke-width:1.6;stroke-dasharray:5 4"/><text x="${xLd - 6}" y="${YT + 18}" text-anchor="end" style="fill:${ell >= LD ? 'var(--ok)' : 'var(--accent)'};font-weight:600">ℓ${sub('d')} = ${fmt(LD)} mm (ACI 318-25)</text>`;
+    txt((xEnd + XR) / 2, YT - 24, 'middle', 'fill:var(--text);font-weight:600', `embedment ℓ = ${ell} mm`);
+    o += `<line x1="${xLd}" x2="${xLd}" y1="${YT - 4}" y2="${YB + 4}" style="stroke:${ell >= LD ? 'var(--ok)' : 'var(--accent)'};stroke-width:1.6;stroke-dasharray:5 4"/>`;
+    txt(xLd - 6, YT + 18, 'end', `fill:${ell >= LD ? 'var(--ok)' : 'var(--accent)'};font-weight:600`, `ℓ${sub('d')} = ${fmt(LD)} mm (ACI 318-25)`);
     // bar stress plot along the bar
     const y0 = 204, hS = 40, ySt = v => y0 - v / FY * hS;
     let d = `M${bx0},${y0}`;
     for (let xp = ell; xp >= 0; xp -= ell / 60) { let sInt = 0; for (let z = 0; z < xp; z += ell / 120) sInt += pr.u(z) * ell / 120; const s = Math.max(0, fs - 4 / DB * sInt); d += ` L${(XR - xp * K + slip).toFixed(1)},${ySt(s).toFixed(1)}`; }
     d += ` L${bx1},${ySt(fs).toFixed(1)} L${bx1},${y0} z`;
-    o += `<line x1="110" x2="960" y1="${ySt(FY)}" y2="${ySt(FY)}" style="stroke:var(--text-muted);stroke-dasharray:3 4"/><text x="114" y="${ySt(FY) - 4}">f${sub('y')} = 420 MPa</text>`;
+    o += `<line x1="110" x2="960" y1="${ySt(FY)}" y2="${ySt(FY)}" style="stroke:var(--text-muted);stroke-dasharray:3 4"/>`;
+    txt(114, ySt(FY) - 4, 'start', '', `f${sub('y')} = 420 MPa`);
     o += `<path d="${d}" style="fill:color-mix(in srgb,var(--accent) 28%,transparent);stroke:var(--accent);stroke-width:1.6"/><line x1="110" x2="960" y1="${y0}" y2="${y0}" style="stroke:var(--text-muted);stroke-width:.8"/>`;
-    o += `<text x="114" y="${y0 - 6}" style="fill:var(--accent);font-weight:600">bar stress f${sub('s')}</text><text x="958" y="${YT - 24}" text-anchor="end" style="fill:var(--primary)">→ bond on the ribs</text>`;
-    svg.innerHTML = o;
+    txt(114, y0 - 6, 'start', 'fill:var(--accent);font-weight:600', `bar stress f${sub('s')}`);
+    txt(958, YT - 24, 'end', 'fill:var(--primary)', '→ bond on the ribs');
+    svg.innerHTML = `<g transform="matrix(-1 0 0 1 1000 0)">${o}</g>${tx}`;
     // caption
     let s;
     if (t <= 0) s = `φ20 bar, f'c = 28 MPa, f<sub>y</sub> = 420 MPa. Set ℓ, then pull. ${ell >= LD ? 'ℓ ≥ ℓ<sub>d</sub>: this one should yield.' : 'ℓ &lt; ℓ<sub>d</sub>: watch what happens.'}`;
@@ -1546,13 +1555,12 @@ function buildPredicts() {
   };
   play.addEventListener('click', () => { if (anim) { cancelAnimationFrame(anim); anim = null; play.textContent = '▶ Pull'; } else run(); });
   wasOver = ell >= LD; setL(ell);
-  const box = svg.parentElement; if (box.scrollWidth > box.clientWidth) box.scrollLeft = box.scrollWidth;   // phones: show the loaded end and the jack first
   window.__hero = { run, LD, setL };
 })();
 </script>
 <script>
 /* =====================================================================
-   02 · FLEXURAL BOND (Nilson §6.1). Beam 300 × 550, d = 485, span 6 m, 3φ25, jd = 0.875d.
+   02 · FLEXURAL BOND (Darwin & Dolan). Beam 300 × 550, d = 485, span 6 m, 3φ25, jd = 0.875d.
    Service load at 100 % = 45 kN/m. U = dT/dx evaluated numerically on a 2 mm grid.
    ===================================================================== */
 (function flex() {
@@ -1618,7 +1626,7 @@ function buildPredicts() {
     o += `<path d="${path(x => c.V(x) / (JD / 1e3), yU, hU, Umax)}" style="fill:none;stroke:var(--text-muted);stroke-width:1.3;stroke-dasharray:5 4"/>`;
     let dU = ''; c.xs.forEach((x, i) => { if (i % 2) return; dU += `${dU ? 'L' : 'M'}${sx(x).toFixed(1)},${(yU - clamp(c.Uv[i] / Umax, -1.1, 1.1) * hU).toFixed(1)}`; });
     o += `<path d="${dU}" style="fill:none;stroke:var(--primary);stroke-width:1.8"/>`;
-    o += `<text x="${X1 - 4}" y="${yU - hU - 4}" text-anchor="end"><tspan style="fill:var(--text-muted)">dashed: V/jd (Eq. 6.2)</tspan>  <tspan style="fill:var(--primary);font-weight:600">solid: U = dT/dx</tspan></text>`;
+    o += `<text x="${X1 - 4}" y="${yU - hU - 4}" text-anchor="end"><tspan style="fill:var(--text-muted)">dashed: V/jd (simple theory)</tspan>  <tspan style="fill:var(--primary);font-weight:600">solid: U = dT/dx</tspan></text>`;
     o += `<text x="${(X0 + X1) / 2}" y="${468}" text-anchor="middle" style="fill:var(--text)">x along the span (6 m)</text>`;
     o += `<g id="fx-hover"></g>`;
     svg.innerHTML = o;
@@ -1628,7 +1636,7 @@ function buildPredicts() {
     const x = clamp(xm, 0, 6) * 1e3, i = Math.round(x / L * 3000);
     const Ms = c.M(x), V = c.V(x), Ts = c.Ts(x), Tr = c.Tv[i], U = c.Uv[i];
     $('fx-ro').innerHTML = [['x', `${fmt(x / 1e3, 2)} m`], ['V', `${fmt(V, 1)} kN`], ['M', `${fmt(Ms, 1)} kN·m`], ['T = M/jd', `${fmt(Ts, 0)} kN`], [st.mode === 'real' ? 'T in the bar' : 'T (simple)', `${fmt(Tr, 0)} kN`], ['U = dT/dx', `${fmt(U, 0)} kN/m`],
-      ['V/jd (Eq. 6.2)', `${fmt(V / (JD / 1e3), 0)} kN/m`], ['u = V/(Σo jd)', `${fmt(V * 1e3 / (SO * JD), 2)} MPa`], ['f_s in the bar', `${fmt(Tr * 1e3 / AS, 0)} MPa`]]
+      ['V/jd (simple theory)', `${fmt(V / (JD / 1e3), 0)} kN/m`], ['u = V/(Σo jd)', `${fmt(V * 1e3 / (SO * JD), 2)} MPa`], ['f_s in the bar', `${fmt(Tr * 1e3 / AS, 0)} MPa`]]
       .map(([a, b]) => `<div class="ro"><span>${a.replace('f_s', 'f<sub>s</sub>')}</span><b>${b}</b></div>`).join('');
     const g = $('fx-hover'); if (g) g.innerHTML = `<line x1="${sx(x)}" x2="${sx(x)}" y1="18" y2="455" style="stroke:var(--text);opacity:.35"/>`;
   }
@@ -1643,7 +1651,7 @@ function buildPredicts() {
 </script>
 <script>
 /* =====================================================================
-   03 · HOW BOND FAILS (Nilson §6.2, Figs. 6.6–6.7). Rib close-up + splitting planes.
+   03 · HOW BOND FAILS (Darwin & Dolan). Rib close-up + splitting planes.
    ===================================================================== */
 const failState = { bot: 40, side: 40, s: 40, st: 150, f: 0 };
 (function fail() {
@@ -1708,7 +1716,7 @@ const failState = { bot: 40, side: 40, s: 40, st: 150, f: 0 };
     const dim = (xa, xb, y, t) => `<line x1="${xa}" x2="${xb}" y1="${y}" y2="${y}" style="stroke:var(--text-muted)"/><text x="${(xa + xb) / 2}" y="${y - 4}" text-anchor="middle" style="fill:var(--text)">${t}</text>`;
     o.push(dim(x0, xs[0] - DB * k / 2, yc - 30, `${st.side}`), dim(xs[0] + DB * k / 2, xs[1] - DB * k / 2, yc - 30, `${st.s}`));
     o.push(`<line x1="${xs[2] + 26}" x2="${xs[2] + 26}" y1="${yc + DB * k / 2}" y2="${yb}" style="stroke:var(--text-muted)"/><text x="${xs[2] + 30}" y="${(yc + yb) / 2 + 4}" style="fill:var(--text)">${st.bot}</text>`);
-    const name = { side: 'side split through the bars (Fig. 6.6b)', vnotch: 'V-notch: bottom cover splits (Fig. 6.6a)', face: 'face-and-side split' }[S.mode];
+    const name = { side: 'side split through the bars', vnotch: 'V-notch: bottom cover splits', face: 'face-and-side split' }[S.mode];
     o.push(`<text x="260" y="22" text-anchor="middle" style="fill:var(--bad);font-weight:700">${S.confRaw >= 2.5 ? 'confined: splitting suppressed (pull-out)' : name}</text>`);
     o.push(`<text x="260" y="40" text-anchor="middle">b = ${fmt(b)} mm (from covers and spacing)</text>`);
     secSvg.innerHTML = o.join('');
@@ -1773,10 +1781,10 @@ const ldState = { db: 20, fc: 28, fy: 420, top: 0, ep: 0, lam: 1, cover: 40, s: 
   bindSeg('ld-fy', v => { st.fy = +v; update(); }); bindSeg('ld-top', v => { st.top = +v; update(); }); bindSeg('ld-ep', v => { st.ep = +v; update(); });
   bindSeg('ld-lw', v => { st.lam = +v; update(); }); bindSeg('ld-st', v => { st.dst = +v; update(); });
   const PHYS = [
-    `<b>Base length.</b> The bar force A<sub>b</sub>f<sub>y</sub> grows with d<sub>b</sub>², the gripping surface πd<sub>b</sub>ℓ only with d<sub>b</sub>, so ℓ grows with f<sub>y</sub>d<sub>b</sub>. Bond strength comes from the concrete's tensile strength, represented by √f'c, which may not exceed 8.3 MPa (25.4.1.4): bond grows more slowly than √f'c in high-strength concrete because a splitting crack, once formed, propagates with a fracture energy that hardly increases with strength (Nilson §6.2c).`,
+    `<b>Base length.</b> The bar force A<sub>b</sub>f<sub>y</sub> grows with d<sub>b</sub>², the gripping surface πd<sub>b</sub>ℓ only with d<sub>b</sub>, so ℓ grows with f<sub>y</sub>d<sub>b</sub>. Bond strength comes from the concrete's tensile strength, represented by √f'c, which may not exceed 8.3 MPa (25.4.1.4): bond grows more slowly than √f'c in high-strength concrete because a splitting crack, once formed, propagates with a fracture energy that hardly increases with strength.`,
     `<b>λ, lightweight concrete.</b> Lightweight aggregate concrete has a lower tensile strength than normalweight concrete of the same f'c, so it splits sooner: ℓ is divided by λ = 0.75 (Table 25.4.2.5).`,
     `<b>ψ<sub>t</sub>ψ<sub>e</sub>, casting and coating.</b> Under a top bar with more than 300 mm of fresh concrete below it, bleed water and air rise and collect on the underside of the bar, leaving a weak, porous layer: ψ<sub>t</sub> = 1.3. Epoxy coating removes adhesion and lowers friction: ψ<sub>e</sub> = 1.5 when cover &lt; 3d<sub>b</sub> or clear spacing &lt; 6d<sub>b</sub> (splitting governs), otherwise 1.2. The product is capped at 1.7 because the coated bar's bond is already reduced (R25.4.2.5).`,
-    `<b>ψ<sub>s</sub>, bar size.</b> Small bars (No. 19 and smaller, here φ ≤ 20) performed better in the short-embedment tests behind ACI 318-95, so their length is cut by 20 %. Nilson notes that ACI Committee 408 considers this unconservative for realistic lengths (§6.3).`,
+    `<b>ψ<sub>s</sub>, bar size.</b> Small bars (No. 19 and smaller, here φ ≤ 20) performed better in the short-embedment tests behind ACI 318-95, so their length is cut by 20 %. ACI Committee 408 considers this unconservative for realistic lengths.`,
     `<b>ψ<sub>g</sub>, grade.</b> Required length grows faster than f<sub>y</sub>: tests show a disproportionate increase for high-strength bars, so Grade 550 gets ×1.15 and Grade 690 ×1.3 on top of the higher f<sub>y</sub> (R25.4.2.5).`,
     `<b>Confinement, (c<sub>b</sub> + K<sub>tr</sub>)/d<sub>b</sub>.</b> c<sub>b</sub> is the smallest of side cover, cover and half the c/c spacing, all to the bar centre; K<sub>tr</sub> = 40A<sub>tr</sub>/(sn) adds stirrups that cross the splitting plane. More concrete and steel around the bar resist the wedging of the ribs. Above 2.5 the bar pulls out instead of splitting, so extra confinement no longer helps (R25.4.2.4).`
   ];
@@ -1907,8 +1915,13 @@ const hkState = { type: 90, db: 25, fc: 28, fy: 420, side65: true, tail50: true,
       const fits = Lr <= D.avail + 1e-6 && (key !== 'head' || D.headOk) && (key !== 'hook' || H.tiesOk);
       const col = !done ? 'var(--accent)' : fits ? 'var(--ok)' : 'var(--bad)';
       const xe = Math.min(face + L * k, 955);
-      o += `<line x1="40" x2="${xe}" y1="${y}" y2="${y}" style="stroke:${col};stroke-width:${w}"/>`;
-      if (key === 'hook' && done) { const R = (H.D / 2 + st.db / 2) * k; o += st.type === 90 ? `<path d="M${xe - R},${y} A${R},${R} 0 0 1 ${xe},${y + R} v${H.ext * k}" style="fill:none;stroke:${col};stroke-width:${w}"/>` : `<path d="M${xe - R},${y} A${R},${R} 0 0 1 ${xe - R},${y + 2 * R} h${-H.ext * k}" style="fill:none;stroke:${col};stroke-width:${w}"/>`; }
+      if (key === 'hook' && done) {
+        // ℓdh runs to the outside of the hook: the bend's centreline sits half a bar inside xe,
+        // and the straight part stops where the bend starts.
+        const R = (H.D / 2 + st.db / 2) * k, xc = xe - w / 2;
+        o += `<line x1="40" x2="${xc - R}" y1="${y}" y2="${y}" style="stroke:${col};stroke-width:${w}"/>`;
+        o += st.type === 90 ? `<path d="M${xc - R},${y} A${R},${R} 0 0 1 ${xc},${y + R} v${H.ext * k}" style="fill:none;stroke:${col};stroke-width:${w}"/>` : `<path d="M${xc - R},${y} A${R},${R} 0 0 1 ${xc - R},${y + 2 * R} h${-H.ext * k}" style="fill:none;stroke:${col};stroke-width:${w}"/>`;
+      } else o += `<line x1="40" x2="${xe}" y1="${y}" y2="${y}" style="stroke:${col};stroke-width:${w}"/>`;
       if (key === 'head' && done) o += `<rect x="${xe}" y="${y - 2 * st.db * k}" width="${Math.max(3, 0.6 * st.db * k)}" height="${4 * st.db * k}" style="fill:${col}"/>`;
       o += `<text x="30" y="${y - 10}" style="fill:var(--text);font-weight:600">${name}</text>`;
       o += `<text x="${Math.min(xe + 10, 870)}" y="${y + 4}" style="fill:${col};font-weight:700">${done ? (fits ? '✓ ' : '✕ ') : ''}${fmt(Lr)} mm${face + Lr * k > 955 ? ' →' : ''}</text>`;
@@ -1925,7 +1938,7 @@ const hkState = { type: 90, db: 25, fc: 28, fy: 420, side65: true, tail50: true,
     const TEX = [String.raw`\ell_{dh}=\frac{0.24\,\psi_e\psi_c\psi_r\,f_y}{\lambda\sqrt{f'_c}}\,d_b=\frac{0.24\cdot${fmt(psiE, 1)}\cdot${fmt(c14, 1)}\cdot${fmt(r14, 1)}\cdot${fy}}{${fmt(sq, 2)}}\cdot${db}=${fmt(e14)}\ \text{mm}`,
       String.raw`\ell_{dh}=\frac{f_y\psi_e\psi_r\psi_o\psi_c}{23\lambda\sqrt{f'_c}}\,d_b^{1.5}=\frac{${fy}\cdot${fmt(psiE, 1)}\cdot${fmt(r19, 1)}\cdot${fmt(o19, 2)}\cdot${fmt(c19, 3)}}{23\cdot${fmt(sq, 2)}}\cdot${db}^{1.5}=${fmt(e19)}\ \text{mm}`,
       String.raw`\ell_{dh}=\frac{f_y\psi_e\psi_s\psi_{cc}\psi_r}{4.2\lambda\sqrt{f'_c}}\,d_b=\frac{${fy}\cdot${fmt(H.psiE, 1)}\cdot${fmt(H.psiS, 2)}\cdot${fmt(H.psiCC, 1)}\cdot${fmt(H.psiR, 1)}}{4.2\cdot${fmt(sq, 2)}}\cdot${db}=${fmt(e25)}\ \text{mm}`];
-    const CAP = ['ACI 318-14 (as in Nilson): ψ<sub>c</sub> = 0.7 for good cover, ψ<sub>r</sub> = 0.8 for ties', 'ACI 318-19: d<sub>b</sub><sup>1.5</sup>, ψ<sub>r</sub> = 1.6 without confining ties, ψ<sub>o</sub> location, ψ<sub>c</sub> = f\'c/105 + 0.6', 'ACI 318-25: back to linear d<sub>b</sub>, new size factor ψ<sub>s</sub> and cover factor ψ<sub>cc</sub>'];
+    const CAP = ['ACI 318-14: ψ<sub>c</sub> = 0.7 for good cover, ψ<sub>r</sub> = 0.8 for ties', 'ACI 318-19: d<sub>b</sub><sup>1.5</sup>, ψ<sub>r</sub> = 1.6 without confining ties, ψ<sub>o</sub> location, ψ<sub>c</sub> = f\'c/105 + 0.6', 'ACI 318-25: back to linear d<sub>b</sub>, new size factor ψ<sub>s</sub> and cover factor ψ<sub>cc</sub>'];
     $('evo-cap').innerHTML = CAP[st.evo] + ' <span class="cite">min 8d<sub>b</sub>, 150 mm</span>';
     texInto($('evo-tex'), TEX[st.evo]);
     const svg = $('evo-svg'), x0 = 90, kx = (640 - x0 - 90) / Math.max(...vals) / 1.02;
@@ -2126,8 +2139,8 @@ const anch = (function labModule() {
   let flagKey = null, syncFlags = () => { };
   function setAll(o) { Object.assign(st, o); syncers.forEach(s => s()); Object.entries(segs).forEach(([k, f]) => f(String(st[k]))); flagKey = null; update(); }
   $('lab-reset').onclick = () => setAll({ ...LAB_DEFAULTS });
-  $('lab-ex1').onclick = () => { setAll({ ...LAB_EX1 }); toast('Ex. 6.1 loaded: 2φ36 top bars at an exterior column'); };
-  $('lab-ex2').onclick = () => { setAll({ ...LAB_EX2 }); toast('Ex. 6.2 loaded: 90° hook inside the 530 mm column'); };
+  $('lab-ex1').onclick = () => { setAll({ ...LAB_EX1 }); toast('Example part 1 loaded: 2φ36 top bars at an exterior column'); };
+  $('lab-ex2').onclick = () => { setAll({ ...LAB_EX2 }); toast('Example part 2 loaded: 90° hook inside the 530 mm column'); };
 
   function compute() {
     const t = st.type, db = st.db, cb = st.cover + st.dst, isHook = t === 'h90' || t === 'h180';
@@ -2255,7 +2268,7 @@ const anch = (function labModule() {
 })();
 window.__anch = anch;
 
-/* ---------- Worked example: Nilson Ex. 6.1 + 6.2 in SI ---------- */
+/* ---------- Worked example: exterior joint (Darwin & Dolan) in SI ---------- */
 (function example1() {
   const P = { db: 36, fc: 28, fy: 420, lam: 1, top: true, epoxy: false, cover: 50, sClear: 78, n: 2, dst: 10, sst: 125, legs: 2, stirMin: true };
   const L = BOND.ld(P), ratio = 1870 / 2036, Hn = BOND.ldh({ db: 36, fc: 28, fy: 420, lam: 1, epoxy: false, side: 125, topc: 60, tail50: true, type: 90, ties: false, disc: true });
@@ -2273,15 +2286,15 @@ window.__anch = anch;
       sol: TX(String.raw`\ell_d=\frac{1}{1.1}\cdot\frac{420}{1.0\cdot${f(sq, 3)}}\cdot\frac{1.3\cdot1.0\cdot1.0\cdot1.0}{${f(L.conf, 2)}}\cdot36=\mathbf{${f(L.ldGen)}}\ \text{mm}`) + `<p>ψ<sub>s</sub> = 1.0 for No. 22 and larger. The general equation saves ${f(L.ldSimp - L.ldGen)} mm over the table because it credits the real cover, spacing and stirrups.</p>` },
     { h: 'Excess reinforcement?', q: 'final ℓ<sub>d</sub> past the column face =', unit: 'mm', ans: L.ld, tol: 0.02,
       sol: `<p>A<sub>s,req</sub>/A<sub>s,prov</sub> = 1870/2036 = ${f(ratio, 3)} would give ${f(L.ld * ratio)} mm. But the bars are developed at the face of an <b>exterior</b> column, a noncontinuous support, where 25.4.10.2(a) forbids the reduction (the bars must also develop f<sub>y</sub> there, 25.4.10.2(b)). So ℓ<sub>d</sub> = <b>${f(L.ld)} mm</b>.</p>` +
-        `<p class="mini"><b>Differs from Nilson.</b> His ACI 318-14 answer, 52 in. = 1321 mm, multiplies by 0.93. ACI 318-25 keeps the excess-steel rule but lists where it does not apply; an exterior joint is one of them. The 318-25 factors (including ψ<sub>g</sub> = 1.0) are otherwise the same for this bar.</p>` },
+        `<p class="mini"><b>Differs from the ACI 318-14 answer.</b> The original 318-14 solution, 52 in. = 1321 mm, multiplies by 0.93. ACI 318-25 keeps the excess-steel rule but lists where it does not apply; an exterior joint is one of them. The 318-25 factors (including ψ<sub>g</sub> = 1.0) are otherwise the same for this bar.</p>` },
     { h: 'Hook in the column: is ψ<sub>r</sub> = 1.0 enough?', q: 'ℓ<sub>dh</sub> (no confining ties) =', unit: 'mm', ans: Hn.ldh, tol: 0.02,
       sol: TX(String.raw`\ell_{dh}=\frac{f_y\psi_e\psi_s\psi_{cc}\psi_r}{4.2\lambda\sqrt{f'_c}}d_b=\frac{420\cdot1.0\cdot1.15\cdot0.7\cdot1.0}{4.2\cdot${f(sq, 3)}}\cdot36=\mathbf{${f(Hn.ldh)}}\ \text{mm}`) +
         `<p>ψ<sub>s</sub> = 1.15 for No. 32–36 bars; ψ<sub>cc</sub> = 0.7 because the side cover is (400 − 250)/2 + 50 = 125 mm ≥ 65 and the tail has 50 mm cover. Available: 530 − 50 = <b>480 mm</b>, so ${f(Hn.ldh)} mm does <b>not fit</b>. No excess-steel reduction is allowed for hooks (25.4.10.2(d)). <span class="cite">25.4.3.1, Table 25.4.3.2</span></p>` +
-        `<p class="mini"><b>Differs from Nilson.</b> His 318-14 value is 18 in. = 457 mm (with 0.93), which fits. 318-25 adds the size factor ψ<sub>s</sub> = 1.15 for large bars and removes the reduction.</p>` },
+        `<p class="mini"><b>Differs from the ACI 318-14 answer.</b> The original 318-14 value is 18 in. = 457 mm (with 0.93), which fits. 318-25 adds the size factor ψ<sub>s</sub> = 1.15 for large bars and removes the reduction.</p>` },
     { h: 'Fix it with confining ties', q: 'ℓ<sub>dh</sub> with ψ<sub>r</sub> = 0.8 =', unit: 'mm', ans: Ht.ldh, tol: 0.02,
       sol: TX(String.raw`\ell_{dh}=${f(Hn.ldh)}\cdot0.8=\mathbf{${f(Ht.ldh)}}\ \text{mm}\ \le\ 480\ \text{mm}\ \checkmark`) + `<p>Enclose the hook with column ties perpendicular to ℓ<sub>dh</sub> at s ≤ 3d<sub>b</sub> = 108 mm (for example φ10 at 100 mm), the first within 2d<sub>b</sub> = 72 mm of the outside of the bend. Place the hook against the far side of the column anyway. <span class="cite">Table 25.4.3.2 and note [1]</span></p>` },
     { h: 'Hook geometry', q: 'minimum inside bend diameter =', unit: 'mm', ans: Ht.D, tol: 0.01,
-      sol: `<p>No. 29–36 bars bend around at least <b>8d<sub>b</sub> = ${f(Ht.D)} mm</b>, and a 90° hook continues <b>12d<sub>b</sub> = ${f(Ht.ext)} mm</b> past the bend (Table 25.3.1). Load it in the lab to try other bars: <button class="btn primary" type="button" id="ex1-to-lab" style="height:28px">Open Ex. 6.2 in the lab →</button></p>` }
+      sol: `<p>No. 29–36 bars bend around at least <b>8d<sub>b</sub> = ${f(Ht.D)} mm</b>, and a 90° hook continues <b>12d<sub>b</sub> = ${f(Ht.ext)} mm</b> past the bend (Table 25.3.1). Load it in the lab to try other bars: <button class="btn primary" type="button" id="ex1-to-lab" style="height:28px">Open part 2 in the lab →</button></p>` }
   ];
   buildStepper('ex1-steps', 'ex1-score', 'ex1-mode', STEPS, e => { if (e.target.id === 'ex1-to-lab') { anch.setAll({ ...LAB_EX2, ties: true }); TABS.show('s-lab'); } });
   window.__ex1 = { STEPS, L, Hn, Ht };
@@ -2347,7 +2360,7 @@ const cutLab = (function cutModule() {
   }
   function setAll(o) { Object.assign(st, o); syncers.forEach(s => s()); segPreset(st.preset); flags(); update(); }
   $('cut-reset').onclick = () => setAll(st.preset === 'cont' ? { ...CUT_CONT } : { ...CUT_SS });
-  $('cut-ex').onclick = () => { setAll({ ...CUT_EX }); toast('Ex. 6.4 loaded: T-beam with the upper layer cut at 1.35 m'); };
+  $('cut-ex').onclick = () => { setAll({ ...CUT_EX }); toast('T-beam example loaded: upper layer cut at 1.35 m'); };
   $('cut-auto').onclick = () => {
     const r = R, snapD = v => Math.floor(v / 0.05 + 1e-9) * 0.05, snapU = v => Math.ceil(v / 0.05 - 1e-9) * 0.05;
     if (r.xth != null) st.c = Math.max(-0.1, snapD(Math.min(r.xth - r.ext2, r.xPeak - r.ld2)));
@@ -2503,7 +2516,7 @@ const cutLab = (function cutModule() {
 })();
 window.__cut = cutLab;
 
-/* ---------- Worked example: Nilson Ex. 6.4 in SI, to ACI 318-25 ---------- */
+/* ---------- Worked example: T-beam (Darwin & Dolan) in SI, to ACI 318-25 ---------- */
 (function example4() {
   const E = CUT.analyze(toCut(CUT_EX)), f = (v, d = 0) => fmt(v, d);
   const tz = E.checks.find(q => q.id === 'tz').tz, lim13 = E.checks.find(q => q.id === '13').lim;
@@ -2522,10 +2535,10 @@ window.__cut = cutLab;
     { h: 'Theoretical cut-off point', q: 'x where M<sub>u</sub> = φM<sub>n</sub> of the continuing bars =', unit: 'm', ans: E.xth, tol: 0.01,
       sol: TX(String.raw`${f(E.R, 1)}\,x-\frac{${f(E.wu, 2)}}{2}x^2=${f(E.full1.phiMn, 1)}\ \Rightarrow\ x=\mathbf{${f(E.xth, 3)}}\ \text{m from the support centre}`) + `<p>Closer to the support the four φ28 alone are enough (the point loads lie further out, at 3.0 m).</p>` },
     { h: 'Actual cut-off point', q: 'the upper bars may stop at x ≤', unit: 'm', ans: E.xth - E.ext2, tol: 0.01,
-      sol: TX(String.raw`x_{cut}\le ${f(E.xth, 3)}-\max(d,\ 12d_b)=${f(E.xth, 3)}-\max(${f(E.dMem / 1e3, 3)},\ 0.300)=\mathbf{${f(E.xth - E.ext2, 3)}}\ \text{m}`) + `<p>Use <b>1.35 m</b> from the support centre (1.20 m from the wall face). Nilson used 3.80 ft = 1.16 m. <span class="cite">9.7.3.3</span></p>` },
+      sol: TX(String.raw`x_{cut}\le ${f(E.xth, 3)}-\max(d,\ 12d_b)=${f(E.xth, 3)}-\max(${f(E.dMem / 1e3, 3)},\ 0.300)=\mathbf{${f(E.xth - E.ext2, 3)}}\ \text{m}`) + `<p>Use <b>1.35 m</b> from the support centre (1.20 m from the wall face). The original 318-14 solution used 3.80 ft = 1.16 m. <span class="cite">9.7.3.3</span></p>` },
     { h: 'Development of the cut bars', q: 'ℓ<sub>d</sub> of the upper φ25 =', unit: 'mm', ans: E.L2.ld, tol: 0.02,
       sol: TX(String.raw`\text{table: }\frac{420}{1.7\cdot${f(Math.sqrt(28), 3)}}\cdot25=${f(E.L2.ldSimp)};\quad \text{general: }c_b=${f(E.L2.cb, 1)},\ K_{tr}=${f(E.L2.Ktr, 1)}\Rightarrow\ \frac{c_b+K_{tr}}{d_b}=${f(E.L2.confRaw, 2)},\ \ell_d=\mathbf{${f(E.L2.ldGen)}}\ \text{mm}`) +
-        `<p>The bars need ℓ<sub>d</sub> from the point of maximum stress: from the cut to midspan there are ${f((E.xPeak - 1.35) * 1e3)} mm ✓. Nilson conservatively measures from the load point (3.0 m): 3.0 − 1.35 = 1.65 m ≥ ${f(E.L2.ld / 1e3, 2)} m ✓. <span class="cite">9.7.3.2, 25.4.2</span></p>` },
+        `<p>The bars need ℓ<sub>d</sub> from the point of maximum stress: from the cut to midspan there are ${f((E.xPeak - 1.35) * 1e3)} mm ✓. The original example conservatively measures from the load point (3.0 m): 3.0 − 1.35 = 1.65 m ≥ ${f(E.L2.ld / 1e3, 2)} m ✓. <span class="cite">9.7.3.2, 25.4.2</span></p>` },
     { h: 'Continuing bars past the theoretical cut-off', q: 'ℓ<sub>d</sub> of the continuing φ28 =', unit: 'mm', ans: E.L1.ld, tol: 0.02,
       sol: TX(String.raw`\ell_d=${f(E.L1.ld)}\ \text{mm}\ \le\ (${f(E.xth, 3)}+0.150-0.050)\times10^3=${f((E.xth - E.x0b1) * 1e3)}\ \text{mm}\ \checkmark`) + `<p>The φ28 run to 50 mm from the beam end, 100 mm past the support centre. <span class="cite">9.7.3.4</span></p>` },
     { h: 'Bar size at the simple support', q: '1.3M<sub>n</sub>/V<sub>u</sub> + ℓ<sub>a</sub> =', unit: 'mm', ans: lim13 * 1e3, tol: 0.02,
@@ -2535,7 +2548,7 @@ window.__cut = cutLab;
         `<p>(b) fails too: the continuing 2463 mm² is less than twice the ${f(tz.AsReq)} mm² needed at the cut. So use (c): stirrups beyond those needed for shear over ¾d = ${f(tz.len)} mm from the cut, toward the support. With β<sub>b</sub> = 1963/4427 = ${f(tz.beta, 3)}, s ≤ d/(8β<sub>b</sub>) = <b>${f(tz.sLim)} mm</b>; φ10 at 120 mm gives an excess of ${f(tz.excess, 1)} mm² ≥ 0.41b<sub>w</sub>s/f<sub>yt</sub> = ${f(tz.excessMin, 1)} mm² ✓. <span class="cite">9.7.3.5(c)</span></p>` },
     { h: 'Structural integrity at the walls', q: 'ℓ<sub>dh</sub> to develop 1.25f<sub>y</sub> in a hooked φ28 =', unit: 'mm', ans: H125.ldh, tol: 0.02,
       sol: TX(String.raw`\ell_{dh}=\frac{1.25\cdot420\cdot1.0\cdot1.0\cdot1.0\cdot1.0}{4.2\cdot${f(Math.sqrt(28), 3)}}\cdot28=\mathbf{${f(H125.ldh)}}\ \text{mm}\ \gg\ 300-50=250\ \text{mm}`) +
-        `<p>The four φ28 satisfy the ¼-of-A<sub>s</sub> continuity of 9.7.7.2(a), but at a noncontinuous support integrity bars must develop 1.25f<sub>y</sub> at the face (9.7.7.4). A 300 mm wall cannot do it with these bars, straight or hooked (with small cover, ψ<sub>cc</sub> = ψ<sub>r</sub> = 1.0 and 25.4.3.3 also requires ties). Options: a wider bearing, headed or mechanical anchorage, or two smaller continuous bars dedicated to integrity. Nilson's 318-14 example predates this check. Explore it in the lab: <button class="btn primary" type="button" id="ex4-to-lab" style="height:28px">Open Ex. 6.4 in the cut-off lab →</button></p>` }
+        `<p>The four φ28 satisfy the ¼-of-A<sub>s</sub> continuity of 9.7.7.2(a), but at a noncontinuous support integrity bars must develop 1.25f<sub>y</sub> at the face (9.7.7.4). A 300 mm wall cannot do it with these bars, straight or hooked (with small cover, ψ<sub>cc</sub> = ψ<sub>r</sub> = 1.0 and 25.4.3.3 also requires ties). Options: a wider bearing, headed or mechanical anchorage, or two smaller continuous bars dedicated to integrity. The original example does not address this check. Explore it in the lab: <button class="btn primary" type="button" id="ex4-to-lab" style="height:28px">Open it in the cut-off lab →</button></p>` }
   ];
   buildStepper('ex4-steps', 'ex4-score', 'ex4-mode', STEPS, e => { if (e.target.id === 'ex4-to-lab') { cutLab.setAll({ ...CUT_EX }); TABS.show('s-cutoff'); } });
   window.__ex4 = { STEPS, E };
@@ -2548,7 +2561,7 @@ window.__cut = cutLab;
 const QUIZ = [
   { q: 'Why does ACI multiply ℓ<sub>d</sub> by ψ<sub>t</sub> = 1.3 for a bar with more than 300 mm of fresh concrete cast below it?',
     o: ['Bleed water and air rise and collect under the bar, weakening the concrete it bears on', 'Top bars have less cover than bottom bars', 'Top bars are always in compression', 'Vibrators cannot reach the top of the form'], a: 0,
-    e: 'During consolidation excess water and entrapped air move up and are trapped on the underside of horizontal bars. The ribs then bear on a porous, weak layer. The effect grows with the depth of concrete below the bar and with slump (Nilson §6.2c, tab 04).' },
+    e: 'During consolidation excess water and entrapped air move up and are trapped on the underside of horizontal bars. The ribs then bear on a porous, weak layer. The effect grows with the depth of concrete below the bar and with slump (tab 04).' },
   { q: 'In most beams, bond fails by splitting rather than pull-out. Why?',
     o: ['Cover and bar spacing are small compared with the bar diameter, so the outward wedging of the ribs splits the concrete first', 'Concrete is stronger in tension than in compression', 'The steel yields before the bond is mobilised', 'Adhesion is the main bond mechanism of deformed bars'], a: 0,
     e: 'Rib bearing is inclined, so it pushes the concrete outward. With beam-like covers (≈ d<sub>b</sub>–2d<sub>b</sub>) the ring of concrete cracks before the concrete in front of the ribs crushes. Only with (c<sub>b</sub> + K<sub>tr</sub>)/d<sub>b</sub> ≳ 2.5 does pull-out govern (tab 03).' },
@@ -2558,7 +2571,7 @@ const QUIZ = [
     e: 'c<sub>b</sub> is the smallest of the side cover, the cover (both to the bar centre) and <b>half</b> the centre-to-centre spacing: min(62, 62, 70/2 = 35) = 35 mm. Close spacing makes a horizontal split through the bars govern (25.4.2.4, tab 03).' },
   { q: 'In which case may ℓ<sub>d</sub> be multiplied by A<sub>s,req</sub>/A<sub>s,prov</sub> (ACI 318-25)?',
     o: ['Straight bottom bars stopping within a span where 30 % more steel than needed is provided', 'A 90° hooked bar at an exterior column', 'A tension lap splice', 'Straight top bars developed at the face of an exterior column'], a: 0,
-    e: '25.4.10.2 forbids the reduction for hooked, headed and mechanically anchored bars, at noncontinuous supports, wherever f<sub>y</sub> must be developed, where bars must be continuous and in high-seismic systems; 25.5.1.4 forbids it for laps (tab 07, Ex. 6.1 step 5).' },
+    e: '25.4.10.2 forbids the reduction for hooked, headed and mechanically anchored bars, at noncontinuous supports, wherever f<sub>y</sub> must be developed, where bars must be continuous and in high-seismic systems; 25.5.1.4 forbids it for laps (tab 07, worked example step 5).' },
   { q: 'A column bar must develop compression into a footing. Which anchorage counts?',
     o: ['Only the straight length: hooks and heads are not effective in compression', 'A 90° hook, which shortens ℓ<sub>dc</sub> by 30 %', 'A head, at 8d<sub>b</sub>', 'Any of them, using the tension equations'], a: 0,
     e: 'In compression the bar end bears directly on the concrete and a hook or head adds nothing reliable, so 25.4.1.2 says they shall not be used to develop bars in compression. The hooks on footing dowels are there for placing, not for compression (tab 06).' },
@@ -2570,7 +2583,7 @@ const QUIZ = [
     e: 'With an inclined crack, the bar force at a section equals the moment about d further along the span (truss shift, tab 06 of Ch. 5), and loads or supports may differ from those assumed. 9.7.3.3 covers both with the extension (tab 08).' },
   { q: 'What does the check ℓ<sub>d</sub> ≤ 1.3M<sub>n</sub>/V<sub>u</sub> + ℓ<sub>a</sub> at a simple support protect against?',
     o: ['Bars too thick to develop their stress where the moment rises steeply near the support', 'Shear failure of the support', 'Crushing under the bearing plate', 'Too many bars cut in a tension zone'], a: 0,
-    e: 'Near a simple support the moment, and so the required bar stress, rises at the rate V<sub>u</sub>. M<sub>n</sub>/V<sub>u</sub> is roughly the distance over which the bars go from zero to full stress; a small diameter develops quickly enough. The 1.3 credits the confinement from the compressive reaction (9.7.3.8.3, Ex. 6.4 step 9).' },
+    e: 'Near a simple support the moment, and so the required bar stress, rises at the rate V<sub>u</sub>. M<sub>n</sub>/V<sub>u</sub> is roughly the distance over which the bars go from zero to full stress; a small diameter develops quickly enough. The 1.3 credits the confinement from the compressive reaction (9.7.3.8.3, tab 08 worked example step 9).' },
   { q: 'Compare the hooked-bar equations. Which statement is true?',
     o: ['ACI 318-25 is linear in d<sub>b</sub> again, close to ACI 318-14, with a new size factor ψ<sub>s</sub>', 'ACI 318-25 keeps the d<sub>b</sub><sup>1.5</sup> form of ACI 318-19', 'All three editions give the same ℓ<sub>dh</sub>', 'ACI 318-25 removed the 8d<sub>b</sub> and 150 mm minimums'], a: 0,
     e: 'R25.4.3.1: 318-25 restores the 318-14 equation with minor modifications, because the 318-19 increase for common cases lacked justification. ψ<sub>s</sub> = 1.15–1.5 penalises large bars (tab 05, code-evolution slider).' },
@@ -2598,7 +2611,7 @@ const QUIZ = [
 /* =====================================================================
    10 · LEARN WITH AI. Prompt texts (edit freely).
    ===================================================================== */
-const AI_P1 = `You are my Socratic tutor for the topic "Bond, anchorage and development length of reinforcing bars" (Nilson, Design of Concrete Structures, Ch. 6; design rules per ACI CODE-318-25). Use SI units (MPa, mm, kN).
+const AI_P1 = `You are my Socratic tutor for the topic "Bond, anchorage and development length of reinforcing bars" (Darwin and Dolan, Design of Concrete Structures, 2025; design rules per ACI CODE-318-25). Use SI units (MPa, mm, kN).
 
 RULES FOR YOU
 - Never give me a final answer or a full explanation up front. Ask ONE question at a time and wait for my reply.

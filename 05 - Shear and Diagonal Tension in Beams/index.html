@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shear &amp; Diagonal Tension in Beams · RCSD · Sharif University of Technology</title>
-<meta name="description" content="Interactive explainer: how and why reinforced concrete beams fail in shear, and how to design stirrups (SI units, Ch. 5 / Nilson Ch. 5).">
+<meta name="description" content="Interactive explainer: how and why reinforced concrete beams fail in shear, and how to design stirrups (SI units, Ch. 5 / Darwin &amp; Dolan).">
 <!-- Theme before first paint: the saved choice (localStorage, shared by every page of the site) or the OS preference -->
 <script>(function () { var t = null; try { t = localStorage.getItem('rcsd-theme'); } catch (e) {} if (t !== 'light' && t !== 'dark') t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; document.documentElement.setAttribute('data-theme', t); })();</script>
 
@@ -474,13 +474,13 @@ details.sol summary { cursor: pointer; font-weight: 600; }
 <main class="wrap">
 
 <!-- =====================================================================
-     01 · HERO — load slider / auto-play crack growth (third-point loading, cf. Nilson Fig. 5.1).
+     01 · HERO — load slider / auto-play crack growth (third-point loading, as in classic shear tests).
      Sized to fit one screen: the beam drawing takes whatever height is left.
      ===================================================================== -->
 <section class="hero2 tab" id="hero" data-cat="learn" aria-label="Introduction">
   <div class="hero-top">
    <div>
-    <div class="tags"><span class="pill">Ch. 5 · Shear</span><span class="pill muted">Nilson Ch. 5</span><span class="pill muted">ACI 318-25</span><span class="pill muted">SI · mm · MPa · kN</span></div>
+    <div class="tags"><span class="pill">Ch. 5 · Shear</span><span class="pill muted">Darwin &amp; Dolan</span><span class="pill muted">ACI 318-25</span><span class="pill muted">SI · mm · MPa · kN</span></div>
     <div class="cat-legend" aria-label="Tab categories"><span data-cat="learn">Understand · 01–06</span><span data-cat="design">Design · 07–08</span><span data-cat="practice">Practice · 09–10</span></div>
     <h1><span class="grad">Shear &amp; Diagonal Tension</span> in Beams</h1>
     <p class="hook" id="hero-hook">Why does a beam crack at 45° near the supports — and not under the loads, where the moment is largest?</p>
@@ -499,10 +499,10 @@ details.sol summary { cursor: pointer; font-weight: 600; }
 </section>
 
 <!-- =====================================================================
-     02 · DIAGONAL TENSION IN AN ELASTIC BEAM (Nilson §5.2, Fig. 5.3)
+     02 · DIAGONAL TENSION IN AN ELASTIC BEAM (Darwin & Dolan)
      ===================================================================== -->
 <section class="chapter tab" id="s-tension" data-cat="learn" aria-labelledby="h-tension">
-  <div class="chap-head reveal"><div class="chap-num">02</div><div class="kicker">Before any crack · Nilson §5.2</div><h2 id="h-tension">Diagonal tension lives inside an elastic beam</h2></div>
+  <div class="chap-head reveal"><div class="chap-num">02</div><div class="kicker">Before any crack · Darwin &amp; Dolan</div><h2 id="h-tension">Diagonal tension lives inside an elastic beam</h2></div>
   <p class="lead reveal">"Shear failure" is a misleading name. Concrete almost never slides apart. It <em>pulls</em> apart, because the shear stress <i>v</i> and the bending stress <i>f</i> combine into an inclined principal tension. Concrete is weak in tension, so it cracks perpendicular to that tension.</p>
   <div class="predict reveal" data-pid="tension"></div>
   <div class="grid2 reveal">
@@ -526,23 +526,23 @@ details.sol summary { cursor: pointer; font-weight: 600; }
         <div class="svgbox"><svg id="mohr-svg" viewBox="0 0 440 250" role="img" aria-label="Stress element and Mohr's circle for the selected point"></svg></div>
         <div class="readouts" id="tr-ro" style="margin-top:8px"></div>
       </div>
-      <div class="callout"><b>Read the picture:</b> at the neutral axis, <i>f</i> = 0 and the element is in pure shear. Mohr's circle is centred on the origin, and principal tension acts at 45°. Near the bottom fibre at midspan, <i>v</i> = 0 and the tension is horizontal. Cracks open <b>perpendicular to the red lines</b>, which is why they are vertical at midspan and inclined near the supports. <span class="cite">Nilson Eq. 3.10, Fig. 5.3</span></div>
+      <div class="callout"><b>Read the picture:</b> at the neutral axis, <i>f</i> = 0 and the element is in pure shear. Mohr's circle is centred on the origin, and principal tension acts at 45°. Near the bottom fibre at midspan, <i>v</i> = 0 and the tension is horizontal. Cracks open <b>perpendicular to the red lines</b>, which is why they are vertical at midspan and inclined near the supports. <span class="cite">Darwin &amp; Dolan</span></div>
     </div>
   </div>
   <details class="sol reveal" style="margin-top:var(--gap)"><summary>The equations behind the picture</summary>
     <div class="ctrl-row" style="margin-top:8px">
       <div class="eq"><div class="cap">Bending and shear stress (elastic, rectangle b × h)</div><div class="tex" data-tex="f = \frac{M y}{I},\qquad v = \frac{V Q}{I b} = \frac{3V}{2bh}\left[1-\left(\frac{2y}{h}\right)^2\right]"></div></div>
-      <div class="eq"><div class="cap">Principal stresses and direction <span class="cite">Nilson Eq. 3.10</span></div><div class="tex" data-tex="t_{1,2} = \frac{f}{2} \pm \sqrt{\frac{f^2}{4}+v^2},\qquad \tan 2\alpha = \frac{2v}{f}"></div></div>
+      <div class="eq"><div class="cap">Principal stresses and direction <span class="cite">Darwin &amp; Dolan</span></div><div class="tex" data-tex="t_{1,2} = \frac{f}{2} \pm \sqrt{\frac{f^2}{4}+v^2},\qquad \tan 2\alpha = \frac{2v}{f}"></div></div>
     </div>
     <p class="mini" style="margin:8px 0 0">Displayed stresses are for a 300 × 600 mm beam whose span follows the L/h slider, with the load scaled so that the maximum bending stress is 3 MPa. That is just below the cracking stress <i>f</i><sub>r</sub> = 0.62λ√<i>f'</i><sub>c</sub> ≈ 3.4 MPa for <i>f'</i><sub>c</sub> = 30 MPa <span class="cite">(ACI 318-25 19.2.3.1)</span>. The trajectory pattern does not depend on the load level, only on L/h.</p>
   </details>
 </section>
 
 <!-- =====================================================================
-     03 · CRACK TYPES (Nilson §5.3a, Eqs. 5.2a, 5.3a, Fig. 5.5)
+     03 · CRACK TYPES (Darwin & Dolan)
      ===================================================================== -->
 <section class="chapter tab" id="s-cracks" data-cat="learn" aria-labelledby="h-cracks">
-  <div class="chap-head reveal"><div class="chap-num">03</div><div class="kicker">Nilson §5.3a · Figs. 5.4–5.5</div><h2 id="h-cracks">Three kinds of cracks, in the order they appear</h2></div>
+  <div class="chap-head reveal"><div class="chap-num">03</div><div class="kicker">Darwin &amp; Dolan · crack types</div><h2 id="h-cracks">Three kinds of cracks, in the order they appear</h2></div>
   <p class="lead reveal">Each crack forms where its own combination of <i>M</i> and <i>V</i> is large enough: flexural cracks where <i>M</i> is large, flexure-shear cracks where both are large, and web-shear cracks where <i>V</i> is large but <i>M</i> is small. Drag the load and watch the beam tell you where each one goes.</p>
   <div class="predict reveal" data-pid="cracks"></div>
   <div class="grid2 reveal">
@@ -556,19 +556,19 @@ details.sol summary { cursor: pointer; font-weight: 600; }
     <div class="stack">
       <div class="card">
         <h2>Crack log</h2>
-        <p class="sub">Load levels come from ACI 318-25's f<sub>r</sub> (19.2.3.1) and Nilson's test-based cracking equations, which predict average behaviour rather than design values. <span id="cr-props"></span></p>
+        <p class="sub">Load levels come from ACI 318-25's f<sub>r</sub> (19.2.3.1) and the textbook's test-based cracking equations, which predict average behaviour rather than design values. <span id="cr-props"></span></p>
         <ol class="notes" id="cr-log" style="padding-left:18px;margin-top:0"></ol>
       </div>
-      <div class="callout amber"><b>Why the order matters:</b> flexure-shear cracks are the common case, since flexural cracks bend over and climb toward the load. Web-shear cracks are "relatively rare". They occur chiefly near the supports of deep, <b>thin-webbed</b> beams or at inflection points, because there <i>V</i> is high before any flexural crack exists. <span class="cite">Nilson §5.3a</span></div>
+      <div class="callout amber"><b>Why the order matters:</b> flexure-shear cracks are the common case, since flexural cracks bend over and climb toward the load. Web-shear cracks are "relatively rare". They occur chiefly near the supports of deep, <b>thin-webbed</b> beams or at inflection points, because there <i>V</i> is high before any flexural crack exists. <span class="cite">Darwin &amp; Dolan</span></div>
     </div>
   </div>
 </section>
 
 <!-- =====================================================================
-     04 · HOW A CRACKED BEAM CARRIES SHEAR (Nilson §5.3b, §5.4b, Figs. 5.7, 5.9, 5.10)
+     04 · HOW A CRACKED BEAM CARRIES SHEAR (Darwin & Dolan)
      ===================================================================== -->
 <section class="chapter tab" id="s-carry" data-cat="learn" aria-labelledby="h-carry">
-  <div class="chap-head reveal"><div class="chap-num">04</div><div class="kicker">Nilson §5.3b, §5.4b · Figs. 5.9–5.10</div><h2 id="h-carry">After the diagonal crack: who carries the shear?</h2></div>
+  <div class="chap-head reveal"><div class="chap-num">04</div><div class="kicker">Darwin &amp; Dolan · after diagonal cracking</div><h2 id="h-carry">After the diagonal crack: who carries the shear?</h2></div>
   <p class="lead reveal">Cut the beam along the diagonal crack. Vertical equilibrium needs <i>V</i><sub>ext</sub> = <i>V</i><sub>cz</sub> + <i>V</i><sub>iy</sub> + <i>V</i><sub>d</sub> + <i>V</i><sub>s</sub>: the uncracked compression zone, aggregate interlock across the rough crack faces, dowel action of the longitudinal bars, and the stirrups that cross the crack.</p>
   <div class="predict reveal" data-pid="carry"></div>
   <div class="grid2 even reveal">
@@ -578,7 +578,7 @@ details.sol summary { cursor: pointer; font-weight: 600; }
       <div class="stages" id="fb-stages"><span>Uncracked</span><span>Flexural cracking</span><span>Inclined cracking</span><span>Stirrups yield</span><span>Failure</span></div>
     </div>
     <div class="card">
-      <div class="chart-head"><div><h2>Internal shear components</h2><p class="sub" style="margin:0">Schematic redistribution (after Nilson Fig. 5.10)</p></div>
+      <div class="chart-head"><div><h2>Internal shear components</h2><p class="sub" style="margin:0">Schematic redistribution (after the textbook's schematic)</p></div>
         <div class="legend" id="sc-legend"></div></div>
       <div class="svgbox"><svg id="sc-svg" viewBox="0 0 520 300" role="img" aria-label="Stacked area chart of shear components versus applied shear"></svg></div>
     </div>
@@ -589,15 +589,15 @@ details.sol summary { cursor: pointer; font-weight: 600; }
       <div class="ctrl"><label for="fb-k">stirrup strength <span class="sym">V</span><sub>s,y</sub> = nA<sub>v</sub>f<sub>y</sub> (÷ V<sub>cr</sub>)</label><div class="numwrap"><input type="number" id="fb-k-n" min="0" max="3" step="0.05"><span class="unit">×Vcr</span></div><input type="range" id="fb-k" min="0" max="3" step="0.05" aria-label="Stirrup strength"></div>
     </div>
     <div class="readouts" id="fb-ro"></div>
-    <p class="mini" style="margin:10px 0 0">The split of the "concrete" part into <i>V</i><sub>cz</sub> : <i>V</i><sub>iy</sub> : <i>V</i><sub>d</sub> = 0.45 : 0.35 : 0.20 and the flexural-cracking level (0.3 V<sub>cr</sub>) are illustrative choices <span class="assume" title="Nilson Fig. 5.10 is schematic and gives no numbers. Only 'Vi amounting to one-third and more' is quoted in the text.">Assumption</span>. What the chapter does state, and what the chart is faithful to, is this: stirrups are nearly unstressed before inclined cracking. After it, <i>V</i><sub>s</sub> grows linearly while <i>V</i><sub>cz</sub> + <i>V</i><sub>iy</sub> + <i>V</i><sub>d</sub> stays nearly constant. Once the stirrups yield, <i>V</i><sub>iy</sub> and <i>V</i><sub>d</sub> fall off and failure follows soon. The code takes the constant part as <i>V</i><sub>c</sub> = <i>V</i><sub>cr</sub>, so <i>V</i><sub>n</sub> = <i>V</i><sub>c</sub> + <i>V</i><sub>s</sub>. <span class="cite">Nilson §5.4b, Eq. 5.7a</span></p>
+    <p class="mini" style="margin:10px 0 0">The split of the "concrete" part into <i>V</i><sub>cz</sub> : <i>V</i><sub>iy</sub> : <i>V</i><sub>d</sub> = 0.45 : 0.35 : 0.20 and the flexural-cracking level (0.3 V<sub>cr</sub>) are illustrative choices <span class="assume" title="The textbook's picture of this redistribution is schematic and gives no numbers; it only puts aggregate interlock at roughly a third or more of the concrete's share.">Assumption</span>. What the chapter does state, and what the chart is faithful to, is this: stirrups are nearly unstressed before inclined cracking. After it, <i>V</i><sub>s</sub> grows linearly while <i>V</i><sub>cz</sub> + <i>V</i><sub>iy</sub> + <i>V</i><sub>d</sub> stays nearly constant. Once the stirrups yield, <i>V</i><sub>iy</sub> and <i>V</i><sub>d</sub> fall off and failure follows soon. The code takes the constant part as <i>V</i><sub>c</sub> = <i>V</i><sub>cr</sub>, so <i>V</i><sub>n</sub> = <i>V</i><sub>c</sub> + <i>V</i><sub>s</sub>. <span class="cite">Darwin &amp; Dolan</span></p>
   </div>
 </section>
 
 <!-- =====================================================================
-     05 · SHEAR SPAN AND M/(Vd) (Nilson §5.3a–b, Eqs. 5.3a–c, Fig. 5.6)
+     05 · SHEAR SPAN AND M/(Vd) (Darwin & Dolan)
      ===================================================================== -->
 <section class="chapter tab" id="s-span" data-cat="learn" aria-labelledby="h-span">
-  <div class="chap-head reveal"><div class="chap-num">05</div><div class="kicker">Nilson Eqs. 5.3a–5.3c · Fig. 5.6</div><h2 id="h-span">Shear span: the moment that travels with the shear</h2></div>
+  <div class="chap-head reveal"><div class="chap-num">05</div><div class="kicker">Darwin &amp; Dolan · cracking-shear tests</div><h2 id="h-span">Shear span: the moment that travels with the shear</h2></div>
   <p class="lead reveal">For a point load at distance <i>a</i> from the support, every section in the shear span has <i>M</i>/(<i>Vd</i>) = <i>x</i>/<i>d</i>, which reaches <i>a</i>/<i>d</i> under the load. A larger moment widens the flexural cracks, which shrinks the uncracked concrete left to carry shear. So the shear needed to open the critical diagonal crack <b>falls as a/d grows</b>.</p>
   <div class="predict reveal" data-pid="span"></div>
   <div class="grid2 reveal">
@@ -614,16 +614,16 @@ details.sol summary { cursor: pointer; font-weight: 600; }
     <div class="stack">
       <div class="card"><h2>At this a/d</h2><p class="sub">Nominal cracking stress v<sub>cr</sub> = V<sub>cr</sub>/(b<sub>w</sub>d), in MPa</p><div class="readouts" id="ad-ro"></div></div>
       <div class="result" id="ad-mode"></div>
-      <div class="callout"><b>Why the code ignores the reserve:</b> deeper beams sometimes keep carrying load after the diagonal crack, but "the amount of reserve strength, if any, was found to be erratic". Two nominally identical test beams behaved differently. Design therefore takes <i>V</i><sub>c</sub> as the <b>cracking</b> shear. <span class="cite">Nilson §5.3b</span></div>
+      <div class="callout"><b>Why the code ignores the reserve:</b> deeper beams sometimes keep carrying load after the diagonal crack, but the amount of reserve strength, if any, is erratic. Two nominally identical test beams behaved differently. Design therefore takes <i>V</i><sub>c</sub> as the <b>cracking</b> shear. <span class="cite">Darwin &amp; Dolan</span></div>
     </div>
   </div>
 </section>
 
 <!-- =====================================================================
-     06 · TRUSS ANALOGY (Nilson §5.8, Figs. 5.19–5.20, Eqs. 5.21–5.23)
+     06 · TRUSS ANALOGY (Darwin & Dolan)
      ===================================================================== -->
 <section class="chapter tab" id="s-truss" data-cat="learn" aria-labelledby="h-truss">
-  <div class="chap-head reveal"><div class="chap-num">06</div><div class="kicker">Ritter–Mörsch truss · Nilson §5.8</div><h2 id="h-truss">The truss hiding inside a cracked beam</h2></div>
+  <div class="chap-head reveal"><div class="chap-num">06</div><div class="kicker">Ritter–Mörsch truss · Darwin &amp; Dolan</div><h2 id="h-truss">The truss hiding inside a cracked beam</h2></div>
   <p class="lead reveal">Once diagonal cracks form, the concrete between them acts as inclined <b style="color:var(--primary)">compression struts</b>, the stirrups as vertical <b style="color:var(--bad)">tension ties</b>, the flexural steel as the bottom chord, and the compression zone as the top chord. Change the strut angle θ and watch how the forces trade off.</p>
   <div class="predict reveal" data-pid="truss"></div>
   <div class="card reveal">
@@ -636,7 +636,7 @@ details.sol summary { cursor: pointer; font-weight: 600; }
       <div class="ctrl"><label for="ts-w"><span class="sym">w</span>uniform load</label><div class="numwrap"><input type="number" id="ts-w-n" min="0" max="200" step="1"><span class="unit">kN/m</span></div><input type="range" id="ts-w" min="0" max="200" step="1" aria-label="Uniform load"></div>
     </div>
     <div class="readouts" id="ts-ro"></div>
-    <p class="mini" style="margin:10px 0 0">Beam: b<sub>w</sub> = 300 mm, d = 500 mm, lever arm z ≈ 0.9d <span class="assume" title="Nilson takes dv as the internal lever arm, not less than 0.9d (§5.8b). 0.9d is used here.">Assumption</span>, span 6 m, f<sub>y</sub> = 420 MPa. The truss carries <b>all</b> the shear with stirrups (no V<sub>c</sub>). This is the plastic truss model that Nilson notes is conservative for beams with light web steel. With θ = 45° and z → d it reduces to ACI 318-25's V<sub>s</sub> = A<sub>v</sub>f<sub>yt</sub>d/s (Eq. 22.5.8.5.3). The code form of the full model is the strut-and-tie method of ACI 318-25 Chapter 23.</p>
+    <p class="mini" style="margin:10px 0 0">Beam: b<sub>w</sub> = 300 mm, d = 500 mm, lever arm z ≈ 0.9d <span class="assume" title="The textbook takes dv as the internal lever arm, not less than 0.9d. 0.9d is used here.">Assumption</span>, span 6 m, f<sub>y</sub> = 420 MPa. The truss carries <b>all</b> the shear with stirrups (no V<sub>c</sub>). This is the plastic truss model that the textbook notes is conservative for beams with light web steel. With θ = 45° and z → d it reduces to ACI 318-25's V<sub>s</sub> = A<sub>v</sub>f<sub>yt</sub>d/s (Eq. 22.5.8.5.3). The code form of the full model is the strut-and-tie method of ACI 318-25 Chapter 23.</p>
   </div>
 </section>
 
@@ -676,7 +676,7 @@ details.sol summary { cursor: pointer; font-weight: 600; }
       <div class="result" id="lab-result" aria-live="polite"></div>
       <section class="gofurther" aria-label="Going further: size effect in ACI 318-25">
         <h3>Why ACI 318-25 punishes big beams without stirrups</h3>
-        <p style="margin:0 0 8px;font-size:14px">Table 22.5.5.1 gives V<sub>c</sub> three ways. Once a section has at least A<sub>v,min</sub>, you may use the greater of Eq. (a), 0.17λ√f'c b<sub>w</sub>d, and Eq. (b), 0.66λρ<sub>w</sub><sup>1/3</sup>√f'c b<sub>w</sub>d. Without stirrups, Eq. (c) multiplies Eq. (b) by the <b>size-effect factor</b> λ<sub>s</sub> = √(2/(1 + d/250)) ≤ 1. Tests show that the shear stress at failure of beams without stirrups falls as they get deeper and as the tension steel gets lighter (R22.5.5.1). This is the same trend as Nilson's Eq. 5.3c in section 05. Stirrups remove the penalty because they hold the diagonal crack closed.</p>
+        <p style="margin:0 0 8px;font-size:14px">Table 22.5.5.1 gives V<sub>c</sub> three ways. Once a section has at least A<sub>v,min</sub>, you may use the greater of Eq. (a), 0.17λ√f'c b<sub>w</sub>d, and Eq. (b), 0.66λρ<sub>w</sub><sup>1/3</sup>√f'c b<sub>w</sub>d. Without stirrups, Eq. (c) multiplies Eq. (b) by the <b>size-effect factor</b> λ<sub>s</sub> = √(2/(1 + d/250)) ≤ 1. Tests show that the shear stress at failure of beams without stirrups falls as they get deeper and as the tension steel gets lighter (R22.5.5.1). This is the same trend as the size-effect fit in section 05. Stirrups remove the penalty because they hold the diagonal crack closed.</p>
         <div class="svgbox"><svg id="gf-svg" viewBox="0 0 900 250" role="img" aria-label="Vc stress versus effective depth for members with and without minimum stirrups"></svg></div>
         <p class="mini" style="margin:6px 0 0">The curves use the lab's ρ<sub>w</sub> and f'c. The dot is your beam. The lab's "no-stirrup limit" is the smaller of 0.083φλ√f'c b<sub>w</sub>d (9.6.3.1) and φV<sub>c</sub> from Eq. (c).</p>
       </section>
@@ -689,16 +689,16 @@ details.sol summary { cursor: pointer; font-weight: 600; }
 </section>
 
 <!-- =====================================================================
-     08 · WORKED EXAMPLE (beam of Nilson Ex. 5.2–5.3 in SI, ACI 318-25)
+     08 · WORKED EXAMPLE (beam of a Darwin & Dolan example in SI, ACI 318-25)
      ===================================================================== -->
 <section class="chapter tab" id="s-example" data-cat="design" aria-labelledby="h-example">
-  <div class="chap-head reveal"><div class="chap-num">08</div><div class="kicker">Beam of Nilson Ex. 5.2–5.3 in SI · designed to ACI 318-25</div><h2 id="h-example">Worked example: zones, spacing, layout</h2></div>
+  <div class="chap-head reveal"><div class="chap-num">08</div><div class="kicker">Beam of a Darwin &amp; Dolan example in SI · designed to ACI 318-25</div><h2 id="h-example">Worked example: zones, spacing, layout</h2></div>
   <div class="grid2 reveal">
     <div class="card">
       <h2>Problem</h2>
       <p style="margin:6px 0 10px">A simply supported rectangular beam, <b>b<sub>w</sub> = 400 mm</b> and <b>d = 560 mm</b>, spans <b>6.0 m</b> clear. It carries service loads <b>D = 50 kN/m</b> (including self-weight) and <b>L = 48 kN/m</b>. <b>f'<sub>c</sub> = 28 MPa</b>, and stirrups are 2-leg <b>φ10</b> with <b>f<sub>y</sub> = 420 MPa</b>. The tension steel (8φ28, A<sub>s</sub> = 4926 mm²) runs into the supports. Design the vertical stirrups to ACI 318-25.</p>
       <details class="sol"><summary>How the US example was converted</summary>
-        <div class="tbl-wrap"><table class="dt" style="margin-top:6px"><thead><tr><th>Quantity</th><th>Nilson (US)</th><th>Exact SI</th><th>Used here</th></tr></thead><tbody>
+        <div class="tbl-wrap"><table class="dt" style="margin-top:6px"><thead><tr><th>Quantity</th><th>Original (US)</th><th>Exact SI</th><th>Used here</th></tr></thead><tbody>
           <tr><td>b<sub>w</sub></td><td>16 in.</td><td>406 mm</td><td>400 mm</td></tr>
           <tr><td>d</td><td>22 in.</td><td>559 mm</td><td>560 mm</td></tr>
           <tr><td>Clear span</td><td>20 ft</td><td>6.10 m</td><td>6.0 m</td></tr>
@@ -708,7 +708,7 @@ details.sol summary { cursor: pointer; font-weight: 600; }
           <tr><td>Stirrup</td><td>No. 3 U (0.22 in²)</td><td>142 mm²</td><td>2φ10 = 157 mm²</td></tr>
           <tr><td>A<sub>s</sub></td><td>7.62 in²</td><td>4916 mm²</td><td>8φ28 = 4926 mm²</td></tr>
         </tbody></table></div>
-        <p class="mini">Nilson gives the factored load directly. Here D and L were chosen so that ACI 318-25's load combinations give the same w<sub>u</sub>. Only the beam is taken from Nilson; the design uses ACI 318-25 throughout.</p>
+        <p class="mini">The original example gives the factored load directly. Here D and L were chosen so that ACI 318-25's load combinations give the same w<sub>u</sub>. Only the beam is taken from the textbook example; the design uses ACI 318-25 throughout.</p>
       </details>
     </div>
     <div class="card">
@@ -924,7 +924,7 @@ const SHEAR = {
     for (let i = groups.length - 1; i > 0; i--) if (groups[i].s === groups[i - 1].s && groups[i].kind !== 'cont') { groups[i - 1].b = groups[i].b; groups.splice(i, 1); }
     groups.forEach(g => { if (!Number.isFinite(g.s) || g.s < 10) g.s = 10; });
 
-    // ---- Stirrup positions (mm from face), first at s/2 (Nilson Ex. 5.3) ----
+    // ---- Stirrup positions (mm from face), first at s/2 (as in the textbook example) ----
     const pos = [];
     const steelEnd = groups.length ? groups[groups.length - 1].b * 1e3 : 0;
     if (groups.length) {
@@ -1074,13 +1074,13 @@ const PREDICTS = {
     e: 'The bending stress at midspan reaches the modulus of rupture first, so the first cracks are <b>flexural</b>. The inclined cracks come later, but they are the ones that fail a beam without stirrups. Play the loading to check the order.' },
   carry: { q: 'Before the first diagonal crack forms, what is the stress in the stirrups?',
     o: ['Practically zero', 'About half of f<sub>y</sub>', 'Already close to yield'], a: 0,
-    e: '"Web reinforcement has no noticeable effect prior to the formation of diagonal cracks … the web steel is practically free of stress" (Nilson §5.4b). Stirrups only work once a crack crosses them. Move the slider past 1.0 V<sub>cr</sub> to see V<sub>s</sub> start to grow.' },
+    e: 'Before diagonal cracks form, web reinforcement has practically no effect: the stirrups are almost free of stress (Darwin &amp; Dolan). Stirrups only work once a crack crosses them. Move the slider past 1.0 V<sub>cr</sub> to see V<sub>s</sub> start to grow.' },
   span: { q: 'Keep the beam the same but move the point loads closer to the supports (smaller a/d). The shear that causes diagonal cracking…',
     o: ['rises', 'falls', 'stays the same, because V<sub>c</sub> depends only on f\'<sub>c</sub>, b<sub>w</sub> and d'], a: 0,
-    e: 'A smaller a/d means less moment for the same shear: narrower flexural cracks, more uncracked concrete, and a higher v<sub>cr</sub>. Nilson\'s Eq. 5.3a captures this through ρVd/M. ACI 318-25\'s V<sub>c</sub> does not use a/d at all (it uses ρ<sub>w</sub> and depth instead), which is conservative near the supports.' },
+    e: 'A smaller a/d means less moment for the same shear: narrower flexural cracks, more uncracked concrete, and a higher v<sub>cr</sub>. The test-based fit in section 05 captures this through ρVd/M. ACI 318-25\'s V<sub>c</sub> does not use a/d at all (it uses ρ<sub>w</sub> and depth instead), which is conservative near the supports.' },
   truss: { q: 'Flatten the struts from θ = 45° to θ = 30°. What happens to the force in each stirrup?',
     o: ['It increases', 'It decreases', 'It does not change'], a: 1,
-    e: 'Each stirrup carries V·s·tanθ / z, so flatter struts reach across more stirrups and each one is pulled less. The price: the longitudinal tension rises by ΔN = V cotθ, and the strut stress V/(b<sub>w</sub>z sinθ cosθ) rises too (Nilson Eqs. 5.21–5.23).' },
+    e: 'Each stirrup carries V·s·tanθ / z, so flatter struts reach across more stirrups and each one is pulled less. The price: the longitudinal tension rises by ΔN = V cotθ, and the strut stress V/(b<sub>w</sub>z sinθ cosθ) rises too (Darwin &amp; Dolan).' },
   lab: { q: 'Starting from the defaults, you make the beam deeper (h from 600 to 700 mm). The required stirrup spacing at the critical section will…',
     o: ['get tighter', 'get wider', 'stay the same'], a: 1,
     e: 'A deeper section helps twice: V<sub>c</sub> = 0.17λ√f\'c b<sub>w</sub>d grows, so less V<sub>s</sub> is needed, and each stirrup is worth more because V<sub>s</sub> = A<sub>v</sub>f<sub>yt</sub>d/s grows with d. Try it with the h slider.' }
@@ -1113,13 +1113,13 @@ function renderTex(root = document) {
 </script>
 <script>
 /* =====================================================================
-   HERO: third-point loaded beam (as in Nilson Fig. 5.1). Load slider / Play button = load.
+   HERO: third-point loaded beam (as in classic shear tests). Load slider / Play button = load.
    Order of events follows the chapter:
    1) flexural cracks in the constant-moment middle third (V = 0)
    2) flexural cracks spread into the shear spans as M(x) = P·x reaches Mcr
    3) in the shear spans (V ≠ 0) they bend toward the load: flexure-shear cracks
    4) one critical diagonal crack runs from near the support to the load point
-   5) sudden failure, with splitting along the bars (dowel crack, Fig. 5.7b)
+   5) sudden failure, with splitting along the bars (dowel crack)
    Load levels are illustrative fractions of the failure load.
    ===================================================================== */
 (function hero() {
@@ -1239,7 +1239,7 @@ function renderTex(root = document) {
 </script>
 <script>
 /* =====================================================================
-   02 · PRINCIPAL-STRESS TRAJECTORIES + MOHR'S CIRCLE (Nilson §5.2)
+   02 · PRINCIPAL-STRESS TRAJECTORIES + MOHR'S CIRCLE (Darwin & Dolan)
    Elastic, homogeneous, simply supported rectangular beam, uniform load w.
    Coordinates: x from left support (mm), y up from the neutral axis (mm).
      f = σx = −M·y/I              (tension positive)
@@ -1403,9 +1403,9 @@ function renderTex(root = document) {
    03 · CRACK TYPES. Simply supported, uniform load w, no stirrups.
    Every crack is placed by a criterion (behaviour models, not design checks):
    • flexural:       M(x) ≥ Mcr = fr·Ig/yt, fr = 0.62λ√f'c          (ACI 318-25 19.2.3.1, SI value)
-   • flexure-shear:  flexural crack present AND V ≥ Vcr, Eq. 5.3a in SI
-                     Vcr = (0.16√f'c + 17ρw·Vd/M)·bw·d ≤ 0.29√f'c·bw·d   (Nilson Eq. 5.3a)
-   • web-shear:      M(x) < Mcr AND V ≥ 0.29√f'c·bw·d             (Nilson Eq. 5.2a = ACI 318-25 Vcw, Eq. 22.5.6.2.2, with fpc = 0)
+   • flexure-shear:  flexural crack present AND V ≥ Vcr, test-based fit in SI
+                     Vcr = (0.16√f'c + 17ρw·Vd/M)·bw·d ≤ 0.29√f'c·bw·d   (test-based cracking shear)
+   • web-shear:      M(x) < Mcr AND V ≥ 0.29√f'c·bw·d             (web-shear cracking, same form as ACI 318-25 Vcw, Eq. 22.5.6.2.2, with fpc = 0)
    Diagonal-crack checks start at x = d (within d the support reaction's
    compression suppresses them, cf. critical section, ACI 318-25 9.4.3.2).
    ===================================================================== */
@@ -1424,7 +1424,7 @@ function renderTex(root = document) {
     s.Mcr = fr * s.Ig / (h / 2) / 1e6;                                    // kN·m
     s.rho = s.As / (s.bw * s.d);
     s.bd = s.bw * s.d / 1e3;
-    s.Vcw = 0.29 * sq * s.bd;                                            // kN (Eq. 5.2a)
+    s.Vcw = 0.29 * sq * s.bd;                                            // kN (web-shear cracking)
     const L = s.L, dm = s.d / 1e3;
     s.M = (w, x) => w * x * (L - x) / 2; s.V = (w, x) => w * (L / 2 - x);
     s.Vcr = x => { const Mc = x * (L - x) / 2, r = Math.min(1, (L / 2 - x) * dm / Mc); return Math.min((0.16 * sq + 17 * s.rho * r) * s.bd, 0.29 * sq * s.bd); };   // per unit w cancels
@@ -1439,7 +1439,7 @@ function renderTex(root = document) {
     const wW = s.Vcw / (L / 2 - dm); if (s.M(wW, dm) < s.Mcr) wWS = wW;
     s.wFS = wFS; s.xFS = xFS; s.wWS = wWS;
     s.slender = L * 1e3 / h >= 8;
-    s.wFail = s.slender ? Math.min(wFS, wWS) : Math.max(wFS, Math.min(wFS, wWS) * 1.12);   // §5.3b: slender beams fail at diagonal cracking
+    s.wFail = s.slender ? Math.min(wFS, wWS) : Math.max(wFS, Math.min(wFS, wWS) * 1.12);   // slender beams fail at diagonal cracking
     // ---- crack catalogue ----
     let rr = 11; const rand = () => (rr = (rr * 16807) % 2147483647) / 2147483647;
     s.cand = [];
@@ -1480,7 +1480,7 @@ function renderTex(root = document) {
         type = 'fs'; const dir = c.side, len = s.h * clamp(0.25 + 0.4 * (V / s.Vcr(xa) - 1) * 3, 0.25, 0.55);
         const x0 = P[P.length - 1][0], y0 = P[P.length - 1][1];
         for (let j = 1; j <= 5; j++) { const t = j / 5, a = (52 - 14 * t) * Math.PI / 180; P.push([x0 + dir * Math.cos(a) * len * k * t * 1.1, y0 - Math.sin(a) * len * k * t]); }
-        extra = `V = ${fmt(V, 0)} kN ≥ V<sub>cr</sub> = ${fmt(s.Vcr(xa), 0)} kN (Eq. 5.3a). The flexural crack tip turned diagonal and climbs toward midspan, where the moment is larger.`;
+        extra = `V = ${fmt(V, 0)} kN ≥ V<sub>cr</sub> = ${fmt(s.Vcr(xa), 0)} kN (test-based cracking shear). The flexural crack tip turned diagonal and climbs toward midspan, where the moment is larger.`;
       }
       cr.push({ d: pathOf(P), type, x: c.x, M, V, extra });
     });
@@ -1489,7 +1489,7 @@ function renderTex(root = document) {
       if (V < s.Vcw || M >= s.Mcr) return;
       const len = s.h * clamp(0.28 + (V / s.Vcw - 1) * 4, 0.28, 0.75), cx = X(c.x), cy = Y(s.h / 2), a = 42 * Math.PI / 180, dx = Math.cos(a) * len * k / 2, dy = Math.sin(a) * len * k / 2;
       cr.push({ d: `M${cx - c.side * dx},${cy + dy} Q${cx},${cy + 2} ${cx + c.side * dx},${cy - dy}`, type: 'ws', x: c.x, M, V,
-        extra: `V = ${fmt(V, 0)} kN ≥ 0.29√f'c b<sub>w</sub>d = ${fmt(s.Vcw, 0)} kN (Nilson Eq. 5.2a; the same form as ACI 318-25 V<sub>cw</sub>, Eq. 22.5.6.2.2, written for prestressed members, with f<sub>pc</sub> = 0 and V<sub>p</sub> = 0), while M = ${fmt(M, 0)} &lt; M<sub>cr</sub>: no flexural crack exists here. Diagonal tension at the neutral axis reached the tensile strength first.` });
+        extra: `V = ${fmt(V, 0)} kN ≥ 0.29√f'c b<sub>w</sub>d = ${fmt(s.Vcw, 0)} kN (web-shear cracking; the same form as ACI 318-25 V<sub>cw</sub>, Eq. 22.5.6.2.2, written for prestressed members, with f<sub>pc</sub> = 0 and V<sub>p</sub> = 0), while M = ${fmt(M, 0)} &lt; M<sub>cr</sub>: no flexural crack exists here. Diagonal tension at the neutral axis reached the tensile strength first.` });
     });
     const failed = st.t >= 99.5;
     const names = { flex: 'Flexural crack', fs: 'Flexure-shear crack', ws: 'Web-shear crack' };
@@ -1519,8 +1519,8 @@ function renderTex(root = document) {
     const ev = [
       { w: s.wFlex, t: `<b>Flexural cracking</b> at midspan: w = ${fmt(s.wFlex, 1)} kN/m (${pct(s.wFlex)}). M reaches M<sub>cr</sub> = f<sub>r</sub>I<sub>g</sub>/y<sub>t</sub> = ${fmt(s.Mcr, 0)} kN·m. Further cracks appear wherever M(x) ≥ M<sub>cr</sub>.` },
       s.wWS < Infinity ? { w: s.wWS, t: `<b>Web-shear crack</b> near x = d, at mid-depth: w = ${fmt(s.wWS, 1)} kN/m (${pct(s.wWS)}). V = 0.29√f'c b<sub>w</sub>d = ${fmt(s.Vcw, 0)} kN while the section is still uncracked in flexure.` } : null,
-      { w: s.wFS, t: `<b>Flexure-shear crack</b> near x = ${fmt(s.xFS, 2)} m: w = ${fmt(s.wFS, 1)} kN/m (${pct(s.wFS)}). There a flexural crack exists and V ≥ V<sub>cr</sub> of Eq. 5.3a.` },
-      { w: s.wFail, t: s.slender ? `<b>Failure</b> as the diagonal crack forms. With span/depth = ${fmt(s.L * 1e3 / s.h, 1)} ≥ 8 there is no reliable reserve (§5.3b, behaviour 1).` : `<b>Failure</b> shortly after diagonal cracking. With span/depth = ${fmt(s.L * 1e3 / s.h, 1)} &lt; 8 some reserve is possible, but it is erratic and ignored by the code (§5.3b, behaviour 2).` }
+      { w: s.wFS, t: `<b>Flexure-shear crack</b> near x = ${fmt(s.xFS, 2)} m: w = ${fmt(s.wFS, 1)} kN/m (${pct(s.wFS)}). There a flexural crack exists and V ≥ V<sub>cr</sub> from the test-based fit.` },
+      { w: s.wFail, t: s.slender ? `<b>Failure</b> as the diagonal crack forms. With span/depth = ${fmt(s.L * 1e3 / s.h, 1)} ≥ 8 there is no reliable reserve (slender beam).` : `<b>Failure</b> shortly after diagonal cracking. With span/depth = ${fmt(s.L * 1e3 / s.h, 1)} &lt; 8 some reserve is possible, but it is erratic and ignored by the code (deeper beam).` }
     ].filter(Boolean).sort((a, b) => a.w - b.w);
     $('cr-log').innerHTML = ev.map(e => `<li style="opacity:${w >= e.w - 1e-6 ? 1 : .45};color:var(${w >= e.w - 1e-6 ? '--text' : '--text-muted'})">${e.t}</li>`).join('');
     $('cr-props').innerHTML = `${s.name}; f'c = ${fc} MPa. Web-shear cracks ${s.wWS < Infinity ? 'are possible in this section' : 'never get the chance here: flexural cracks reach the high-shear zone first'}.`;
@@ -1549,7 +1549,7 @@ function renderTex(root = document) {
 </script>
 <script>
 /* =====================================================================
-   04 · SHEAR COMPONENTS AFTER CRACKING (after Nilson Fig. 5.10; free body Fig. 5.9)
+   04 · SHEAR COMPONENTS AFTER CRACKING (after the textbook's schematic; free body at the crack)
    Units: everything normalised by the diagonal-cracking shear Vcr (= Vc).
    Stage thresholds and the Vcz:Viy:Vd split are illustrative (marked "Assumption").
    ===================================================================== */
@@ -1646,7 +1646,7 @@ function renderTex(root = document) {
     const hArr = (x1, x2, y, col, lbl) => `<line x1="${x1}" x2="${x2 + (x2 > x1 ? -6 : 6)}" y1="${y}" y2="${y}" style="stroke:${col};stroke-width:3"/><path d="M${x2 + (x2 > x1 ? -8 : 8)},${y - 6} L${x2},${y} L${x2 + (x2 > x1 ? -8 : 8)},${y + 6} z" style="fill:${col}"/><text x="${x2 > x1 ? x2 + 6 : x1 + 6}" y="${y + 4}" style="fill:${col};font-weight:600">${lbl}</text>`;
     o += hArr(xt + 46, xt + 2, top + cz / 2, 'var(--primary)', 'C');
     o += hArr(xb + 4, xb + 60, steelY, 'var(--bad)', 'T<tspan baseline-shift="sub" font-size="8">b</tspan>');
-    o += `<text x="${xs}" y="${bot + 82}" style="font-size:10.5px">After cracking, T at b balances the moment at the crack tip a, not at b (Nilson Eq. 5.6).</text>`;
+    o += `<text x="${xs}" y="${bot + 82}" style="font-size:10.5px">After cracking, T at b balances the moment at the crack tip a, not at b.</text>`;
     fsv.innerHTML = o;
     // stage chips + readouts
     const stage = c.stage === 4 ? 4 : c.stage === 3 ? 3 : st.V > 1 ? 2 : st.V > V_FC ? 1 : 0;
@@ -1666,7 +1666,7 @@ function renderTex(root = document) {
 <script>
 /* =====================================================================
    05 · SHEAR SPAN a/d AND M/(Vd). Diagonal-cracking stress, SI forms of
-   Nilson Eqs. 5.3a–5.3c (M/(Vd) = a/d at the load section of the shear span):
+   Cracking-shear fits from tests (M/(Vd) = a/d at the load section of the shear span):
      5.3a  vcr = 0.16√f'c + 17ρ(d/a) ≤ 0.29√f'c          (MPa)
      5.3b  vcr = 2.14 (f'c ρ d/a)^(1/3)                   (Zsutty, 59 psi constant)
      5.3c  vcr = 2.14 (f'c ρ d/a)^(1/3) (305/d)^(1/4)     (d in mm)
@@ -1721,7 +1721,7 @@ function renderTex(root = document) {
       const yl = sy(f(8, p));
       return `<path d="${d}" style="fill:none;stroke:${col};stroke-width:2.4;stroke-dasharray:${dash}"/><text x="${W - r + 6}" y="${yl + 4}" style="fill:${col};font-weight:600">${lab}</text>`;
     };
-    const labs = [[f53a, 'var(--primary)', 'none', 'Eq. 5.3a'], [f53b, 'var(--accent)', '7 4', 'Eq. 5.3b'], [f53c, 'var(--bad)', '2 4', 'Eq. 5.3c (size)'],
+    const labs = [[f53a, 'var(--primary)', 'none', 'test-based fit'], [f53b, 'var(--accent)', '7 4', 'Zsutty'], [f53c, 'var(--bad)', '2 4', 'size effect'],
       [() => fAciW(p), 'var(--ok)', '5 5', 'ACI, A<tspan baseline-shift="sub" font-size="8">v,min</tspan>'], [() => fAciN(p), 'var(--text-muted)', '5 5', 'ACI, no stirrups']];
     // de-overlap end labels
     const ends = labs.map(L => ({ L, y: sy(L[0](8, p)) })).sort((a, b) => a.y - b.y);
@@ -1735,7 +1735,7 @@ function renderTex(root = document) {
 
   function readouts() {
     const p = st, a = f53a(p.ad, p), b = f53b(p.ad, p), c = f53c(p.ad, p), w = fAciW(p), n = fAciN(p);
-    $('ad-ro').innerHTML = [['Eq. 5.3a (Nilson, tests)', a], ['Eq. 5.3b (Zsutty)', b], ['Eq. 5.3c (with size)', c], ['ACI 318-25, A<sub>v</sub> ≥ A<sub>v,min</sub>', w], ['ACI 318-25, no stirrups', n]]
+    $('ad-ro').innerHTML = [['test-based fit', a], ['Zsutty', b], ['with size effect', c], ['ACI 318-25, A<sub>v</sub> ≥ A<sub>v,min</sub>', w], ['ACI 318-25, no stirrups', n]]
       .map(([k, v]) => `<div class="ro"><span>${k}</span><b>${fmt(v, 2)}</b></div>`).join('') +
       `<div class="ro"><span>λ<sub>s</sub> (22.5.5.1.3) / (305/d)<sup>¼</sup></span><b>${fmt(SHEAR.lambdaS(p.d), 2)} / ${fmt(Math.pow(304.8 / p.d, .25), 2)}</b></div>`;
     const spanD = 2 * p.ad + 2, el = $('ad-mode');
@@ -1743,11 +1743,11 @@ function renderTex(root = document) {
     if (p.ad <= 2) { cls = 'ok'; head = 'Deep: arch action after cracking';
       body = `With the load this close to the support, the compression can flow directly from load to support while the bars act as a tie. These members can carry well above the cracking load. ACI 318-25 calls them deep beams when they are loaded on one face and supported on the opposite face, and a concentrated load lies within 2h of the support (or ℓ<sub>n</sub> ≤ 4h) and designs them by the strut-and-tie method, not by V<sub>c</sub> + V<sub>s</sub>. <span class="cite">ACI 318-25 9.9.1.1, Chapter 23</span>`; }
     else if (spanD < 8) { cls = 'ok'; head = 'Behaviour 2: may find a new equilibrium';
-      body = `Span/depth ≈ ${fmt(spanD, 1)} &lt; 8. The diagonal crack may stop short of the compression face and the beam may carry more load. Nilson stresses that this reserve is erratic, so design ignores it.`; }
+      body = `Span/depth ≈ ${fmt(spanD, 1)} &lt; 8. The diagonal crack may stop short of the compression face and the beam may carry more load. The textbook stresses that this reserve is erratic, so design ignores it.`; }
     else { cls = 'bad'; head = 'Behaviour 1: fails as the diagonal crack forms';
       body = `Span/depth ≈ ${fmt(spanD, 1)} ≥ 8. The crack crosses the whole beam "suddenly and without warning". This is why ACI 318-25 requires at least A<sub>v,min</sub> wherever V<sub>u</sub> &gt; 0.083φλ√f'c b<sub>w</sub>d (9.6.3.1).`; }
     el.className = 'result ' + cls;
-    el.innerHTML = `<div class="verdict">${head}</div><small style="color:var(--text);font-size:13px">${body} <span class="cite">Nilson §5.3b</span></small>`;
+    el.innerHTML = `<div class="verdict">${head}</div><small style="color:var(--text);font-size:13px">${body} <span class="cite">Darwin &amp; Dolan</span></small>`;
   }
   const draw = () => { beam(); chart(); readouts(); };
   bindPair('ad-a', 'ad-a-n', () => st.ad, v => { st.ad = v; draw(); });
@@ -1760,11 +1760,11 @@ function renderTex(root = document) {
 </script>
 <script>
 /* =====================================================================
-   06 · VARIABLE-ANGLE TRUSS (Nilson §5.8, Eqs. 5.21–5.23, 5.31 without φ)
+   06 · VARIABLE-ANGLE TRUSS (Darwin & Dolan)
    Simply supported, uniform load w. Lever arm z = 0.9 d.
-     stirrup force    F = V·s·tanθ / z            (Eq. 5.23)
-     strut stress     fd = V / (bw·z·sinθ·cosθ)   (Eq. 5.22)
-     chord forces     T = M/z + ½V·cotθ ,  C = M/z − ½V·cotθ   (Eq. 5.21/5.31)
+     stirrup force    F = V·s·tanθ / z            
+     strut stress     fd = V / (bw·z·sinθ·cosθ)   
+     chord forces     T = M/z + ½V·cotθ ,  C = M/z − ½V·cotθ   
    ===================================================================== */
 (function truss() {
   const L = 6000, bw = 300, d = 500, h = 560, z = 0.9 * d, fy = 420, Av = SHEAR.Av(10), fc = 30;
@@ -1979,7 +1979,7 @@ const lab = (function labModule() {
     const g = q.gov, hl = (k, s) => g === k ? `<b style="color:var(--bad)">${s} ← governs</b>` : s;
     let t = `<b>x = ${fmt(xm, 2)} m</b> · V<sub>u</sub> = <b>${fmt(q.Vu, 1)}</b> kN${inCrit ? ' (constant inside the critical section: value at d)' : ''} · φV<sub>c</sub> = <b>${fmt(q.phiVc, 1)}</b> kN<br>`;
     t += `<span style="color:${ZCOL[q.zone]};font-weight:700">${ZNAME[q.zone]}</span>. `;
-    if (q.zone === 'none') t += `V<sub>u</sub> ≤ 0.083φλ√f'c b<sub>w</sub>d = ${fmt(r.Vth, 1)} kN (and ≤ φV<sub>c</sub> without stirrups, Eq. (c) with λ<sub>s</sub> = ${fmt(r.lamS, 3)}), so no shear reinforcement is required (9.6.3.1, 22.5.8.1).${p.mid === 'cont' ? ' Stirrups continue at s<sub>max</sub> by choice (good practice, Nilson §5.5).' : ''}`;
+    if (q.zone === 'none') t += `V<sub>u</sub> ≤ 0.083φλ√f'c b<sub>w</sub>d = ${fmt(r.Vth, 1)} kN (and ≤ φV<sub>c</sub> without stirrups, Eq. (c) with λ<sub>s</sub> = ${fmt(r.lamS, 3)}), so no shear reinforcement is required (9.6.3.1, 22.5.8.1).${p.mid === 'cont' ? ' Stirrups continue at s<sub>max</sub> by choice (good practice, Darwin &amp; Dolan).' : ''}`;
     else if (q.zone === 'min') t += `${fmt(r.Vth, 1)} &lt; V<sub>u</sub> ≤ φV<sub>c</sub>: A<sub>v,min</sub> required (9.6.3.1), s ≤ min(${hl('avmin', `A<sub>v,min</sub> → ${fmt(r.sAvmin)} mm`)}, ${hl('smax', `s<sub>max</sub> = ${smaxRule}`)}) (Tables 9.6.3.4, 9.7.6.2.2).`;
     else if (q.zone === 'fail') t += `V<sub>u</sub> &gt; φ(V<sub>c</sub> + 0.66√f'c b<sub>w</sub>d) = ${fmt(PHI_V * (q.Vc + r.Vs_max), 1)} kN. Stirrups cannot fix this: enlarge the section (Eq. 22.5.1.2).`;
     else t += `V<sub>s</sub> = V<sub>u</sub>/φ − V<sub>c</sub> = <b>${fmt(q.Vs, 1)}</b> kN (22.5.8.1). Limits: ${hl('strength', `strength A<sub>v</sub>f<sub>yt</sub>d/V<sub>s</sub> = ${fmt(q.sStr, 0)} mm`)} · ${hl('smax', `s<sub>max</sub> = ${smaxRule} mm`)} · ${hl('avmin', `A<sub>v,min</sub> → ${fmt(r.sAvmin)} mm`)}.`;
@@ -2093,7 +2093,7 @@ window.__lab = lab;
 </script>
 <script>
 /* =====================================================================
-   08 · WORKED EXAMPLE (beam of Nilson Ex. 5.2/5.3 in SI, designed to ACI 318-25). Every number below is
+   08 · WORKED EXAMPLE (beam of a Darwin & Dolan example in SI, designed to ACI 318-25). Every number below is
    produced by the same SHEAR engine as the lab, so the two always agree.
    ===================================================================== */
 (function example() {
@@ -2134,7 +2134,7 @@ window.__lab = lab;
         `<p>Splitting (d, x₂) at (x₂ + d)/2 and designing the far part for V<sub>u</sub> at the split saves steel. Here s<sub>max</sub> already governs, so this group merges with the minimum-steel zone.</p>` },
     { h: 'Layout', q: 'stirrups per half span =', unit: '', ans: nHalf, tol: 0.001, abs: 0.5,
       sol: `<p class="layout-str" style="white-space:normal">${SHEAR.layoutText(E)}</p>` +
-        `<p>The first stirrup sits at s/2 from the face (Nilson Ex. 5.3). The ${sCrit} mm spacing continues until a stirrup lies beyond x<sub>m</sub> = ${f(xm, 2)} m. The ${sB} mm spacing then runs until the last stirrup inside x₁ = ${f(E.x1, 2)} m. That gives <b>${nHalf} stirrups per half</b> and ${2 * nHalf} in the beam. Load it into the lab to hover over every check: <button class="btn primary" type="button" id="ex-to-lab" style="height:28px">Open in the design lab →</button></p>` +
+        `<p>The first stirrup sits at s/2 from the face, as in the textbook example. The ${sCrit} mm spacing continues until a stirrup lies beyond x<sub>m</sub> = ${f(xm, 2)} m. The ${sB} mm spacing then runs until the last stirrup inside x₁ = ${f(E.x1, 2)} m. That gives <b>${nHalf} stirrups per half</b> and ${2 * nHalf} in the beam. Load it into the lab to hover over every check: <button class="btn primary" type="button" id="ex-to-lab" style="height:28px">Open in the design lab →</button></p>` +
         `<p class="mini">Try it: switch the lab to "Eq. (a) only". V<sub>c</sub> drops to ${f(E.Vca)} kN and the layout becomes ${SHEAR.layoutText(SHEAR.analyze({ ...LAB_EXAMPLE, rho: 0.022, vc: 'a' }))}. Both designs satisfy ACI 318-25.</p>` }
   ];
   const host = $('ex-steps'); let mode = 'try';
@@ -2183,16 +2183,16 @@ const QUIZ = [
     e: 'Eq. (22.5.1.2) limits the section itself: it controls diagonal cracking at service and crushing of the diagonal struts. More stirrups cannot help, so only a bigger or stronger section works (truss strut stress in section 06).' },
   { q: 'Why is φ for shear (0.75) lower than φ for tension-controlled flexure (0.90)?',
     o: ['Shear failure is sudden and brittle, and test results scatter widely', 'Concrete is weaker in shear than in compression', 'Stirrups yield before longitudinal bars', 'Shear loads are less certain than gravity loads'], a: 0,
-    e: 'Nilson §5.5: the extra conservatism "reflects both the sudden nature of diagonal tension failure and the large scatter of test results". Load uncertainty is handled by the load factors, not by φ.' },
+    e: 'Darwin &amp; Dolan: the extra conservatism reflects both the sudden nature of diagonal-tension failure and the large scatter of test results. Load uncertainty is handled by the load factors, not by φ.' },
   { q: 'In the truss model you choose flatter struts (θ = 30° instead of 45°). The design needs…',
     o: ['more stirrups and less longitudinal steel', 'fewer stirrups but more longitudinal tension, and higher strut stress', 'exactly the same reinforcement'], a: 1,
-    e: 'Stirrup force V·s·tanθ/z falls, but ΔN = V cotθ rises and the strut stress V/(b<sub>w</sub>z sinθcosθ) rises (Nilson Eqs. 5.21–5.23). This is why bars must extend beyond the flexural cut-off point.' },
+    e: 'Stirrup force V·s·tanθ/z falls, but ΔN = V cotθ rises and the strut stress V/(b<sub>w</sub>z sinθcosθ) rises (Darwin &amp; Dolan). This is why bars must extend beyond the flexural cut-off point.' },
   { q: 'A secondary beam is supported by a girder of similar depth, so the reaction introduces vertical tension. Where is the critical section for shear?',
     o: ['At d from the face, as usual', 'At the face of the support', 'At 2d from the face'], a: 1,
-    e: 'ACI 318-25 9.4.3.2 allows design for V<sub>u</sub> at d only when the reaction compresses the end region, the loads act at or near the top, and no concentrated load lies within d. With a tension reaction, design for V<sub>u</sub> at the face (Nilson Fig. 5.12).' },
+    e: 'ACI 318-25 9.4.3.2 allows design for V<sub>u</sub> at d only when the reaction compresses the end region, the loads act at or near the top, and no concentrated load lies within d. With a tension reaction, design for V<sub>u</sub> at the face.' },
   { q: 'An ordinary beam (b<sub>w</sub> = 300 mm, d = 500 mm, h = 560 mm, f\'c = 25 MPa) has V<sub>u</sub> = 60 kN at a section, where φV<sub>c</sub> = 95.6 kN with Eq. (a). What does ACI 318-25 require there?',
     o: ['Computed stirrups', 'Minimum stirrups A<sub>v,min</sub>', 'No shear reinforcement', 'The section is inadequate'], a: 1,
-    e: 'V<sub>u</sub> ≤ φV<sub>c</sub>, so no computed steel is needed. But 9.6.3.1 requires A<sub>v,min</sub> wherever V<sub>u</sub> &gt; 0.083φλ√f\'c b<sub>w</sub>d = 0.083·0.75·5·300·500 = 46.7 kN, and 60 &gt; 46.7. (Below 46.7 kN no stirrups would be needed, though Nilson still recommends continuing them to hold the top bars.)' }
+    e: 'V<sub>u</sub> ≤ φV<sub>c</sub>, so no computed steel is needed. But 9.6.3.1 requires A<sub>v,min</sub> wherever V<sub>u</sub> &gt; 0.083φλ√f\'c b<sub>w</sub>d = 0.083·0.75·5·300·500 = 46.7 kN, and 60 &gt; 46.7. (Below 46.7 kN no stirrups would be needed, though the textbook still recommends continuing them to hold the top bars.)' }
 ];
 (function quiz() {
   const host = $('quiz'), done = new Map();
@@ -2214,7 +2214,7 @@ const QUIZ = [
 /* =====================================================================
    10 · LEARN WITH AI. Prompt texts (edit freely).
    ===================================================================== */
-const AI_P1 = `You are my Socratic tutor for the topic "Shear and diagonal tension in reinforced concrete beams" (Nilson, Design of Concrete Structures, Ch. 5; design rules per ACI CODE-318-25). Use SI units (MPa, mm, kN).
+const AI_P1 = `You are my Socratic tutor for the topic "Shear and diagonal tension in reinforced concrete beams" (Darwin and Dolan, Design of Concrete Structures, 2025; design rules per ACI CODE-318-25). Use SI units (MPa, mm, kN).
 
 RULES FOR YOU
 - Never give me a final answer or a full explanation up front. Ask ONE question at a time and wait for my reply.

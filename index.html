@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="RCSD · Sharif University of Technology">
 <meta property="og:title" content="Reinforced Concrete Structures Design · Interactive chapters">
-<meta property="og:description" content="Interactive explainers for RCSD at Sharif University of Technology, based on Nilson's Design of Concrete Structures and the ACI 318 code.">
+<meta property="og:description" content="Interactive explainers for RCSD at Sharif University of Technology, based on Darwin and Dolan's Design of Concrete Structures and the ACI 318-25 code.">
 <meta property="og:url" content="https://armanhajmohammadi.github.io/RCSD-Website/">
 <meta property="og:image" content="https://armanhajmohammadi.github.io/RCSD-Website/logo.png">
 <meta property="og:locale" content="en_US">
@@ -128,7 +128,7 @@ body {
   color: var(--text); background: var(--bg); overflow-x: clip;
   transition: background-color var(--t-theme), color var(--t-theme);
 }
-.card, .site-header, .site-footer, button, .pill, .tile, .feature, .person { transition: background-color var(--t-theme), color var(--t-theme), border-color var(--t-theme), box-shadow var(--t-theme); }
+.card, .site-header, .site-footer, button, .pill, .tile, .person { transition: background-color var(--t-theme), color var(--t-theme), border-color var(--t-theme), box-shadow var(--t-theme); }
 h1, h2, h3 { font-family: var(--font-head); line-height: 1.2; margin: 0; }
 p { margin: 0; }
 .mono, .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
@@ -215,7 +215,6 @@ img { max-inline-size: 100%; }
 .pill.live { background: var(--accent-soft); color: var(--text); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
 .pill.live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
 .pill.soon { background: transparent; color: var(--text-muted); border: 1px dashed var(--border); }
-.chip { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 8px; font-size: 13px; font-weight: 500; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
 
 /* ---- Hero ---- */
 .hero { padding-block: clamp(var(--s4), 6vw, var(--s6)) 0; position: relative; }
@@ -263,33 +262,6 @@ img { max-inline-size: 100%; }
 @keyframes hf-draw { to { stroke-dashoffset: 0; } }
 @keyframes hf-fade { from { opacity: 0; } }
 
-/* ---- Feature cards (available now) ---- */
-.features { display: grid; gap: var(--s3); }
-@media (min-width: 900px) { .features { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 900px) and (max-width: 1199px) { .features > .feature:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; inline-size: calc((100% - var(--s3)) / 2); } }   /* a lone last card stays card-sized, centred */
-@media (min-width: 1200px) { .features { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.feature { position: relative; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-  box-shadow: var(--shadow); overflow: hidden; transition: transform var(--t-ui), box-shadow var(--t-ui), border-color var(--t-ui); }
-.feature:hover { transform: translateY(-3px); border-color: var(--primary); box-shadow: var(--shadow), 0 14px 32px color-mix(in srgb, var(--primary) 14%, transparent); }
-.feature:focus-within { border-color: var(--primary); }
-.feature .preview { background: var(--surface-2); border-block-end: 1px solid var(--border); aspect-ratio: 480 / 220; position: relative;
-  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 24px 24px; }
-.feature .preview svg { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; display: block; }
-.feature .body { display: flex; flex-direction: column; gap: var(--s2); padding: clamp(var(--s2), 2.4vw, var(--s4)); flex: 1; }
-.f-head { display: grid; grid-template-columns: auto 1fr; gap: 2px var(--s2); align-items: center; }
-.bignum { font: 700 clamp(44px, 5vw, 60px)/.9 var(--font-head); color: transparent; -webkit-text-stroke: 1.5px var(--primary); grid-row: span 2; letter-spacing: -1px; }
-.f-kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font: 700 12px var(--font-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); }
-.feature h3 { font-size: clamp(var(--fs-2), 2.2vw, var(--fs-3)); letter-spacing: -.2px; }
-.feature .desc { font-size: 15.5px; }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
-.meta-row { display: flex; flex-wrap: wrap; gap: 6px; }
-.practice { font-size: 14.5px; color: var(--text-muted); border-inline-start: 3px solid var(--accent); padding-inline-start: 12px; }
-.practice b { color: var(--text); font-weight: 600; }
-.f-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2); margin-block-start: auto; padding-block-start: var(--s1); }
-.f-foot .tool { font-size: 13px; color: var(--text-muted); }
-.btn-open::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); } /* whole card is the target, one tab stop */
-.feature .preview .pv-lbl { font: 500 12px var(--font-mono); fill: var(--text-muted); }
-.feature .preview .pv-eq { font: italic 600 15px var(--font-head); fill: var(--text); }
 
 /* ---- Roadmap ---- */
 .roadmap { position: relative; display: grid; gap: var(--s4); }
@@ -338,28 +310,36 @@ img { max-inline-size: 100%; }
 .steps h3 { font-size: var(--fs-2); }
 .steps p { color: var(--text-muted); font-size: 15px; }
 
-/* ---- About: instructor card on top, developer card below; RC illustration beside them ---- */
+/* ---- About: instructor card on top, developer card below; the instructor's book beside them ---- */
 .about-grid { display: grid; gap: var(--s4); align-items: stretch; }
 @media (min-width: 900px) { .about-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--s5); } }
 .people { display: grid; gap: var(--s3); }
-/* RC column illustration beside the cards */
-.rc-art { margin: 0; padding: var(--s3); border: 1px solid var(--border); border-radius: var(--radius); background-color: var(--surface);
-  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 24px 24px; }
-.rc-art { display: grid; place-items: center; }
-.rc-art svg { display: block; inline-size: 100%; block-size: auto; max-block-size: 350px; }
-@media (max-width: 899px) { .rc-art { justify-self: center; inline-size: 100%; max-inline-size: 460px; } }
-.rc-conc { fill: var(--surface-2); stroke: var(--text); stroke-width: 1.6; stroke-linejoin: round; }
-.rc-agg { fill: var(--text-muted); opacity: .38; }
-.rc-bar { fill: none; stroke: var(--primary); stroke-width: 4.5; stroke-linecap: round; }
-.rc-tie { fill: none; stroke: var(--primary); stroke-width: 2; }
-.rc-hidden { fill: none; stroke: var(--primary); stroke-width: 1.6; stroke-dasharray: 5 4; opacity: .6; }
-.rc-dot { fill: var(--primary); }
-.rc-cut { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; }
-.rc-cutarrow { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.rc-lead { fill: none; stroke: var(--text-muted); stroke-width: 1; }
-.rc-lbl { font: 500 12.5px var(--font-mono); fill: var(--text-muted); }
-.rc-lbl.rc-ink { fill: var(--text); font-weight: 600; }
-.rc-lbl.rc-acc { fill: var(--accent); font-weight: 600; }
+/* Book cover on a blueprint panel, drawn as a hardback turned slightly to show its spine.
+   The book is Persian (right-to-left), so the spine is on the right. */
+.book { margin: 0; display: grid; grid-template-rows: 1fr auto; gap: var(--s3); padding: var(--s4) var(--s3) var(--s3);
+  border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background-color: var(--surface);
+  background-image: radial-gradient(58% 50% at 50% 42%, color-mix(in srgb, var(--primary) 18%, transparent), transparent 72%),
+    linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: auto, 24px 24px, 24px 24px; }
+.book-stage { display: grid; place-items: center; perspective: 1500px; min-block-size: 0; position: relative; }
+.book-stage::after { content: ""; position: absolute; inset-block-end: -6px; inset-inline: 50%; transform: translateX(-50%); inline-size: 74%; block-size: 22px;
+  border-radius: 50%; background: radial-gradient(closest-side, rgba(10,14,30,.42), transparent); filter: blur(4px); z-index: 0; }
+.book-3d { position: relative; z-index: 1; block-size: clamp(250px, 22vw, 300px); aspect-ratio: 864 / 1232; transform-style: preserve-3d;
+  transform: rotateY(-17deg) rotateX(3deg); transition: transform 600ms cubic-bezier(.2,.8,.2,1); }
+.book:hover .book-3d { transform: rotateY(-5deg) rotateX(1deg) translateY(-4px); }
+.book-3d img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; border-radius: 5px 2px 2px 5px;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.25), 0 2px 4px rgba(10,14,30,.25), 0 18px 36px -8px rgba(10,14,30,.5); }
+/* hinge crease along the spine and a soft sheen across the cover */
+.book-3d::before { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: 5px 2px 2px 5px;
+  background: linear-gradient(to left, rgba(0,0,0,.45) 0, rgba(255,255,255,.22) 2px, rgba(0,0,0,.18) 7px, transparent 16px),
+    linear-gradient(115deg, rgba(255,255,255,.16), transparent 38%); }
+/* the spine: a face turned back from the right edge */
+.book-3d::after { content: ""; position: absolute; inset-block: 0; right: 0; inline-size: 26px; transform-origin: right center; transform: rotateY(-90deg);
+  background: linear-gradient(to right, #070d22, #1a2552 45%, #0c1430); border-radius: 0 2px 2px 0; }
+.book-cap { display: grid; gap: 2px; text-align: center; position: relative; z-index: 1; }
+.book-cap .ttl { font: 600 var(--fs-2)/1.25 var(--font-head); color: var(--text); }
+.book-cap .by { font-size: 14px; color: var(--text-muted); }
+@media (max-width: 899px) { .book { justify-self: center; inline-size: 100%; max-inline-size: 460px; } .book-3d { block-size: clamp(260px, 70vw, 340px); } }
 .person { display: grid; grid-template-columns: auto 1fr; gap: var(--s3); align-items: center; padding: var(--s3); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
 /* Circular portrait frame. The photo is positioned by JS from its face box so every face is centred and the same size. */
 .photo { inline-size: clamp(104px, 22vw, 136px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--primary-soft); position: relative; margin: 0; flex: none;
@@ -389,7 +369,7 @@ img { max-inline-size: 100%; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
   .draw { stroke-dashoffset: 0; }
   .js .reveal { opacity: 1; transform: none; }
-  .feature:hover, .tile.live:hover { transform: none; }
+  .tile.live:hover { transform: none; }
 }
 </style>
 </head>
@@ -408,7 +388,7 @@ img { max-inline-size: 100%; }
     </a>
     <div class="header-spacer"></div>
     <nav class="hnav" aria-label="On this page">
-      <a href="#available">Chapters</a><a href="#roadmap">Roadmap</a><a href="#about">About</a>
+      <a href="#roadmap">Chapters</a><a href="#about">About</a>
     </nav>
     <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -433,10 +413,9 @@ img { max-inline-size: 100%; }
         <p id="progressText"><strong>3 of 13</strong> chapters available · the rest are coming soon</p>
       </div>
       <div class="cta-row">
-        <a class="btn primary lg" href="#available">Explore available chapters <span class="arr" aria-hidden="true">↓</span></a>
-        <a class="textlink" href="#roadmap">See the full roadmap →</a>
+        <a class="btn primary lg" href="#roadmap">Explore the chapters <span class="arr" aria-hidden="true">↓</span></a>
       </div>
-      <p class="basis">Built on Nilson's <i>Design of Concrete Structures</i> and the ACI 318 building code, with SI units throughout.</p>
+      <p class="basis">Built on Darwin and Dolan's <i>Design of Concrete Structures</i> and the ACI 318-25 building code, with SI units throughout.</p>
     </div>
 
     <figure class="hero-fig">
@@ -492,23 +471,6 @@ img { max-inline-size: 100%; }
   </div>
 </section>
 
-<!-- ============ AVAILABLE NOW ============ -->
-<section class="section" id="available" aria-labelledby="h-available">
-  <div class="container">
-    <div class="sec-head reveal">
-      <p class="kicker">Available now</p>
-      <h2 id="h-available">Start with a live chapter</h2>
-      <p>Each chapter is a single interactive page: predict, change the inputs, and watch the mechanics respond. Works on phones, laptops and the classroom projector.</p>
-    </div>
-    <div class="features" id="featureHost">
-      <noscript>
-        <p><a href="05%20-%20Shear%20and%20Diagonal%20Tension%20in%20Beams/">Ch. 5 · Shear and Diagonal Tension in Beams</a></p>
-        <p><a href="07%20-%20Analysis%20and%20Design%20of%20Short%20Columns/">Ch. 7 · Analysis and Design of Short Columns</a></p>
-      </noscript>
-    </div>
-  </div>
-</section>
-
 <!-- ============ ROADMAP ============ -->
 <section class="section" id="roadmap" aria-labelledby="h-roadmap">
   <div class="container">
@@ -517,7 +479,13 @@ img { max-inline-size: 100%; }
       <h2 id="h-roadmap">Thirteen chapters, one load path</h2>
       <p>The course follows the path a load takes: from the material, through beams and columns, to slab systems and finally the ground. Live chapters open; the others are on their way.</p>
     </div>
-    <div class="roadmap" id="roadmapHost"></div>
+    <div class="roadmap" id="roadmapHost">
+      <noscript>
+        <p><a href="05%20-%20Shear%20and%20Diagonal%20Tension%20in%20Beams/">Ch. 5 · Shear and Diagonal Tension in Beams</a></p>
+        <p><a href="06%20-%20Bond,%20Anchorage,%20and%20Development%20Length/">Ch. 6 · Bond, Anchorage, and Development Length</a></p>
+        <p><a href="07%20-%20Analysis%20and%20Design%20of%20Short%20Columns/">Ch. 7 · Analysis and Design of Short Columns</a></p>
+      </noscript>
+    </div>
   </div>
 </section>
 
@@ -545,38 +513,16 @@ img { max-inline-size: 100%; }
     </div>
     <div class="about-grid">
       <div class="people" id="peopleHost"></div>
-      <figure class="rc-art reveal">
-        <svg viewBox="0 0 480 440" role="img" aria-labelledby="rc-art-t">
-          <title id="rc-art-t">Reinforced concrete column on a footing: the lower part is cast concrete, the upper part shows the exposed cage of longitudinal bars and ties, with cross-section A–A.</title>
-          <!-- footing and cast part of the column (break line where the concrete stops) -->
-          <rect class="rc-conc" x="92" y="380" width="216" height="40" rx="2"/>
-          <path class="rc-conc" d="M152 380V214l12-8 12 10 14-12 14 10 14-12 14 10 16-6V380Z"/>
-          <g class="rc-agg"><circle cx="185.2" cy="246.6" r="1.4"/><circle cx="188.7" cy="232.7" r="1.8"/><circle cx="193.7" cy="348.0" r="1.4"/><circle cx="207.0" cy="233.3" r="2.8"/><circle cx="193.2" cy="305.1" r="2.2"/><circle cx="205.1" cy="326.3" r="1.4"/><circle cx="206.9" cy="319.8" r="2.2"/><circle cx="205.4" cy="316.9" r="2.8"/><circle cx="215.2" cy="288.1" r="2.2"/><circle cx="188.4" cy="261.3" r="1.8"/><circle cx="216.7" cy="260.6" r="2.2"/><circle cx="219.3" cy="267.2" r="1.4"/><circle cx="221.6" cy="246.8" r="2.8"/><circle cx="193.4" cy="368.3" r="1.4"/><circle cx="222.2" cy="310.0" r="2.2"/><circle cx="186.6" cy="276.5" r="2.8"/><circle cx="206.7" cy="292.4" r="1.4"/><circle cx="213.8" cy="233.1" r="2.2"/><circle cx="212.4" cy="373.0" r="2.8"/><circle cx="181.9" cy="281.9" r="2.2"/><circle cx="159.9" cy="293.3" r="1.8"/><circle cx="209.3" cy="298.1" r="1.8"/><circle cx="222.5" cy="243.4" r="1.8"/><circle cx="191.4" cy="361.5" r="2.8"/><circle cx="226.8" cy="353.6" r="2.2"/><circle cx="217.3" cy="372.0" r="2.8"/><circle cx="172.8" cy="258.8" r="1.8"/><circle cx="159.0" cy="348.7" r="1.8"/><circle cx="180.1" cy="224.6" r="2.8"/><circle cx="184.8" cy="242.8" r="1.4"/><circle cx="191.1" cy="296.2" r="2.8"/><circle cx="175.5" cy="248.3" r="2.2"/><circle cx="208.5" cy="239.4" r="1.8"/><circle cx="209.6" cy="234.5" r="1.8"/><circle cx="223.3" cy="391.9" r="2.2"/><circle cx="292.9" cy="403.7" r="2.8"/><circle cx="123.1" cy="410.1" r="2.8"/><circle cx="196.0" cy="396.1" r="1.8"/><circle cx="118.8" cy="396.9" r="2.2"/><circle cx="195.6" cy="406.0" r="1.4"/><circle cx="139.9" cy="412.8" r="2.2"/><circle cx="127.9" cy="402.1" r="1.4"/><circle cx="252.7" cy="395.8" r="1.4"/><circle cx="240.0" cy="394.8" r="2.2"/><circle cx="283.3" cy="397.2" r="1.8"/><circle cx="206.6" cy="408.3" r="2.2"/><circle cx="227.8" cy="403.9" r="1.8"/><circle cx="262.4" cy="409.3" r="1.8"/><circle cx="138.8" cy="400.8" r="1.4"/><circle cx="299.9" cy="408.5" r="2.8"/><circle cx="150.9" cy="406.0" r="2.2"/><circle cx="189.2" cy="412.4" r="2.2"/><circle cx="292.8" cy="397.5" r="1.8"/><circle cx="118.8" cy="400.2" r="2.2"/><circle cx="139.7" cy="404.2" r="1.4"/><circle cx="195.8" cy="405.0" r="1.4"/><circle cx="268.3" cy="391.1" r="2.8"/><circle cx="257.6" cy="407.5" r="2.8"/><circle cx="279.4" cy="399.3" r="2.2"/><circle cx="115.7" cy="412.6" r="2.8"/></g>
-          <!-- bars and ties hidden inside the concrete (dashed, as on a drawing) -->
-          <path class="rc-hidden" d="M166 214V404H128M200 210V404M234 212V404H272 M158 232H242M158 258H242M158 284H242M158 310H242M158 336H242M158 362H242"/>
-          <!-- exposed cage: ties behind, then bars -->
-          <g class="rc-tie"><rect x="157" y="50" width="86" height="9" rx="3"/><rect x="157" y="76" width="86" height="9" rx="3"/><rect x="157" y="102" width="86" height="9" rx="3"/><rect x="157" y="128" width="86" height="9" rx="3"/><rect x="157" y="154" width="86" height="9" rx="3"/><rect x="157" y="180" width="86" height="9" rx="3"/></g>
-          <path class="rc-bar" d="M166 214V34M200 210V30M234 212V34"/>
-          <!-- tie spacing -->
-          <path class="rc-lead" d="M140 106V132M134 106h12M134 132h12"/>
-          <text class="rc-lbl" x="122" y="124">s</text>
-          <!-- labels -->
-          <path class="rc-lead" d="M236 64H258M245 133H258M246 244H258"/>
-          <text class="rc-lbl" x="262" y="68">longitudinal bars</text>
-          <text class="rc-lbl" x="262" y="137">ties</text>
-          <text class="rc-lbl" x="262" y="248">concrete</text>
-          <text class="rc-lbl" x="84" y="405" text-anchor="end">footing</text>
-          <!-- section cut A–A -->
-          <path class="rc-cut" d="M128 300H148M252 300H272"/>
-          <path class="rc-cutarrow" d="M131 300v-12l-5 6M131 288l5 6M269 300v-12l-5 6M269 288l5 6"/>
-          <text class="rc-lbl rc-acc" x="116" y="296">A</text><text class="rc-lbl rc-acc" x="278" y="296">A</text>
-          <!-- cross-section A–A -->
-          <text class="rc-lbl rc-ink" x="384" y="264" text-anchor="middle">A–A</text>
-          <rect class="rc-conc" x="334" y="274" width="100" height="100" rx="2"/>
-          <rect class="rc-tie" x="344" y="284" width="80" height="80" rx="5"/>
-          <g class="rc-dot"><circle cx="352" cy="292" r="5.5"/><circle cx="384" cy="292" r="5.5"/><circle cx="416" cy="292" r="5.5"/><circle cx="352" cy="324" r="5.5"/><circle cx="416" cy="324" r="5.5"/><circle cx="352" cy="356" r="5.5"/><circle cx="384" cy="356" r="5.5"/><circle cx="416" cy="356" r="5.5"/></g>
-          <path class="rc-lead" d="M334 384H434M334 380v8M434 380v8"/><text class="rc-lbl" x="384" y="400" text-anchor="middle">b</text>
-        </svg>
+      <figure class="book reveal">
+        <div class="book-stage">
+          <div class="book-3d"><img src="Book%20Cover/Main%20Cover.jpg" width="864" height="1232" loading="lazy" decoding="async"
+            alt="Cover of the book Design of Concrete Structures (طراحی سازه‌های بتنی) by Prof. Kiarash Mohtasham Dolatshahi"></div>
+        </div>
+        <figcaption class="book-cap">
+          <span class="kicker">The instructor's book</span>
+          <span class="ttl">Design of Concrete Structures</span>
+          <span class="by">Prof. Kiarash Mohtasham Dolatshahi</span>
+        </figcaption>
       </figure>
     </div>
   </div>
@@ -635,7 +581,7 @@ const CONFIG = {
     },
   ],
   references: [
-    { text: 'Darwin, D., Dolan, C. W., and Nilson, A. H., <i>Design of Concrete Structures</i>, 15th edition, McGraw-Hill Education, 2016.', note: 'Cited as "Nilson" on each chapter (chapter, section, equation and figure numbers refer to this edition).' },
+    { text: 'Darwin, D., and Dolan, C. W., <i>Design of Concrete Structures</i>, McGraw Hill, 2025 release.', note: 'The course textbook, based on ACI CODE-318-25.' },
     { text: 'ACI Committee 318, <i>Building Code for Structural Concrete — Code Requirements and Commentary</i> (ACI CODE-318-25), SI units, American Concrete Institute, 2025.', note: 'The code basis of every chapter (clause, table and equation numbers refer to this edition).' },
   ],
 };
@@ -643,8 +589,8 @@ const CONFIG = {
 /* =====================================================================
    CHAPTERS — the single source of truth for every chapter on this page.
    To publish a chapter: put its index.html in `folder`, then set
-   status: 'live' and fill description / topics / code / practice.
-   `num` is THIS COURSE's chapter number; `nilson` cites the textbook.
+   status: 'live'. `description` is the tile's tooltip.
+   `num` is THIS COURSE's chapter number.
    ===================================================================== */
 const CHAPTERS = [
   { num: 1,  title: 'Materials', folder: '01 - Materials', status: 'soon', icon: 'materials',
@@ -656,23 +602,11 @@ const CHAPTERS = [
   { num: 4,  title: 'Serviceability', folder: '04 - Serviceability', status: 'soon', icon: 'service',
     description: 'Control of deflections and crack widths under service loads.' },
   { num: 5,  title: 'Shear and Diagonal Tension in Beams', folder: '05 - Shear and Diagonal Tension in Beams', status: 'live', icon: 'shear',
-    description: 'Why beams crack at about 45° near the supports, how stirrups carry shear once they do, and how to design them.',
-    topics: ['Diagonal tension', 'Crack types', 'Truss analogy', 'Stirrup design'],
-    code: 'ACI 318-25', nilson: 'Nilson Ch. 5', preview: 'shear',
-    practice: 'size and space stirrups in a design lab, step through a worked example, and answer eight check questions.',
-    tool: '10 short sections · Understand → Design → Practice' },
+    description: 'Why beams crack at about 45° near the supports, how stirrups carry shear once they do, and how to design them.', },
   { num: 6,  title: 'Bond, Anchorage, and Development Length', folder: '06 - Bond, Anchorage, and Development Length', status: 'live', icon: 'bond',
-    description: 'How deformed bars grip concrete, why the concrete splits or the bar pulls out, and how long a bar, hook or splice must be to develop its strength.',
-    topics: ['Flexural bond', 'Development length', 'Hooks and heads', 'Splices and cut-offs'],
-    code: 'ACI 318-25', nilson: 'Nilson Ch. 6', preview: 'bond',
-    practice: 'size anchorages in a lab, drag bar cut-offs along a capacity staircase, step through two worked examples, and answer ten check questions.',
-    tool: '10 short sections · Understand → Design → Practice' },
+    description: 'How deformed bars grip concrete, why the concrete splits or the bar pulls out, and how long a bar, hook or splice must be to develop its strength.', },
   { num: 7,  title: 'Analysis and Design of Short Columns', folder: '07 - Analysis and Design of Short Columns', status: 'live', icon: 'pm',
-    description: 'Build the axial load–moment interaction diagram of a rectangular tied or spiral column from strain compatibility.',
-    topics: ['P–M interaction', 'Strain compatibility', 'Tied vs. spiral', 'Strength reduction φ'],
-    code: 'ACI 318-25', nilson: 'Nilson Ch. 9', preview: 'pm',
-    practice: 'change the section, inspect strains and stresses anywhere on the curve, and check an applied load (P<sub>u</sub>, M<sub>u</sub>).',
-    tool: 'P–M Interaction Explorer' },
+    description: 'Build the axial load–moment interaction diagram of a rectangular tied or spiral column from strain compatibility.', },
   { num: 8,  title: 'Slender Columns', folder: '08 - Slender columns', status: 'soon', icon: 'slender',
     description: 'Columns whose length and second-order effects reduce their capacity.' },
   { num: 9,  title: 'Analysis and Design of Slabs', folder: '09 - Analysis and design of slabs', status: 'soon', icon: 'twoway',
@@ -713,52 +647,6 @@ const ICONS = {
 };
 const icon = k => `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><style>.dot{fill:currentColor;stroke:none}.thin{stroke-width:1.25}</style>${ICONS[k] || ''}</svg>`;
 
-/* Feature-card previews (richer drawings of each live chapter). */
-const PREVIEWS = {
-  shear: `<svg viewBox="0 0 480 220" aria-hidden="true" focusable="false">
-    <rect class="hf-beam" x="24" y="44" width="432" height="120" rx="3"/>
-    <path class="hf-line" d="M60 164l-12 20h24zM36 190h48"/>
-    <path class="hf-line" d="M400 6V36"/><path class="hf-arrow" d="M394 32l6 12l6-12z"/>
-    <path class="hf-axis" d="M84 150L124 58M124 150L164 58M164 150L204 58M204 150L244 58M244 150L284 58M284 150L324 58" stroke-dasharray="4 5"/>
-    <path class="hf-steel" d="M104 52V156M144 52V156M184 52V156M224 52V156M264 52V156M304 52V156M344 52V156" style="stroke-width:2.2"/>
-    <path class="hf-bar" d="M32 150H448M32 58H448" style="stroke-width:3.4"/>
-    <path class="hf-crack" d="M118 164l9-13l6-6l9-15l10-9l8-14l11-9l7-12l10-8" />
-    <circle class="hf-dot" cx="144" cy="131" r="5"/><circle class="hf-dot" cx="184" cy="97" r="5"/>
-    <text class="pv-eq" x="300" y="198">V<tspan dy="4" font-size="11">s</tspan><tspan dy="-4"> = A</tspan><tspan dy="4" font-size="11">v</tspan><tspan dy="-4"> f</tspan><tspan dy="4" font-size="11">yt</tspan><tspan dy="-4"> d / s</tspan></text>
-    <text class="pv-lbl" x="140" y="30">stirrups crossing the crack</text>
-  </svg>`,
-  bond: `<svg viewBox="0 0 480 220" aria-hidden="true" focusable="false">
-    <rect class="hf-beam" x="24" y="52" width="300" height="116" rx="3"/>
-    <path class="hf-crack" d="M324 104l-9-8l-4-12l-8-7M324 116l-10 9l-3 12l-9 8M292 104l-6-10l-2-9"/>
-    <path class="hf-bar" d="M450 110H76a16 16 0 0 0-16 16v28" style="stroke-width:7"/>
-    <path class="hf-line" d="M96 104l3-3M118 104l3-3M140 104l3-3M162 104l3-3M184 104l3-3M206 104l3-3M228 104l3-3M250 104l3-3M272 104l3-3M294 104l3-3M340 104l3-3M362 104l3-3M384 104l3-3M406 104l3-3M428 104l3-3"/>
-    <path class="hf-axis" d="M300 90H272M244 90H222M196 90H180M156 90H146"/>
-    <path class="hf-arrow" d="M266 86l-8 4l8 4zM218 86l-8 4l8 4zM176 86l-7 4l7 4zM143 87l-6 3l6 3z"/>
-    <path class="hf-arrow" d="M452 104l14 6l-14 6z"/>
-    <path class="hf-dim" d="M44 38H324M44 32v12M324 32v12"/>
-    <text class="pv-lbl" x="184" y="28" text-anchor="middle">development length</text>
-    <text class="pv-lbl" x="146" y="78">bond on the ribs</text>
-    <text class="pv-lbl" x="392" y="96" text-anchor="middle">pull</text>
-    <text class="pv-eq" x="246" y="200">ℓ<tspan dy="4" font-size="11">d</tspan><tspan dy="-4"> ∝ f</tspan><tspan dy="4" font-size="11">y</tspan><tspan dy="-4"> d</tspan><tspan dy="4" font-size="11">b</tspan><tspan dy="-4"> / √f′</tspan><tspan dy="4" font-size="11">c</tspan></text>
-  </svg>`,
-  pm: `<svg viewBox="0 0 480 220" aria-hidden="true" focusable="false">
-    <rect class="hf-beam" x="34" y="40" width="96" height="140" rx="3"/>
-    <circle class="hf-bardot" cx="50" cy="56" r="6"/><circle class="hf-bardot" cx="82" cy="56" r="6"/><circle class="hf-bardot" cx="114" cy="56" r="6"/>
-    <circle class="hf-bardot" cx="50" cy="164" r="6"/><circle class="hf-bardot" cx="82" cy="164" r="6"/><circle class="hf-bardot" cx="114" cy="164" r="6"/>
-    <rect x="34" y="40" width="96" height="44" style="fill:var(--primary);opacity:.14"/>
-    <path class="hf-axis" d="M26 98H138" stroke-dasharray="4 4"/><text class="pv-lbl" x="140" y="102">c</text>
-    <path class="hf-axis" d="M200 206V16M200 172H466"/>
-    <path class="hf-curve" d="M200 30H254C334 36 404 70 420 104C430 126 370 152 316 158C268 164 232 172 202 184"/>
-    <path class="hf-curve design" d="M200 62H240C296 66 346 90 358 114C364 128 324 146 286 150C250 154 226 160 202 168"/>
-    <path class="hf-axis" d="M200 172L330 92" stroke-dasharray="3 4"/>
-    <circle cx="300" cy="110" r="6" style="fill:var(--surface);stroke:var(--text);stroke-width:2"/>
-    <circle class="hf-dot" cx="420" cy="104" r="6"/>
-    <text class="pv-lbl" x="210" y="24">P</text><text class="pv-lbl" x="452" y="192">M</text>
-    <text class="pv-lbl" x="222" y="100">(M<tspan baseline-shift="sub" font-size="9">u</tspan>, P<tspan baseline-shift="sub" font-size="9">u</tspan>)</text>
-    <text class="pv-lbl" x="424" y="78" style="font-size:11px">balanced</text>
-  </svg>`,
-};
-
 /* ---------------- Rendering ---------------- */
 const $ = id => document.getElementById(id);
 const two = n => String(n).padStart(2, '0');
@@ -769,27 +657,6 @@ const live = CHAPTERS.filter(c => c.status === 'live');
 // hero progress rail + line
 $('rail').innerHTML = CHAPTERS.map(c => `<span class="${c.status === 'live' ? 'on' : ''}" title="Ch. ${c.num} · ${esc(c.title)}"></span>`).join('');
 $('progressText').innerHTML = `<strong>${live.length} of ${CHAPTERS.length}</strong> chapters available · the rest are coming soon`;
-
-// feature cards
-$('featureHost').innerHTML = live.map(c => `
-  <article class="feature reveal" aria-labelledby="f-${c.num}">
-    <div class="preview">${PREVIEWS[c.preview] || ''}</div>
-    <div class="body">
-      <div class="f-head">
-        <span class="bignum" aria-hidden="true">${two(c.num)}</span>
-        <p class="f-kicker"><span>Ch. ${c.num}</span><span class="pill live">Available</span></p>
-        <h3 id="f-${c.num}">${esc(c.title)}</h3>
-      </div>
-      <p class="desc">${esc(c.description)}</p>
-      <ul class="chips" aria-label="Topics">${(c.topics || []).map(t => `<li class="chip">${esc(t)}</li>`).join('')}</ul>
-      <p class="practice"><b>What you'll practise:</b> ${c.practice}</p>
-      <div class="meta-row"><span class="pill">${esc(c.code)}</span>${c.nilson ? `<span class="pill muted">${esc(c.nilson)}</span>` : ''}<span class="pill muted">SI units</span></div>
-      <div class="f-foot">
-        <span class="tool">${esc(c.tool || '')}</span>
-        <a class="btn primary btn-open" href="${hrefOf(c)}">Open chapter<span class="sr-only">: Ch. ${c.num}, ${esc(c.title)}</span> <span class="arr" aria-hidden="true">→</span></a>
-      </div>
-    </div>
-  </article>`).join('');
 
 // roadmap
 $('roadmapHost').innerHTML = PARTS.map(p => {
@@ -802,7 +669,7 @@ $('roadmapHost').innerHTML = PARTS.map(p => {
       <p>${esc(p.blurb)}</p>
     </div>
     <ol class="tiles" role="list">${items.map(c => c.status === 'live'
-      ? `<li><a class="tile live" href="${hrefOf(c)}" aria-label="Ch. ${c.num} · ${esc(c.title)} (available, open chapter)">
+      ? `<li><a class="tile live" href="${hrefOf(c)}" title="${esc(c.description)}" aria-label="Ch. ${c.num} · ${esc(c.title)} (available, open chapter)">
            <span class="ico">${icon(c.icon)}</span><span class="tnum">${two(c.num)}</span><span class="ttl">${esc(c.title)}</span>
            <span class="tfoot"><span class="pill live">Available</span><span class="go" aria-hidden="true">Open →</span></span></a></li>`
       : `<li><div class="tile soon" aria-disabled="true" title="${esc(c.description)}">

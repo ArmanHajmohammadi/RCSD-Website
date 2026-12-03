@@ -9,12 +9,13 @@ Live site: https://armanhajmohammadi.github.io/RCSD-Website/
 ## Structure
 
 ```
-index.html            Course home (landing page). All chapter cards and the roadmap are rendered
-                      from the CHAPTERS array in its <script>; people and references from CONFIG.
+index.html            Course home (landing page). The roadmap is rendered from the CHAPTERS array
+                      in its <script>; people and references from CONFIG.
 404.html              "Page not found" page (works at any depth on GitHub Pages).
 logo.png              Logo, also used as the favicon.
 Kiarash.jpg           Instructor photo (placeholder; overwrite with a file of the same name).
 Arman.png             TA photo (overwrite with a file of the same name). Shows initials if missing.
+Book Cover/Main Cover.jpg   Cover of the instructor's book, shown in the About section.
 NN - <Title>/         One folder per chapter, numbered with the course numbering below.
   index.html          The chapter: one self-contained interactive page.
   .gitkeep            Only in empty (coming-soon) folders, so Git keeps them. Never published.
@@ -45,24 +46,24 @@ Rules:
 - **Course chapter numbers** use this table everywhere: folder names, the home page's `CHAPTERS`
   array, each page's pill (`Ch. 5 · Shear`), header label, meta description and `<title>`.
   Write "Ch. 5" in running text and pills, and "05" for large numerals, cards and folder names.
-- **Citations of other documents keep their own numbers**: Nilson chapters, sections, equations and
-  figures ("Nilson Ch. 5", "§5.3b", "Eq. 5.21"), ACI chapters and sections ("ACI 318-25 Chapter 23",
-  "9.9.1.1"), and page numbers ("p. 26").
+- **Textbook**: cite Darwin and Dolan, *Design of Concrete Structures* (McGraw Hill, 2025), by name
+  only ("Darwin & Dolan"), without section, equation, figure or example numbers, until those numbers
+  have been checked against the 2025 book.
+- **ACI citations keep their own numbers**: chapters and sections ("ACI 318-25 Chapter 23",
+  "9.9.1.1"), tables and equations.
 - Section and tab numbers inside a chapter page (01–10) are not chapter numbers.
 
 ## Code basis
 
 Every chapter follows **ACI CODE-318-25** (SI units). Cite clauses, tables and equations by their 318-25
-numbers (for example "Table 21.2.2", "22.4.2.1"), and set each chapter's `code` field in `CHAPTERS` to
-`'ACI 318-25'`.
+numbers (for example "Table 21.2.2", "22.4.2.1").
 
 ## Adding or publishing a chapter
 
 1. Put the chapter's `index.html` in its folder (for example `06 - Bond, Anchorage, and Development Length/`)
    and delete that folder's `.gitkeep`.
-2. In the root `index.html`, find the chapter in `CHAPTERS` and set `status: 'live'`. Fill in
-   `description`, `topics` (3–4), `code`, `nilson`, `practice` and `tool`, and set `preview` to the key
-   of a drawing in `PREVIEWS` (add one, or leave it empty).
+2. In the root `index.html`, find the chapter in `CHAPTERS`, set `status: 'live'` and fill in
+   `description` (shown as the roadmap tile's tooltip).
 3. In the chapter page, link back to the home page with relative links only (`href="../"`), never a
    path starting with `/`: the site lives under `/RCSD-Website/`. Copy the header button, footer link,
    and theme script from an existing chapter so the light/dark choice carries across pages.
