@@ -351,6 +351,35 @@ a.btn { text-decoration: none; }
 .stages { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .stages span { font-size: 12px; padding: 3px 9px; border-radius: 999px; background: var(--surface-2); color: var(--text-muted); border: 1px solid var(--border); transition: all var(--t-fast); }
 .stages span.on { background: var(--primary-soft); color: var(--primary); border-color: color-mix(in srgb, var(--primary) 35%, transparent); }
+#s-carry .stages span { cursor: pointer; }
+#s-carry .stages span:hover { border-color: var(--primary); color: var(--primary); }
+#s-carry .stages span.done { color: var(--text); }
+/* After-cracking tab: narration, presets, role cards, challenges */
+.narr { --c: var(--primary); margin-top: 10px; border-left: 4px solid var(--c); background: var(--surface-2); border-radius: 10px; padding: 10px 14px; font-size: 14px; min-height: 104px; }
+.narr h3 { font-size: 15px; margin: 0 0 4px; color: var(--c); }
+.narr p { margin: 0; }
+.narr .warn { display: block; margin-top: 6px; color: var(--bad); font-weight: 600; }
+.carry-presets { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 10px 0 6px; }
+.carry-presets .mini { margin: 0 4px 0 0; }
+#sc-svg { cursor: ew-resize; touch-action: pan-y; }
+#cnt-svg { cursor: ew-resize; touch-action: pan-y; }
+.roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 560px) { .roles { grid-template-columns: 1fr; } }
+.role { --c: var(--primary); border: 1px solid var(--border); border-left: 4px solid var(--c); border-radius: 12px; padding: 10px 12px; background: var(--surface); cursor: default; transition: box-shadow var(--t-fast), transform var(--t-fast); }
+.role:hover, .role:focus-visible, .role.on { box-shadow: inset 0 0 0 2px var(--c); outline: none; }
+.role h3 { font-size: 14px; margin: 0 0 4px; }
+.role h3 .n { font: 700 11px var(--font-mono); color: var(--c); margin-right: 6px; }
+.role p { margin: 0; font-size: 13px; color: var(--text-muted); }
+.chal { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.chal li { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); transition: background-color var(--t-fast), border-color var(--t-fast); }
+.chal .tick { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; border: 2px solid var(--border); font: 700 12px var(--font-mono); color: var(--text-muted); }
+.chal .txt { font-size: 14px; }
+.chal .txt small { display: none; margin-top: 4px; font-size: 13px; color: var(--text-muted); }
+.chal li.hint .txt small { display: block; }
+.chal button { height: 28px; padding: 0 10px; font-size: 12px; }
+.chal li.done { border-color: color-mix(in srgb, var(--ok) 45%, transparent); background: var(--ok-soft); }
+.chal li.done .tick { background: var(--ok); border-color: var(--ok); color: var(--surface); }
+.chal-prog { font: 600 13px var(--font-mono); color: var(--text-muted); }
 
 /* Lab specifics */
 #lab-controls { position: sticky; top: 130px; max-height: calc(100vh - 146px); overflow-y: auto; }
@@ -569,28 +598,69 @@ details.sol summary { cursor: pointer; font-weight: 600; }
      ===================================================================== -->
 <section class="chapter tab" id="s-carry" data-cat="learn" aria-labelledby="h-carry">
   <div class="chap-head reveal"><div class="chap-num">04</div><div class="kicker">Darwin &amp; Dolan · after diagonal cracking</div><h2 id="h-carry">After the diagonal crack: who carries the shear?</h2></div>
-  <p class="lead reveal">Cut the beam along the diagonal crack. Vertical equilibrium needs <i>V</i><sub>ext</sub> = <i>V</i><sub>cz</sub> + <i>V</i><sub>iy</sub> + <i>V</i><sub>d</sub> + <i>V</i><sub>s</sub>: the uncracked compression zone, aggregate interlock across the rough crack faces, dowel action of the longitudinal bars, and the stirrups that cross the crack.</p>
+  <p class="lead reveal">Cut the beam along the diagonal crack. Vertical equilibrium needs <i>V</i><sub>ext</sub> = <i>V</i><sub>cz</sub> + <i>V</i><sub>iy</sub> + <i>V</i><sub>d</sub> + <i>V</i><sub>s</sub>: the uncracked compression zone, aggregate interlock across the rough crack faces, dowel action of the longitudinal bars, and the stirrups that cross the crack. Load the beam to failure and watch the shear move from the concrete to the steel.</p>
   <div class="predict reveal" data-pid="carry"></div>
-  <div class="grid2 even reveal">
-    <div class="card">
-      <div class="chart-head"><div><h2>Free body left of the crack</h2><p class="sub" style="margin:0">Arrow widths are proportional to force. A stirrup flashes when it yields.</p></div></div>
-      <div class="svgbox"><svg id="fb-svg" viewBox="0 0 520 318" role="img" aria-label="Free body diagram at a diagonal crack"></svg></div>
-      <div class="stages" id="fb-stages"><span>Uncracked</span><span>Flexural cracking</span><span>Inclined cracking</span><span>Stirrups yield</span><span>Failure</span></div>
+
+  <div class="card reveal">
+    <div class="chart-head"><div><h2>Load the beam to failure</h2><p class="sub" style="margin:0">The free body and the chart show the same instant of the test. Press play, click a stage, drag a slider, or drag along the chart.</p></div>
+      <button class="btn primary" id="fb-play" type="button">▶ Load to failure</button></div>
+    <div class="grid2 even">
+      <div>
+        <h3 class="mini" style="margin:0 0 4px;font-weight:600">Free body left of the crack <span style="font-weight:400">· arrow length ∝ force</span></h3>
+        <div class="svgbox"><svg id="fb-svg" viewBox="0 0 520 318" role="img" aria-label="Free body diagram at a diagonal crack"></svg></div>
+      </div>
+      <div>
+        <div class="legend" id="sc-legend"></div>
+        <div class="svgbox"><svg id="sc-svg" viewBox="0 0 520 300" role="img" aria-label="Stacked area chart of shear components versus applied shear. Drag to change the applied shear." tabindex="0"></svg></div>
+      </div>
     </div>
-    <div class="card">
-      <div class="chart-head"><div><h2>Internal shear components</h2><p class="sub" style="margin:0">Schematic redistribution (after the textbook's schematic)</p></div>
-        <div class="legend" id="sc-legend"></div></div>
-      <div class="svgbox"><svg id="sc-svg" viewBox="0 0 520 300" role="img" aria-label="Stacked area chart of shear components versus applied shear"></svg></div>
+    <div class="stages" id="fb-stages" aria-label="Loading stages"><span role="button" tabindex="0">1 · Uncracked</span><span role="button" tabindex="0">2 · Flexural cracks</span><span role="button" tabindex="0">3 · Diagonal crack</span><span role="button" tabindex="0">4 · Stirrups yield</span><span role="button" tabindex="0">5 · Failure</span></div>
+    <div class="narr" id="fb-narr" aria-live="polite"></div>
+    <div class="ctrl-row" style="margin-top:10px">
+      <div class="ctrl"><label for="fb-v"><span class="sym">V</span><sub>ext</sub> applied shear (÷ V<sub>cr</sub>)</label><div class="numwrap"><input type="number" id="fb-v-n" min="0" max="5.2" step="0.01"><span class="unit">×Vcr</span></div><input type="range" id="fb-v" min="0" max="5.2" step="0.01" aria-label="Applied shear"></div>
+      <div class="ctrl"><label for="fb-k">stirrup strength <span class="sym">V</span><sub>s,y</sub> = nA<sub>v</sub>f<sub>y</sub> (÷ V<sub>cr</sub>)</label><div class="numwrap"><input type="number" id="fb-k-n" min="0" max="5" step="0.05"><span class="unit">×Vcr</span></div><input type="range" id="fb-k" min="0" max="5" step="0.05" aria-label="Stirrup strength"></div>
     </div>
-  </div>
-  <div class="card reveal" style="margin-top:var(--gap)">
-    <div class="ctrl-row">
-      <div class="ctrl"><label for="fb-v"><span class="sym">V</span><sub>ext</sub> applied shear (÷ V<sub>cr</sub>)</label><div class="numwrap"><input type="number" id="fb-v-n" min="0" max="4" step="0.01"><span class="unit">×Vcr</span></div><input type="range" id="fb-v" min="0" max="4" step="0.01" aria-label="Applied shear"></div>
-      <div class="ctrl"><label for="fb-k">stirrup strength <span class="sym">V</span><sub>s,y</sub> = nA<sub>v</sub>f<sub>y</sub> (÷ V<sub>cr</sub>)</label><div class="numwrap"><input type="number" id="fb-k-n" min="0" max="3" step="0.05"><span class="unit">×Vcr</span></div><input type="range" id="fb-k" min="0" max="3" step="0.05" aria-label="Stirrup strength"></div>
-    </div>
+    <div class="carry-presets" id="fb-presets"><span class="mini">Try a beam:</span>
+      <button type="button" class="opt" data-k="0">No stirrups</button><button type="button" class="opt" data-k="0.5">Light stirrups</button><button type="button" class="opt" data-k="1.2">Typical stirrups</button><button type="button" class="opt" data-k="4.5">Far too many stirrups</button></div>
     <div class="readouts" id="fb-ro"></div>
-    <p class="mini" style="margin:10px 0 0">The split of the "concrete" part into <i>V</i><sub>cz</sub> : <i>V</i><sub>iy</sub> : <i>V</i><sub>d</sub> = 0.45 : 0.35 : 0.20 and the flexural-cracking level (0.3 V<sub>cr</sub>) are illustrative choices <span class="assume" title="The textbook's picture of this redistribution is schematic and gives no numbers; it only puts aggregate interlock at roughly a third or more of the concrete's share.">Assumption</span>. What the chapter does state, and what the chart is faithful to, is this: stirrups are nearly unstressed before inclined cracking. After it, <i>V</i><sub>s</sub> grows linearly while <i>V</i><sub>cz</sub> + <i>V</i><sub>iy</sub> + <i>V</i><sub>d</sub> stays nearly constant. Once the stirrups yield, <i>V</i><sub>iy</sub> and <i>V</i><sub>d</sub> fall off and failure follows soon. The code takes the constant part as <i>V</i><sub>c</sub> = <i>V</i><sub>cr</sub>, so <i>V</i><sub>n</sub> = <i>V</i><sub>c</sub> + <i>V</i><sub>s</sub>. <span class="cite">Darwin &amp; Dolan</span></p>
   </div>
+
+  <div class="grid2 even reveal" style="margin-top:var(--gap)">
+    <div class="card">
+      <h2>Inside the crack</h2>
+      <p class="sub">A close-up of the crack at the same instant (schematic, not to scale). The stirrup holds the faces together; while the crack stays narrow, the aggregate on its rough faces stays keyed and carries shear.</p>
+      <div class="svgbox"><svg id="ck-svg" viewBox="0 0 520 300" role="img" aria-label="Close-up of the two faces of the diagonal crack with interlocking aggregate and a stirrup crossing the crack"></svg></div>
+      <div class="readouts" id="ck-ro"></div>
+    </div>
+    <div class="card">
+      <h2>What stirrups do besides carrying V<sub>s</sub></h2>
+      <p class="sub">Point at a card to light up its share in the chart and its arrow in the free body.</p>
+      <div class="roles" id="roles"></div>
+      <div class="callout" style="margin-top:10px"><b>Why this matters for design:</b> ACI 318-25 counts only role 1 as <i>V</i><sub>s</sub> = <i>A</i><sub>v</sub><i>f</i><sub>yt</sub><i>d</i>/<i>s</i>. Roles 2 to 4 are part of why the concrete's share can stay near <i>V</i><sub>cr</sub> after cracking in a beam with stirrups, so the code can add <i>V</i><sub>c</sub> and <i>V</i><sub>s</sub>. Shear reinforcement "needs to be designed to resist only the shear exceeding that which causes inclined cracking" (R22.5.8.5.1). Without stirrups these mechanisms fade as soon as the crack opens.</div>
+    </div>
+  </div>
+
+  <div class="card reveal" style="margin-top:var(--gap)">
+    <div class="chart-head"><div><h2>Where V<sub>s</sub> = A<sub>v</sub>f<sub>yt</sub>d/s comes from: count the stirrups</h2><p class="sub" style="margin:0">Beam d = 540 mm, h = 600 mm, 2-leg φ10 stirrups (A<sub>v</sub> = 157 mm², f<sub>yt</sub> = 420 MPa, so each one can pull A<sub>v</sub>f<sub>yt</sub> = 66.0 kN). Drag the crack along the beam.</p></div></div>
+    <div class="svgbox scrollx"><svg id="cnt-svg" viewBox="0 0 900 290" role="img" aria-label="Beam elevation with stirrups and a draggable diagonal crack; the stirrups the crack cuts are highlighted"></svg></div>
+    <div class="ctrl-row">
+      <div class="ctrl"><label for="cnt-s"><span class="sym">s</span>stirrup spacing</label><div class="numwrap"><input type="number" id="cnt-s-n" min="75" max="400" step="5"><span class="unit">mm</span></div><input type="range" id="cnt-s" min="75" max="400" step="5" aria-label="Stirrup spacing"></div>
+      <div class="ctrl"><label for="cnt-th"><span class="sym">θ</span>crack angle</label><div class="numwrap"><input type="number" id="cnt-th-n" min="25" max="65" step="1"><span class="unit">°</span></div><input type="range" id="cnt-th" min="25" max="65" step="1" aria-label="Crack angle"></div>
+      <div class="ctrl"><label for="cnt-pos">crack position along the beam</label><div class="numwrap"><input type="number" id="cnt-pos-n" min="0" max="100" step="1"><span class="unit">%</span></div><input type="range" id="cnt-pos" min="0" max="100" step="1" aria-label="Crack position"></div>
+    </div>
+    <div class="readouts" id="cnt-ro"></div>
+    <div class="grid2 even" style="margin-top:10px">
+      <div class="eq"><div class="cap">Each stirrup the crack cuts pulls A<sub>v</sub>f<sub>yt</sub> <span class="cite">ACI 318-25 22.5.8.5.3</span></div><div class="tex" data-tex="V_s = n\,A_v f_{yt},\qquad n \approx \frac{d\cot\theta}{s}\;\xrightarrow{\;\theta = 45^\circ\;}\; V_s = \frac{A_v f_{yt}\, d}{s}"></div></div>
+      <p class="mini" style="margin:0">Slide the crack: the count jumps between two whole numbers, and the code's <i>d</i>/<i>s</i> is the average. A flatter crack (smaller θ) cuts more stirrups, which is why the flatter struts of section 06 need less steel; the code fixes θ = 45° (R22.5.8.5.1). The spacing limit s ≤ d/2 (Table 9.7.6.2.2) keeps at least one stirrup in every 45° line of horizontal length d/2, the rule 9.7.6.2.3 states for inclined bars. The lower part of the crack, d/2 long horizontally, is drawn thicker: try s = 275 mm and slide the crack until that part misses every stirrup.</p>
+    </div>
+  </div>
+
+  <div class="card reveal" style="margin-top:var(--gap)">
+    <div class="chart-head"><div><h2>Challenges</h2><p class="sub" style="margin:0">Use the two labs above. Each challenge ticks itself when you get there.</p></div><span class="chal-prog" id="chal-prog"></span></div>
+    <ol class="chal" id="chal"></ol>
+  </div>
+
+  <p class="mini reveal" style="margin-top:var(--gap)">Model behind the load history: the split of the "concrete" part into <i>V</i><sub>cz</sub> : <i>V</i><sub>iy</sub> : <i>V</i><sub>d</sub> = 0.45 : 0.35 : 0.20, the flexural-cracking level (0.3 V<sub>cr</sub>), the 0.1 V<sub>cr</sub> reserve after yield and the crack widths in the close-up are illustrative choices <span class="assume" title="The textbook's picture of this redistribution is schematic and gives no numbers; it only puts aggregate interlock at roughly a third or more of the concrete's share.">Assumption</span>. The web-crushing limit is drawn at V<sub>s</sub> = 0.66√f'c b<sub>w</sub>d ≈ 3.9V<sub>c</sub>, taking V<sub>c</sub> = 0.17√f'c b<sub>w</sub>d (Eq. 22.5.1.2 with Table 22.5.5.1(a)) <span class="assume" title="Real web crushing depends on the strut angle and concrete strength; the code limit is used here as a stand-in for it.">Assumption</span>. What the chapter does state, and what the chart is faithful to, is this: stirrups are nearly unstressed before inclined cracking. After it, <i>V</i><sub>s</sub> grows linearly while <i>V</i><sub>cz</sub> + <i>V</i><sub>iy</sub> + <i>V</i><sub>d</sub> stays nearly constant. Once the stirrups yield, <i>V</i><sub>iy</sub> and <i>V</i><sub>d</sub> fall off and failure follows soon. The code takes the constant part as <i>V</i><sub>c</sub> = <i>V</i><sub>cr</sub>, so <i>V</i><sub>n</sub> = <i>V</i><sub>c</sub> + <i>V</i><sub>s</sub>. <span class="cite">Darwin &amp; Dolan</span></p>
 </section>
 
 <!-- =====================================================================
@@ -671,6 +741,8 @@ details.sol summary { cursor: pointer; font-weight: 600; }
         <div class="svgbox"><svg id="lab-elev" viewBox="0 0 760 150" role="img" aria-label="Beam elevation with stirrups, aligned with the shear diagram"></svg><div class="celebrate" id="lab-confetti"></div></div>
         <div class="legend" style="margin-top:4px"><span><span class="zone-key" style="background:color-mix(in srgb,var(--bad) 18%,transparent)"></span>Computed stirrups (V<sub>u</sub> &gt; φV<sub>c</sub>)</span><span><span class="zone-key" style="background:color-mix(in srgb,var(--accent) 22%,transparent)"></span>Minimum stirrups A<sub>v,min</sub></span><span><span class="zone-key" style="background:var(--surface-2);border:1px solid var(--border)"></span>No shear steel required</span></div>
         <div class="layout-str" id="lab-layout" style="margin-top:8px"></div>
+        <div class="readouts" id="lab-steel" style="margin-top:8px" aria-live="polite"></div>
+        <p class="mini" id="lab-steel-note" style="margin:6px 0 0"></p>
         <div class="explain" id="lab-explain" style="margin-top:10px" aria-live="polite"></div>
       </section>
       <div class="result" id="lab-result" aria-live="polite"></div>
@@ -1554,113 +1626,369 @@ function renderTex(root = document) {
    Stage thresholds and the Vcz:Viy:Vd split are illustrative (marked "Assumption").
    ===================================================================== */
 (function carry() {
-  const V_FC = 0.3, SPLIT = { cz: 0.45, iy: 0.35, d: 0.20 }, DELTA = 0.1, X_MAX = 4.2;
-  const st = { V: 1.6, k: 1.2 };
+  const V_FC = 0.3, SPLIT = { cz: 0.45, iy: 0.35, d: 0.20 }, DELTA = 0.1, X_MAX = 5.2;
+  const KC = 0.66 / 0.17;                 // web-crushing stand-in: Vs cap of Eq. 22.5.1.2 ÷ Vc of Table 22.5.5.1(a) ≈ 3.9
+  const st = { V: 1.6, k: 1.2, hl: null };
   const COL = { cz: 'var(--primary)', iy: 'var(--accent)', d: 'var(--text-muted)', s: 'var(--bad)' };
   const NAMES = { cz: 'V<sub>cz</sub> compression zone', iy: 'V<sub>iy</sub> aggregate interlock', d: 'V<sub>d</sub> dowel action', s: 'V<sub>s</sub> stirrups' };
+  const SB = t => `<tspan baseline-shift="sub" font-size="8">${t}</tspan>`;
   $('sc-legend').innerHTML = ['cz', 'iy', 'd', 's'].map(c => `<span><i style="border-color:${COL[c]};border-top-width:8px"></i>${NAMES[c]}</span>`).join('');
+  const dim = k => (st.hl && st.hl !== k ? 0.2 : 1);
 
-  /** Components at external shear V for stirrup strength k (all ÷ Vcr). */
+  /** Components at external shear V for stirrup strength k (all ÷ Vcr). mode: how this beam fails. */
   function comps(V, k) {
-    const Vf = k > 0 ? 1 + k + DELTA : 1;                 // failure shear
-    if (V <= V_FC) return { cz: V, iy: 0, d: 0, s: 0, stage: 0, Vf };
-    if (V <= 1) { const f = (V - V_FC) / (1 - V_FC), sh = { cz: lerp(1, SPLIT.cz, f), iy: SPLIT.iy * f, d: SPLIT.d * f }; return { cz: V * sh.cz, iy: V * sh.iy, d: V * sh.d, s: 0, stage: 1, Vf }; }
-    if (k === 0) return { cz: SPLIT.cz, iy: SPLIT.iy, d: SPLIT.d, s: 0, stage: 4, Vf };
-    if (V <= 1 + k) return { cz: SPLIT.cz, iy: SPLIT.iy, d: SPLIT.d, s: V - 1, stage: 2, Vf };
+    const crush = k > KC, mode = k === 0 ? 'brittle' : crush ? 'crush' : 'yield';
+    const Vf = k === 0 ? 1 : crush ? 1 + KC : 1 + k + DELTA, base = { Vf, mode };
+    const conc = { cz: SPLIT.cz, iy: SPLIT.iy, d: SPLIT.d };
+    if (V <= V_FC) return { ...base, cz: V, iy: 0, d: 0, s: 0, stage: 0 };
+    if (V <= 1) { const f = (V - V_FC) / (1 - V_FC); return { ...base, cz: V * lerp(1, SPLIT.cz, f), iy: V * SPLIT.iy * f, d: V * SPLIT.d * f, s: 0, stage: 1 }; }
+    if (k === 0) return { ...base, ...conc, s: 0, stage: 4 };
+    if (crush) return V < Vf ? { ...base, ...conc, s: V - 1, stage: 2 } : { ...base, ...conc, s: KC, stage: 4 };
+    if (V <= 1 + k) return { ...base, ...conc, s: V - 1, stage: 2 };
     const g = clamp((V - 1 - k) / DELTA, 0, 1), iy = SPLIT.iy * (1 - 0.6 * g), d = SPLIT.d * (1 - 0.6 * g), Vv = Math.min(V, Vf);
-    return { cz: Vv - k - iy - d, iy, d, s: k, stage: V >= Vf - 1e-9 ? 4 : 3, Vf };
+    return { ...base, cz: Vv - k - iy - d, iy, d, s: k, stage: V >= Vf - 1e-9 ? 4 : 3 };
   }
+  const fsRatio = c => (st.k > 0 ? clamp(c.s / st.k, 0, 1) : 0);
 
-  // ---------- stacked area chart ----------
-  const csv = $('sc-svg');
+  // ---------- stacked area chart (drag along it to set V) ----------
+  const csv = $('sc-svg'), CW = 520, CH = 300, CL = 46, CR = 14, CT = 16, CB = 40;
+  const csx = scale(0, X_MAX, CL, CW - CR), csy = scale(0, X_MAX, CH - CB, CT);
   function chart() {
-    const W = 520, H = 300, l = 46, r = 14, t = 16, b = 40;
-    const sx = scale(0, X_MAX, l, W - r), sy = scale(0, X_MAX, H - b, t);
     const Vf = comps(0, st.k).Vf, xEnd = Math.min(Vf, X_MAX);
     let o = '';
-    for (let v = 0; v <= X_MAX + 1e-9; v += 1) o += `<line x1="${sx(v)}" x2="${sx(v)}" y1="${t}" y2="${H - b}" style="stroke:var(--grid)"/><line x1="${l}" x2="${W - r}" y1="${sy(v)}" y2="${sy(v)}" style="stroke:var(--grid)"/><text x="${sx(v)}" y="${H - b + 15}" text-anchor="middle">${v}</text><text x="${l - 6}" y="${sy(v) + 4}" text-anchor="end">${v}</text>`;
-    o += `<text x="${(l + W - r) / 2}" y="${H - 6}" text-anchor="middle" style="fill:var(--text);font-weight:600">applied shear V<tspan baseline-shift="sub" font-size="8">ext</tspan> / V<tspan baseline-shift="sub" font-size="8">cr</tspan></text>`;
-    o += `<text transform="translate(13 ${(t + H - b) / 2}) rotate(-90)" text-anchor="middle" style="fill:var(--text);font-weight:600">internal shear / V<tspan baseline-shift="sub" font-size="8">cr</tspan></text>`;
-    // stacked areas
-    const N = 240, keys = ['cz', 'iy', 'd', 's'], pts = [];
+    for (let v = 0; v <= X_MAX + 1e-9; v += 1) o += `<line x1="${csx(v)}" x2="${csx(v)}" y1="${CT}" y2="${CH - CB}" style="stroke:var(--grid)"/><line x1="${CL}" x2="${CW - CR}" y1="${csy(v)}" y2="${csy(v)}" style="stroke:var(--grid)"/><text x="${csx(v)}" y="${CH - CB + 15}" text-anchor="middle">${v}</text><text x="${CL - 6}" y="${csy(v) + 4}" text-anchor="end">${v}</text>`;
+    o += `<text x="${(CL + CW - CR) / 2}" y="${CH - 6}" text-anchor="middle" style="fill:var(--text);font-weight:600">applied shear V${SB('ext')} / V${SB('cr')}</text>`;
+    o += `<text transform="translate(13 ${(CT + CH - CB) / 2}) rotate(-90)" text-anchor="middle" style="fill:var(--text);font-weight:600">internal shear / V${SB('cr')}</text>`;
+    const N = 260, keys = ['cz', 'iy', 'd', 's'], pts = [];
     for (let i = 0; i <= N; i++) { const v = xEnd * i / N; pts.push({ v, c: comps(v, st.k) }); }
     let base = pts.map(() => 0);
     keys.forEach(kk => {
       const top = pts.map((p, i) => base[i] + p.c[kk]);
-      const d = pts.map((p, i) => `${i ? 'L' : 'M'}${sx(p.v).toFixed(1)},${sy(top[i]).toFixed(1)}`).join('') + pts.slice().reverse().map((p, j) => `L${sx(p.v).toFixed(1)},${sy(base[N - j]).toFixed(1)}`).join('') + 'Z';
-      o += `<path d="${d}" style="fill:${COL[kk]};opacity:${kk === 'd' ? .45 : .55};stroke:${COL[kk]};stroke-width:1"/>`;
+      const d = pts.map((p, i) => `${i ? 'L' : 'M'}${csx(p.v).toFixed(1)},${csy(top[i]).toFixed(1)}`).join('') + pts.slice().reverse().map((p, j) => `L${csx(p.v).toFixed(1)},${csy(base[N - j]).toFixed(1)}`).join('') + 'Z';
+      const op = (st.hl === kk ? 0.85 : kk === 'd' ? 0.45 : 0.55) * dim(kk);
+      o += `<path d="${d}" style="fill:${COL[kk]};opacity:${op};stroke:${COL[kk]};stroke-width:1"/>`;
       base = top;
     });
-    if (xEnd < X_MAX) o += `<rect x="${sx(xEnd)}" y="${t}" width="${sx(X_MAX) - sx(xEnd)}" height="${H - b - t}" style="fill:var(--surface-2);opacity:.7"/><text x="${(sx(xEnd) + sx(X_MAX)) / 2}" y="${t + 18}" text-anchor="middle" style="fill:var(--bad);font-weight:600">failed</text>`;
-    // stage lines
-    const marks = [[V_FC, 'flexural cracking'], [1, 'inclined cracking'], ...(st.k > 0 ? [[1 + st.k, 'stirrups yield']] : [])];
-    marks.forEach(([v, lab], i) => { if (v <= X_MAX) o += `<line x1="${sx(v)}" x2="${sx(v)}" y1="${t}" y2="${H - b}" style="stroke:var(--text-muted);stroke-dasharray:3 4"/><text transform="translate(${sx(v) + 11} ${t + 6 + i * 0}) rotate(90)" style="font-size:10.5px">${lab}</text>`; });
-    // current V
+    if (xEnd < X_MAX) o += `<rect x="${csx(xEnd)}" y="${CT}" width="${csx(X_MAX) - csx(xEnd)}" height="${CH - CB - CT}" style="fill:var(--surface-2);opacity:.7"/><text x="${(csx(xEnd) + csx(X_MAX)) / 2}" y="${CT + 18}" text-anchor="middle" style="fill:var(--bad);font-weight:600">failed</text>`;
+    // the code's strength: Vn = Vc + Vs with Vc = Vcr and Vs at yield (capped at the crushing limit)
+    const yc = 1 + Math.min(st.k, KC);
+    o += `<line x1="${CL}" x2="${CW - CR}" y1="${csy(yc)}" y2="${csy(yc)}" style="stroke:var(--text);stroke-width:1.2;stroke-dasharray:8 5;opacity:.75"/><text x="${CL + 6}" y="${csy(yc) - 5}" style="fill:var(--text);font-size:10.5px;font-weight:600">code: V${SB('n')} = V${SB('c')}${st.k > 0 ? ` + V${SB('s')}` : ''} = ${fmt(yc, 2)}</text>`;
+    const marks = [[V_FC, 'flexural cracks', 'var(--text-muted)'], [1, 'diagonal crack', 'var(--text-muted)']];
+    if (st.k > 0 && st.k <= KC) marks.push([1 + st.k, 'stirrups yield', 'var(--accent)']);
+    if (st.k > 0) marks.push([1 + KC, 'web-crushing limit', 'var(--bad)']);
+    marks.forEach(([v, lab, col]) => { if (v <= X_MAX) o += `<line x1="${csx(v)}" x2="${csx(v)}" y1="${CT}" y2="${CH - CB}" style="stroke:${col};stroke-dasharray:3 4"/><text transform="translate(${csx(v) + 11} ${CT + 6}) rotate(90)" style="font-size:10.5px;fill:${col}">${lab}</text>`; });
     const cv = Math.min(st.V, xEnd), cc = comps(st.V, st.k);
-    o += `<line x1="${sx(cv)}" x2="${sx(cv)}" y1="${t}" y2="${H - b}" style="stroke:var(--text);stroke-width:1.6"/><circle cx="${sx(cv)}" cy="${sy(cc.cz + cc.iy + cc.d + cc.s)}" r="5" style="fill:var(--surface);stroke:var(--text);stroke-width:2"/>`;
+    o += `<line x1="${csx(cv)}" x2="${csx(cv)}" y1="${CT}" y2="${CH - CB}" style="stroke:var(--text);stroke-width:1.6"/><circle cx="${csx(cv)}" cy="${csy(cc.cz + cc.iy + cc.d + cc.s)}" r="5" style="fill:var(--surface);stroke:var(--text);stroke-width:2"/>`;
     csv.innerHTML = o;
   }
 
   // ---------- free body ----------
   const fsv = $('fb-svg');
   function freebody() {
-    const c = comps(st.V, st.k), cracked = st.V > 1 || c.stage >= 2, V = Math.min(st.V, c.Vf);
-    const top = 46, bot = 226, xs = 40, steelY = bot - 18, cz = 42;
-    const xb = 220, xt = 400;                                    // crack: bottom end (near support) → tip (toward load)
+    const c = comps(st.V, st.k), cracked = st.V > 1, V = Math.min(st.V, c.Vf), fail = c.stage === 4;
+    const top = 46, bot = 226, xs = 40, steelY = bot - 18, cz = 42, xb = 220, xt = 400;
     const crackY = x => bot - (x - xb) / (xt - xb) * (bot - top - cz);
     let o = '';
-    // beam outline continuing to the right (faded) + left free body
     o += `<rect x="${xs}" y="${top}" width="460" height="${bot - top}" style="fill:var(--surface-2);opacity:.35;stroke:var(--border)"/>`;
-    const body = `M${xs},${top} L${xt},${top} L${xt},${top + cz} L${xb},${bot} L${xs},${bot} Z`;
-    o += `<path d="${body}" style="fill:var(--surface-2);stroke:var(--text-muted);stroke-width:1.4"/>`;
-    o += `<line x1="${xs}" x2="${490}" y1="${steelY}" y2="${steelY}" style="stroke:var(--text-muted);stroke-width:3;opacity:.7"/>`;
-    // crack
-    const width = cracked ? 1.5 + 1.8 * clamp(V - 1, 0, 3) / 3 + (c.stage >= 3 ? 3 : 0) : 1;
-    o += `<path d="M${xb},${bot} L${xt},${top + cz}" style="stroke:var(--text);stroke-width:${width};stroke-dasharray:${cracked ? 'none' : '4 5'};opacity:${cracked ? 1 : .35}"/>`;
+    o += `<path d="M${xs},${top} L${xt},${top} L${xt},${top + cz} L${xb},${bot} L${xs},${bot} Z" style="fill:var(--surface-2);stroke:var(--text-muted);stroke-width:1.4"/>`;
+    o += `<line x1="${xs}" x2="490" y1="${steelY}" y2="${steelY}" style="stroke:var(--text-muted);stroke-width:3;opacity:.7"/>`;
+    // crack: width follows the stirrup strain, then opens fast after yield
+    const fr = fsRatio(c), gy = c.stage === 4 ? 1 : clamp((st.V - 1 - st.k) / DELTA, 0, 1);
+    const width = !cracked ? 1 : st.k === 0 ? 5 : 1.5 + 2.5 * fr + (c.stage >= 3 && c.mode === 'yield' ? 1 + 3 * gy : 0);
+    o += `<path d="M${xb},${bot} L${xt},${top + cz}" style="stroke:var(--text);stroke-width:${width.toFixed(2)};stroke-dasharray:${cracked ? 'none' : '4 5'};opacity:${cracked ? 1 : .35}"/>`;
     if (!cracked) o += `<text x="${(xb + xt) / 2 + 14}" y="${(bot + top + cz) / 2 + 22}" style="font-size:11px">future diagonal crack</text>`;
-    if (c.stage >= 3) o += `<path d="M${xb},${steelY + 3} L${xb - 70},${steelY + 5}" style="stroke:var(--bad);stroke-width:2"/><text x="${xb - 74}" y="${steelY + 18}" text-anchor="end" style="fill:var(--bad);font-size:10.5px">splitting along bars</text>`;
-    // stirrups (3 cross the crack: n = p/s)
-    const fsRatio = st.k > 0 ? clamp(c.s / st.k, 0, 1) : 0, yld = st.k > 0 && c.stage >= 3;
+    // how this beam fails
+    if (fail && c.mode === 'brittle') o += `<path d="M${xt},${top + cz} L${xt + 30},${top + 2}" style="stroke:var(--bad);stroke-width:4"/><text x="${xt - 6}" y="${top - 10}" text-anchor="middle" style="fill:var(--bad);font-weight:700;font-size:11px">crack cuts through the top</text>`;
+    if (fail && c.mode === 'yield') o += `<path d="M${xt - 44},${top + 6} l9,7 l-7,7 l9,7 l-7,7 l9,7" style="fill:none;stroke:var(--bad);stroke-width:2.4"/><text x="${xt - 40}" y="${top - 10}" text-anchor="middle" style="fill:var(--bad);font-weight:700;font-size:11px">compression zone crushes</text>`;
+    if (fail && c.mode === 'crush') {
+      [-55, -110].forEach(off => { o += `<line x1="${xb + off}" x2="${xt + off}" y1="${bot - 6}" y2="${top + cz + 2}" style="stroke:var(--bad);stroke-width:5;opacity:.75;stroke-dasharray:10 5"/>`; });
+      o += `<text x="${(xb + xt) / 2 - 82}" y="${top - 10}" text-anchor="middle" style="fill:var(--bad);font-weight:700;font-size:11px">web struts crush, stirrups still elastic</text>`;
+    }
+    if (c.stage >= 3 && c.mode === 'yield') o += `<path d="M${xb},${steelY + 3} L${xb - 70},${steelY + 5}" style="stroke:var(--bad);stroke-width:2"/><text x="${xb - 74}" y="${steelY + 18}" text-anchor="end" style="fill:var(--bad);font-size:10.5px">splitting along bars</text>`;
+    // stirrups (3 cross the crack)
+    const yld = c.stage >= 3 && c.mode === 'yield';
     if (st.k > 0) [265, 310, 355].forEach(x => {
-      const col = yld ? 'var(--accent)' : `color-mix(in srgb, var(--bad) ${Math.round(15 + 85 * fsRatio)}%, var(--text-muted))`;
-      o += `<line class="${yld ? 'yielding' : ''}" x1="${x}" x2="${x}" y1="${top + 8}" y2="${bot - 8}" style="stroke:${col};stroke-width:${2 + 2 * fsRatio}"/>`;
+      const col = yld ? 'var(--accent)' : `color-mix(in srgb, var(--bad) ${Math.round(15 + 85 * fr)}%, var(--text-muted))`;
+      o += `<line class="${yld ? 'yielding' : ''}" x1="${x}" x2="${x}" y1="${top + 8}" y2="${bot - 8}" style="stroke:${col};stroke-width:${2 + 2 * fr};opacity:${dim('s')}"/>`;
     });
     else o += `<text x="330" y="${top + 24}" style="font-size:11px">no stirrups</text>`;
-    // arrows ∝ force (length) — R up at the support, internal forces down
-    const arr = (x, y, len, col, lbl, dir = 1, wdt = 3) => {
+    // points a (crack tip) and b (crack at the bars)
+    o += `<circle cx="${xt}" cy="${top + cz}" r="3.5" style="fill:var(--text)"/><text x="${xt - 9}" y="${top + cz + 15}" text-anchor="end" style="fill:var(--text);font-weight:700">a</text>`;
+    o += `<circle cx="${xb}" cy="${steelY}" r="3.5" style="fill:var(--text)"/><text x="${xb + 6}" y="${bot + 14}" style="fill:var(--text);font-weight:700">b</text>`;
+    // arrows ∝ force: R up at the support, internal forces down
+    const arr = (x, y, len, col, lbl, op = 1, dir = 1, wdt = 3, left = false) => {
       if (len < 2) return ''; const y2 = y + dir * len;
-      return `<line x1="${x}" x2="${x}" y1="${y}" y2="${y2 - dir * 6}" style="stroke:${col};stroke-width:${wdt}"/><path d="M${x - 6},${y2 - dir * 8} L${x},${y2} L${x + 6},${y2 - dir * 8} z" style="fill:${col}"/>` +
-        (lbl ? `<text x="${x + 8}" y="${y + dir * len / 2 + 4}" style="fill:${col};font-weight:600">${lbl}</text>` : '');
+      return `<g style="opacity:${op}"><line x1="${x}" x2="${x}" y1="${y}" y2="${y2 - dir * 6}" style="stroke:${col};stroke-width:${wdt}"/><path d="M${x - 6},${y2 - dir * 8} L${x},${y2} L${x + 6},${y2 - dir * 8} z" style="fill:${col}"/>` +
+        (lbl ? `<text x="${left ? x - 8 : x + 8}" y="${y + dir * len / 2 + 4}" text-anchor="${left ? 'end' : 'start'}" style="fill:${col};font-weight:600">${lbl}</text>` : '') + '</g>';
     };
-    const K = 62;
-    const lr = Math.max(8, Math.min(V * 24, 56));
-    o += arr(xs + 6, bot + 4 + lr, lr, 'var(--text)', '', -1, 3.5) + `<text x="${xs + 16}" y="${bot + 4 + lr / 2 + 4}" style="fill:var(--text);font-weight:600">R = V<tspan baseline-shift="sub" font-size="8">ext</tspan></text>`;
-    if (!cracked) o += arr(xt - 8, top + 6, c.cz * K, COL.cz, 'V (uncracked web)');
+    const K = 62, lr = Math.max(8, Math.min(V * 22, 56));
+    o += arr(xs + 6, bot + 4 + lr, lr, 'var(--text)', '', 1, -1, 3.5) + `<text x="${xs + 16}" y="${bot + 4 + lr / 2 + 4}" style="fill:var(--text);font-weight:600">R = V${SB('ext')}</text>`;
+    if (!cracked) o += arr(xt - 8, top + 6, c.cz * K, COL.cz, 'V (uncracked web)', dim('cz'), 1, 3, true);
     else {
-      o += arr(xt - 8, top + 6, c.cz * K, COL.cz, 'V<tspan baseline-shift="sub" font-size="8">cz</tspan>');
-      o += arr((xb + xt) / 2 + 10, crackY((xb + xt) / 2 + 10) - 10, c.iy * K, COL.iy, 'V<tspan baseline-shift="sub" font-size="8">iy</tspan>');
-      o += arr(xb - 24, steelY - 4, c.d * K, COL.d, 'V<tspan baseline-shift="sub" font-size="8">d</tspan>');
-      if (st.k > 0) [265, 310, 355].forEach((x, i) => (o += arr(x, crackY(x) - 2, c.s / 3 * K, COL.s, i === 2 ? 'A<tspan baseline-shift="sub" font-size="8">v</tspan>f<tspan baseline-shift="sub" font-size="8">v</tspan>' : '')));
+      o += arr(xt - 8, top + 6, c.cz * K, COL.cz, `V${SB('cz')}`, dim('cz'), 1, 3, true);
+      o += arr((xb + xt) / 2 + 10, crackY((xb + xt) / 2 + 10) - 10, c.iy * K, COL.iy, `V${SB('iy')}`, dim('iy'));
+      o += arr(xb - 24, steelY - 4, c.d * K, COL.d, `V${SB('d')}`, dim('d'));
+      if (st.k > 0) [265, 310, 355].forEach((x, i) => (o += arr(x, crackY(x) - 2, c.s / 3 * K, COL.s, i === 2 ? `A${SB('v')}f${SB('v')}` : '', dim('s'))));
     }
-    // horizontal resultants: C on the cut compression zone (pushes into the body), T in the bars at the crack (pulls out)
     const hArr = (x1, x2, y, col, lbl) => `<line x1="${x1}" x2="${x2 + (x2 > x1 ? -6 : 6)}" y1="${y}" y2="${y}" style="stroke:${col};stroke-width:3"/><path d="M${x2 + (x2 > x1 ? -8 : 8)},${y - 6} L${x2},${y} L${x2 + (x2 > x1 ? -8 : 8)},${y + 6} z" style="fill:${col}"/><text x="${x2 > x1 ? x2 + 6 : x1 + 6}" y="${y + 4}" style="fill:${col};font-weight:600">${lbl}</text>`;
     o += hArr(xt + 46, xt + 2, top + cz / 2, 'var(--primary)', 'C');
-    o += hArr(xb + 4, xb + 60, steelY, 'var(--bad)', 'T<tspan baseline-shift="sub" font-size="8">b</tspan>');
-    o += `<text x="${xs}" y="${bot + 82}" style="font-size:10.5px">After cracking, T at b balances the moment at the crack tip a, not at b.</text>`;
+    o += hArr(xb + 4, xb + 60, steelY, 'var(--bad)', `T${SB('b')}`);
+    o += `<text x="${xs}" y="${bot + 82}" style="font-size:10.5px">After cracking, the bar force T${SB('b')} at b is set by the moment at the crack tip a, not at b.</text>`;
     fsv.innerHTML = o;
-    // stage chips + readouts
-    const stage = c.stage === 4 ? 4 : c.stage === 3 ? 3 : st.V > 1 ? 2 : st.V > V_FC ? 1 : 0;
-    $('fb-stages').querySelectorAll('span').forEach((s, i) => s.classList.toggle('on', i === stage));
+  }
+
+  // ---------- close-up of the crack faces ----------
+  const ksv = $('ck-svg');
+  let rs = 7; const rnd = () => (rs = (rs * 16807) % 2147483647) / 2147483647;
+  const PROF = Array.from({ length: 47 }, () => (rnd() - 0.5) * 2);
+  const TEETH = Array.from({ length: 16 }, (_, i) => ({ at: -165 + i * 22 + (rnd() - 0.5) * 8, r: 6 + rnd() * 5, side: i % 2 ? 1 : -1, h: 0.35 + rnd() * 0.6 }));
+  const SPECK = Array.from({ length: 150 }, () => ({ t: (rnd() - 0.5) * 640, nn: (rnd() < 0.5 ? -1 : 1) * (14 + rnd() * 300), r: (0.8 + rnd() * 2.2).toFixed(1) }));
+  const W_Y = 7;                                        // crack opening (px) when the stirrups yield
+  function crackWidth(c) {
+    if (st.V <= 1) return 0;
+    if (c.mode === 'brittle') return 30;
+    if (c.mode === 'crush') return 1.5 + 5.5 * fsRatio(c);
+    if (c.stage === 2) return 1.5 + 5.5 * fsRatio(c);
+    if (c.stage === 3) return W_Y + 26 * clamp((st.V - 1 - st.k) / DELTA, 0, 1);
+    return 34;
+  }
+  function zoom() {
+    const c = comps(st.V, st.k), fr = fsRatio(c), W = 520, H = 300, cx = 260, cy = 150;
+    const u = [Math.SQRT1_2, -Math.SQRT1_2], n = [Math.SQRT1_2, Math.SQRT1_2];   // along the crack (up-right) and its normal (down-right)
+    const cracked = st.V > 1, w = crackWidth(c), slip = 0.55 * w, L = 360, step = 2 * L / (PROF.length - 1);
+    const at = t => [cx + u[0] * t, cy + u[1] * t];
+    const prof = PROF.map((r, i) => { const p = at(-L + i * step); return [p[0] + n[0] * r * 6, p[1] + n[1] * r * 6]; });
+    const profAt = t => { const f = clamp((t + L) / step, 0, PROF.length - 1.001), i = Math.floor(f), g = f - i; return [lerp(prof[i][0], prof[i + 1][0], g), lerp(prof[i][1], prof[i + 1][1], g)]; };
+    // the upper-left block (support side) slides up along the crack relative to the lower-right block
+    const sh = sgn => [sgn * n[0] * w / 2 - sgn * u[0] * slip / 2, sgn * n[1] * w / 2 - sgn * u[1] * slip / 2];
+    const mv = (p, sgn) => { const d = sh(sgn); return [p[0] + d[0], p[1] + d[1]]; };
+    const pts = a => a.map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+    const block = sgn => { const a = prof.map(p => mv(p, sgn)), f = a[0], l = a[a.length - 1], F = 600; return pts([...a, [l[0] + sgn * n[0] * F, l[1] + sgn * n[1] * F], [f[0] + sgn * n[0] * F, f[1] + sgn * n[1] * F]]); };
+    let o = `<defs><clipPath id="ck-clip"><rect x="0" y="0" width="${W}" height="${H}" rx="10"/></clipPath></defs><g clip-path="url(#ck-clip)">`;
+    o += `<rect x="0" y="0" width="${W}" height="${H}" style="fill:${cracked ? 'var(--bg)' : 'var(--surface-2)'}"/>`;
+    // sand and small stones in each block, carried along with it
+    const speck = sgn => SPECK.filter(q => Math.sign(q.nn) === sgn).map(q => { const b = at(q.t), d = sh(sgn); return `<circle cx="${(b[0] + n[0] * q.nn + d[0]).toFixed(1)}" cy="${(b[1] + n[1] * q.nn + d[1]).toFixed(1)}" r="${q.r}" style="fill:var(--text-muted);opacity:.28"/>`; }).join('');
+    let contacts = 0;
+    if (!cracked) {
+      o += speck(-1) + speck(1) + `<polyline points="${pts(prof)}" style="fill:none;stroke:var(--text-muted);stroke-dasharray:5 6;opacity:.6"/>`;
+    } else {
+      o += `<polygon points="${block(-1)}" style="fill:var(--surface-2);stroke:var(--text-muted);stroke-width:1.6"/><polygon points="${block(1)}" style="fill:var(--surface-2);stroke:var(--text-muted);stroke-width:1.6"/>` + speck(-1) + speck(1);
+      // aggregate: each particle sits in one face and sticks out by h·r; it bears on the other face while the gap is smaller than that
+      let ar = '';
+      TEETH.forEach(T => {
+        const b = mv(profAt(T.at), T.side), into = T.r * (1 - T.h), cxp = b[0] + T.side * n[0] * into, cyp = b[1] + T.side * n[1] * into;
+        const touch = c.stage !== 4 && T.h * T.r > w + 0.5;
+        if (touch) contacts++;
+        o += `<circle cx="${cxp.toFixed(1)}" cy="${cyp.toFixed(1)}" r="${T.r.toFixed(1)}" style="fill:${touch ? 'color-mix(in srgb, var(--accent) 40%, var(--surface-2))' : 'color-mix(in srgb, var(--text-muted) 22%, var(--surface-2))'};stroke:${touch ? 'var(--accent)' : 'var(--text-muted)'};stroke-width:${touch ? 1.8 : 1}"/>`;
+        if (touch) {
+          // bearing force on the upper-left (support-side) face: it resists that face sliding up the crack
+          const tip = [cxp - T.side * n[0] * T.r * 0.9, cyp - T.side * n[1] * T.r * 0.9], len = 10 + 20 * c.iy / SPLIT.iy, e = [tip[0] - u[0] * len, tip[1] - u[1] * len];
+          const hx = -u[0], hy = -u[1], px = -hy, py = hx;
+          ar += `<g style="opacity:${dim('iy')}"><line x1="${tip[0].toFixed(1)}" y1="${tip[1].toFixed(1)}" x2="${(e[0] + u[0] * 5).toFixed(1)}" y2="${(e[1] + u[1] * 5).toFixed(1)}" style="stroke:var(--accent);stroke-width:2.4"/><path d="M${e[0].toFixed(1)},${e[1].toFixed(1)} L${(e[0] - hx * 7 + px * 4).toFixed(1)},${(e[1] - hy * 7 + py * 4).toFixed(1)} L${(e[0] - hx * 7 - px * 4).toFixed(1)},${(e[1] - hy * 7 - py * 4).toFixed(1)} z" style="fill:var(--accent)"/></g>`;
+        }
+      });
+      o += ar;
+    }
+    // the stirrup: embedded in both blocks, bare across the gap
+    if (st.k > 0) {
+      const dU = sh(-1), dL = sh(1), x0 = cx;
+      const yld = c.stage >= 3 && c.mode === 'yield', col = yld ? 'var(--accent)' : `color-mix(in srgb, var(--bad) ${Math.round(20 + 80 * fr)}%, var(--text-muted))`;
+      o += `<g style="opacity:${dim('s')}"><line x1="${x0 + dU[0]}" x2="${x0 + dU[0]}" y1="-10" y2="${cy + dU[1]}" style="stroke:var(--text-muted);stroke-width:6;opacity:.55"/><line x1="${x0 + dL[0]}" x2="${x0 + dL[0]}" y1="${cy + dL[1]}" y2="${H + 10}" style="stroke:var(--text-muted);stroke-width:6;opacity:.55"/>`;
+      o += `<line class="${yld ? 'yielding' : ''}" x1="${x0 + dU[0]}" y1="${cy + dU[1]}" x2="${x0 + dL[0]}" y2="${cy + dL[1]}" style="stroke:${col};stroke-width:6;stroke-linecap:round"/></g>`;
+      o += `<text x="${x0 + 14}" y="${H - 18}" style="fill:${yld ? 'var(--accent)' : 'var(--text)'};font-weight:600">stirrup · ${cracked ? `${fmt(fr * 100)} % of f${SB('y')}` : 'no stress yet'}</text>`;
+    }
+    o += '</g>';
+    if (!cracked) o += `<text x="${W / 2}" y="${H / 2 - 40}" text-anchor="middle" style="fill:var(--text);font-weight:600">No diagonal crack here yet</text><text x="${W / 2}" y="${H / 2 - 22}" text-anchor="middle">steel and concrete stretch together</text>`;
+    else if (contacts) o += `<text x="18" y="26" style="fill:var(--accent);font-weight:600">aggregate interlock: ${contacts} particles bearing</text>`;
+    else o += `<text x="18" y="26" style="fill:var(--bad);font-weight:600">faces apart: no interlock left</text>`;
+    if (cracked && c.mode !== 'brittle') o += `<text x="18" y="44" style="font-size:10.5px">crack width ${fmt(w / W_Y, 2)} × its width at stirrup yield</text>`;
+    ksv.innerHTML = o;
+    $('ck-ro').innerHTML = [['crack width ÷ width at yield', cracked ? (c.mode === 'brittle' ? 'wide open' : fmt(w / W_Y, 2)) : '0'], ['aggregate particles bearing', cracked ? `${contacts} of ${TEETH.length}` : '–'], ['V<sub>iy</sub> / V<sub>cr</sub>', fmt(c.iy, 2)]]
+      .map(([a, b]) => `<div class="ro"><span>${a}</span><b>${b}</b></div>`).join('');
+  }
+
+  // ---------- roles of the stirrups ----------
+  const ROLES = [
+    ['s', 'Carry V<sub>s</sub> across the crack', 'Each stirrup the crack cuts pulls the two sides together with A<sub>v</sub>f<sub>v</sub>. This is the only part ACI 318-25 counts, as V<sub>s</sub>.'],
+    ['iy', 'Hold the crack faces together', 'Stirrups keep the crack narrow, so its rough faces stay keyed and aggregate interlock keeps carrying shear. In the close-up, the particles let go once the stirrups yield.'],
+    ['d', 'Hold the bars against the cover', 'Stirrups tie the tension bars into the core. Without them, dowel action splits the cover off along the bars.'],
+    ['cz', 'Slow the crack, confine the top', 'By stopping the diagonal crack from climbing, stirrups leave a deeper compression zone to carry V<sub>cz</sub>. Closed stirrups also confine that concrete.']
+  ];
+  const rolesHost = $('roles');
+  rolesHost.innerHTML = ROLES.map(([k, t, p], i) => `<div class="role" tabindex="0" data-k="${k}" style="--c:${COL[k]}"><h3><span class="n">${i + 1}</span>${t}</h3><p>${p}</p></div>`).join('');
+  let lastPT = 'mouse';
+  [...rolesHost.children].forEach(el => {
+    const k = el.dataset.k, set = v => { st.hl = v; draw(); };
+    el.addEventListener('pointerdown', e => (lastPT = e.pointerType));
+    el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') set(k); });
+    el.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && st.hl === k) set(null); });
+    el.addEventListener('focus', () => set(k));
+    el.addEventListener('blur', () => { if (st.hl === k) set(null); });
+    el.addEventListener('click', () => { if (lastPT !== 'mouse') set(st.hl === k ? null : k); });
+  });
+
+  // ---------- narration ----------
+  function story(c) {
+    const pct = fmt(fsRatio(c) * 100), k = st.k, Vc = `<i>V</i><sub>cr</sub>`;
+    if (c.stage === 0) return ['Uncracked', 'var(--primary)', `The whole web is intact and carries the shear like a homogeneous beam (section 02). The stirrups stretch only as much as the concrete around them, so their stress is practically zero.`];
+    if (c.stage === 1) return ['Flexural cracks', 'var(--primary)', `Vertical cracks have opened at the bottom, where the moment is large. Shear now crosses them in three ways: through the uncracked compression zone (<i>V</i><sub>cz</sub>), by interlock of the rough crack faces (<i>V</i><sub>iy</sub>) and by dowel action of the bars (<i>V</i><sub>d</sub>). No crack cuts the stirrups yet, so they still carry almost nothing.`];
+    if (c.stage === 2) return ['Diagonal crack', 'var(--bad)', `At <i>V</i><sub>ext</sub> = ${Vc} a crack turned and ran diagonally across the web, cutting the stirrups. Almost every extra kN now goes into them: <i>V</i><sub>s</sub> = <i>V</i><sub>ext</sub> − ${Vc} = ${fmt(c.s, 2)}${Vc}, while <i>V</i><sub>cz</sub> + <i>V</i><sub>iy</sub> + <i>V</i><sub>d</sub> stays near ${Vc}. Stirrup stress: ${pct} % of <i>f</i><sub>y</sub>. This is the code's model: <i>V</i><sub>n</sub> = <i>V</i><sub>c</sub> + <i>V</i><sub>s</sub>, with <i>V</i><sub>c</sub> taken as the inclined-cracking shear.`,
+      c.mode === 'crush' ? `These stirrups (V<sub>s,y</sub> = ${fmt(k, 2)}V<sub>cr</sub>) are stronger than the web-crushing limit of about ${fmt(KC, 1)}V<sub>cr</sub> (0.66√f'c b<sub>w</sub>d). The concrete between the cracks will crush before they yield.` : ''];
+    if (c.stage === 3) return ['Stirrups yield', 'var(--accent)', `The stirrups reached <i>f</i><sub>y</sub> and cannot pull any harder. The crack now widens quickly: the rough faces lose contact and the bars start to split the cover, so <i>V</i><sub>iy</sub> and <i>V</i><sub>d</sub> fall. The compression zone has to pick up the difference, and it cannot do that for long.`];
+    if (c.mode === 'brittle') return ['Failure: sudden, without stirrups', 'var(--bad)', `With no stirrups, nothing can take the extra shear once the diagonal crack forms. The crack runs up through the compression zone and the beam fails suddenly, at about ${Vc}. Some beams carry a little more, some none: the reserve is erratic (section 05). This is why ACI 318-25 requires at least <i>A</i><sub>v,min</sub> in most beams (9.6.3.1).`];
+    if (c.mode === 'crush') return ['Failure: web crushing', 'var(--bad)', `The concrete struts between the cracks crushed at <i>V</i><sub>ext</sub> ≈ ${fmt(c.Vf, 2)}${Vc} while the stirrups were still elastic (${pct} % of <i>f</i><sub>y</sub>). The extra steel was wasted and the failure is brittle. ACI 318-25 prevents it by sizing the section so that <i>V</i><sub>u</sub> ≤ φ(<i>V</i><sub>c</sub> + 0.66√f'c <i>b</i><sub>w</sub><i>d</i>) (Eq. 22.5.1.2), a limit meant to control service cracking and diagonal compression failure (R22.5.1.2).`];
+    return ['Failure: the compression zone crushes', 'var(--bad)', `Soon after the stirrups yielded, the concrete above the crack crushed at <i>V</i><sub>ext</sub> = ${fmt(c.Vf, 2)}${Vc}, close to the code's <i>V</i><sub>c</sub> + <i>V</i><sub>s</sub> = ${fmt(1 + k, 2)}${Vc}. Because the stirrups yielded first, the widening crack gave some warning before the end.`];
+  }
+  const chips = [...$('fb-stages').querySelectorAll('span')], narr = $('fb-narr');
+  function panel() {
+    const c = comps(st.V, st.k), [t, col, p, warn] = story(c), fr = fsRatio(c);
+    narr.style.setProperty('--c', col);
+    narr.innerHTML = `<h3>${c.stage + 1} · ${t}</h3><p>${p}${warn ? `<span class="warn">${warn}</span>` : ''}</p>`;
+    chips.forEach((s, i) => { s.classList.toggle('on', i === c.stage); s.classList.toggle('done', i < c.stage); });
+    const yld = c.stage >= 3 && c.mode === 'yield';
+    const MODE = { brittle: 'no stirrups', yield: 'after yield', crush: 'web crushing' };
     $('fb-ro').innerHTML = [['V<sub>cz</sub>', c.cz], ['V<sub>iy</sub>', c.iy], ['V<sub>d</sub>', c.d], ['V<sub>s</sub>', c.s]]
       .map(([a, v]) => `<div class="ro"><span>${a} / V<sub>cr</sub></span><b>${fmt(v, 2)}</b></div>`).join('') +
-      `<div class="ro"><span>stirrup stress f<sub>v</sub>/f<sub>y</sub></span><b style="color:${yld ? 'var(--accent)' : 'inherit'}">${st.k > 0 ? fmt(fsRatio, 2) + (yld ? ' (yield)' : '') : '–'}</b></div>` +
-      `<div class="ro"><span>failure at V<sub>ext</sub> / V<sub>cr</sub></span><b>${fmt(c.Vf, 2)}</b></div>`;
+      `<div class="ro"><span>stirrup stress f<sub>v</sub>/f<sub>y</sub></span><b style="color:${yld ? 'var(--accent)' : 'inherit'}">${st.k > 0 ? fmt(fr, 2) + (yld ? ' (yield)' : '') : '–'}</b></div>` +
+      `<div class="ro"><span>fails at V<sub>ext</sub> / V<sub>cr</sub></span><b style="color:${c.mode === 'yield' ? 'inherit' : 'var(--bad)'}">${fmt(c.Vf, 2)} · ${MODE[c.mode]}</b></div>`;
+    presets.forEach(b => b.setAttribute('aria-pressed', Math.abs(+b.dataset.k - st.k) < 1e-9));
   }
-  const draw = () => { chart(); freebody(); };
-  bindPair('fb-v', 'fb-v-n', () => st.V, v => { st.V = v; draw(); });
-  bindPair('fb-k', 'fb-k-n', () => st.k, v => { st.k = v; draw(); });
+
+  // ---------- wiring ----------
+  const presets = [...$('fb-presets').querySelectorAll('button')], play = $('fb-play');
+  const draw = () => { chart(); freebody(); zoom(); panel(); window.__chalCheck?.(); };
+  const syncV = bindPair('fb-v', 'fb-v-n', () => st.V, v => { stop(); st.V = v; draw(); });
+  const syncK = bindPair('fb-k', 'fb-k-n', () => st.k, v => { stop(); st.k = v; draw(); });
+  const setV = v => { st.V = Math.round(clamp(v, 0, X_MAX) * 100) / 100; syncV(); draw(); };
+  let anim = null;
+  function stop() { if (anim) { cancelAnimationFrame(anim); anim = null; } play.textContent = st.V >= Math.min(comps(0, st.k).Vf, X_MAX) - 0.005 && st.V > 1 ? '↻ Load again' : '▶ Load to failure'; }
+  function run() {
+    const Vf = comps(0, st.k).Vf, vEnd = Math.min(Vf + 0.01, X_MAX), v0 = st.V >= Math.min(Vf, X_MAX) - 0.005 ? 0 : st.V;
+    if (reduceMotion) { setV(vEnd); stop(); return; }
+    // steady pace, with a pause each time a new stage begins so its narration can be read
+    const SPEED = 1 / 1400, DWELL = 1200;
+    let v = v0, last = null, hold = 0, prev = comps(v0, st.k).stage;
+    play.textContent = '❚❚ Pause';
+    const step = now => {
+      const dt = last == null ? 0 : Math.min(now - last, 50); last = now;
+      if (now >= hold) {
+        v = Math.min(vEnd, v + dt * SPEED);
+        const sg = comps(v, st.k).stage;
+        if (sg !== prev) { prev = sg; hold = now + DWELL; }
+        setV(v);
+      }
+      if (v < vEnd) anim = requestAnimationFrame(step); else { anim = null; stop(); }
+    };
+    anim = requestAnimationFrame(step);
+  }
+  play.addEventListener('click', () => (anim ? stop() : run()));
+  presets.forEach(b => b.addEventListener('click', () => { stop(); st.k = +b.dataset.k; syncK(); setV(0); run(); }));
+  const stageV = () => { const k = st.k, Vf = comps(0, k).Vf; return [0.15, 0.65, k === 0 ? 1.01 : 1 + Math.min(k, KC) * 0.5, k > 0 && k <= KC ? 1 + k + DELTA * 0.5 : null, Math.min(Vf + 0.01, X_MAX)]; };
+  chips.forEach((ch, i) => {
+    const go = () => { const v = stageV()[i]; if (v == null) { toast(st.k === 0 ? 'No stirrups, so nothing can yield' : 'These stirrups never yield: the web crushes first'); return; } stop(); setV(v); };
+    ch.addEventListener('click', go);
+    ch.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  });
+  let drag = false;
+  const vFromEvt = e => { const rc = csv.getBoundingClientRect(), px = (e.clientX - rc.left) / rc.width * CW; return (px - CL) / (CW - CL - CR) * X_MAX; };
+  csv.addEventListener('pointerdown', e => { drag = true; csv.setPointerCapture(e.pointerId); stop(); setV(vFromEvt(e)); });
+  csv.addEventListener('pointermove', e => { if (drag) setV(vFromEvt(e)); });
+  ['pointerup', 'pointercancel'].forEach(t => csv.addEventListener(t, () => (drag = false)));
+  csv.addEventListener('keydown', e => { const d = { ArrowLeft: -0.05, ArrowRight: 0.05 }[e.key]; if (d == null) return; e.preventDefault(); stop(); setV(st.V + d); });
+  draw(); stop();
+  window.__carry = { st, comps, KC, setV, setK: k => { st.k = k; syncK(); draw(); } };
+})();
+
+/* =====================================================================
+   04b · COUNT THE STIRRUPS A CRACK CUTS (why Vs = Av·fyt·d/s, and s ≤ d/2)
+   Beam d = 540, h = 600 mm, 2-leg φ10 stirrups, fyt = 420 MPa.
+   ===================================================================== */
+(function stirrupCount() {
+  const D = 540, H = 600, AVF = 2 * Math.PI * 10 * 10 / 4 * 420 / 1000, LSEG = 2600;   // AVF in kN per stirrup
+  const st = { s: 200, th: 45, pos: 30 };
+  const svg = $('cnt-svg'), W = 900, ml = 40, mr = 20, kx = (W - ml - mr) / LSEG, top = 34, hp = H * kx, SH = Math.round(top + hp + 64);
+  svg.setAttribute('viewBox', `0 0 ${W} ${SH}`);
+  const X = mm => ml + mm * kx, Y = mm => top + mm * kx;           // mm along the beam, mm down from the top face
+  const proj = () => D / Math.tan(st.th * Math.PI / 180);
+  const range = () => { const p = proj(); return [60, Math.max(60, LSEG - p - 60)]; };
+  const xbOf = () => { const [a, b] = range(); return lerp(a, b, st.pos / 100); };
+  const stirrups = () => { const xs = []; for (let x = st.s / 2; x < LSEG; x += st.s) xs.push(x); return xs; };
+  /** Fewest stirrups (spacing s) inside any window of horizontal length p, over every crack position. */
+  function minCross(p, s = st.s) { let m = Infinity; for (let j = 0; j < 400; j++) { const x0 = j * s / 400; m = Math.min(m, Math.ceil((x0 + p) / s - 1e-9) - Math.ceil(x0 / s - 1e-9)); } return m; }
+  let rs = 5; const rnd = () => (rs = (rs * 16807) % 2147483647) / 2147483647;
+  const JAG = Array.from({ length: 15 }, () => (rnd() - 0.5) * 2);
+  function draw() {
+    const p = proj(), xb = xbOf(), xs = stirrups(), th = st.th * Math.PI / 180, low = Math.min(1, D / 2 / p);
+    const cut = xs.filter(x => x > xb && x < xb + p), cutLow = xs.filter(x => x > xb && x < xb + D / 2 && x < xb + p);
+    const pt = t => [X(xb + p * t) + (t > 0 && t < 1 ? JAG[Math.round(t * 14)] * 2.2 : 0), Y(D * (1 - t))];
+    const line = (t0, t1) => { const a = []; for (let i = 0; i <= 14; i++) { const t = t0 + (t1 - t0) * i / 14; a.push(pt(t)); } return a.map(q => `${q[0].toFixed(1)},${q[1].toFixed(1)}`).join(' '); };
+    let o = `<rect x="${X(0)}" y="${Y(0)}" width="${LSEG * kx}" height="${hp}" style="fill:var(--surface-2);stroke:var(--text-muted);stroke-width:1.2"/>`;
+    o += `<line x1="${X(0) + 2}" x2="${X(LSEG) - 2}" y1="${Y(D)}" y2="${Y(D)}" style="stroke:var(--text-muted);stroke-width:4;opacity:.7"/><line x1="${X(0) + 2}" x2="${X(LSEG) - 2}" y1="${Y(H - D)}" y2="${Y(H - D)}" style="stroke:var(--text-muted);stroke-width:2;opacity:.6"/>`;
+    xs.forEach(x => { const c = cut.includes(x); o += `<line x1="${X(x)}" x2="${X(x)}" y1="${Y(30)}" y2="${Y(H - 30)}" style="stroke:${c ? 'var(--bad)' : 'var(--text-muted)'};stroke-width:${c ? 3.4 : 1.6};opacity:${c ? 1 : .55}"/>`; });
+    // the crack: lower d/2 (the 9.7.6.2.3 check) thicker, tip dashed where it enters the compression zone
+    const tTip = 1 - 70 / D;
+    o += `<polyline points="${line(0, low)}" style="fill:none;stroke:var(--accent);stroke-width:5;stroke-linecap:round;opacity:.9"/>`;
+    o += `<polyline points="${line(0, tTip)}" style="fill:none;stroke:var(--text);stroke-width:2.2"/><polyline points="${line(tTip, 1 - 25 / D)}" style="fill:none;stroke:var(--text);stroke-width:1.6;stroke-dasharray:4 4"/>`;
+    cut.forEach(x => { const yy = Y(D * (1 - (x - xb) / p)); o += `<circle cx="${X(x)}" cy="${yy}" r="4.5" style="fill:var(--bad);stroke:var(--surface);stroke-width:1.5"/>`; });
+    // angle, labels, dimensions
+    o += `<path d="M${X(xb) + 28},${Y(D)} A28,28 0 0 0 ${X(xb) + 28 * Math.cos(th)},${Y(D) - 28 * Math.sin(th)}" style="fill:none;stroke:var(--text)"/><text x="${X(xb) + 32}" y="${Y(D) - 6}" style="fill:var(--text);font-weight:600">θ</text>`;
+    const lx = clamp(X(xb + p / 2), 110, W - 110);
+    o += `<text x="${lx}" y="${top - 12}" text-anchor="middle" style="fill:var(--bad);font-weight:700">${cut.length} stirrup${cut.length === 1 ? '' : 's'} cut → V${'<tspan baseline-shift="sub" font-size="8">s</tspan>'} = ${cut.length} × 66.0 = ${fmt(cut.length * AVF)} kN</text>`;
+    o += `<line x1="22" x2="22" y1="${Y(0)}" y2="${Y(D)}" style="stroke:var(--text-muted)"/><line x1="17" x2="27" y1="${Y(0)}" y2="${Y(0)}" style="stroke:var(--text-muted)"/><line x1="17" x2="27" y1="${Y(D)}" y2="${Y(D)}" style="stroke:var(--text-muted)"/><text x="14" y="${(Y(0) + Y(D)) / 2 + 4}" text-anchor="middle" style="fill:var(--text);font-weight:600">d</text>`;
+    const y1 = top + hp + 18, y2 = top + hp + 46;
+    o += `<line x1="${X(xb)}" x2="${X(xb + p)}" y1="${y1}" y2="${y1}" style="stroke:var(--text)"/><line x1="${X(xb)}" x2="${X(xb)}" y1="${y1 - 5}" y2="${y1 + 5}" style="stroke:var(--text)"/><line x1="${X(xb + p)}" x2="${X(xb + p)}" y1="${y1 - 5}" y2="${y1 + 5}" style="stroke:var(--text)"/><text x="${clamp(X(xb + p / 2), 120, W - 120)}" y="${y1 + 15}" text-anchor="middle" style="fill:var(--text)">horizontal projection d·cotθ = ${fmt(p)} mm</text>`;
+    if (xs.length > 1) { const a = X(xs[0]), b = X(xs[1]); o += `<line x1="${a}" x2="${b}" y1="${y2}" y2="${y2}" style="stroke:var(--text-muted)"/><line x1="${a}" x2="${a}" y1="${y2 - 5}" y2="${y2 + 5}" style="stroke:var(--text-muted)"/><line x1="${b}" x2="${b}" y1="${y2 - 5}" y2="${y2 + 5}" style="stroke:var(--text-muted)"/><text x="${b + 8}" y="${y2 + 4}">s = ${st.s} mm</text>`; }
+    svg.innerHTML = o;
+    const mC = minCross(D / 2);
+    $('cnt-ro').innerHTML = [
+      ['stirrups this crack cuts, n', `${cut.length}`],
+      ['average d·cotθ / s', fmt(p / st.s, 2)],
+      ['code: A<sub>v</sub>f<sub>yt</sub>d/s (θ = 45°)', `${fmt(AVF * D / st.s)} kN`],
+      ['V<sub>s</sub> = n·A<sub>v</sub>f<sub>yt</sub>, this crack', `${fmt(cut.length * AVF)} kN`],
+      ['lower d/2 cuts here · fewest anywhere', `<span style="color:${mC >= 1 ? 'inherit' : 'var(--bad)'}">${cutLow.length} · ${mC} ${mC >= 1 ? '✓' : '✕'}</span>`],
+      ['s vs s<sub>max</sub> = d/2 = 270 mm', st.s <= D / 2 ? '✓ within' : '<span style="color:var(--bad)">✕ too wide</span>']
+    ].map(([a, b]) => `<div class="ro"><span>${a}</span><b>${b}</b></div>`).join('');
+    window.__chalCheck?.();
+  }
+  bindPair('cnt-s', 'cnt-s-n', () => st.s, v => { st.s = v; draw(); });
+  bindPair('cnt-th', 'cnt-th-n', () => st.th, v => { st.th = v; draw(); });
+  const syncPos = bindPair('cnt-pos', 'cnt-pos-n', () => st.pos, v => { st.pos = v; draw(); });
+  let drag = false;
+  const fromEvt = e => { const rc = svg.getBoundingClientRect(), px = (e.clientX - rc.left) / rc.width * W, mm = (px - ml) / kx, [a, b] = range(); st.pos = Math.round(clamp((mm - proj() / 2 - a) / Math.max(1, b - a), 0, 1) * 100); syncPos(); draw(); };
+  svg.addEventListener('pointerdown', e => { drag = true; svg.setPointerCapture(e.pointerId); fromEvt(e); });
+  svg.addEventListener('pointermove', e => { if (drag) fromEvt(e); });
+  ['pointerup', 'pointercancel'].forEach(t => svg.addEventListener(t, () => (drag = false)));
+  window.__cnt = { st, minCross, D };
   draw();
-  window.__carry = { st, comps };
+})();
+
+/* =====================================================================
+   04c · CHALLENGES for the after-cracking tab (tick themselves)
+   ===================================================================== */
+(function challenges() {
+  const C = window.__carry, N = window.__cnt;
+  const cc = () => C.comps(C.st.V, C.st.k);
+  const LIST = [
+    { t: 'Catch the moment the stirrups start working: set the load just past the diagonal crack, so V<sub>s</sub> is above zero but below 0.1 V<sub>cr</sub>.', h: 'Keep some stirrups, then drag V<sub>ext</sub> to between 1.01 and 1.09 V<sub>cr</sub>.', ok: () => { const c = cc(); return C.st.k > 0 && c.stage === 2 && c.s > 0 && c.s < 0.1; } },
+    { t: 'Choose stirrups that yield at exactly 2.0 V<sub>cr</sub>, then load the beam past that point.', h: 'They yield when V<sub>s</sub> = V<sub>ext</sub> − V<sub>cr</sub> reaches V<sub>s,y</sub>, so you need V<sub>s,y</sub> = 1.0 V<sub>cr</sub>.', ok: () => Math.abs(C.st.k - 1) < 0.026 && cc().stage >= 3 && cc().mode === 'yield' },
+    { t: 'Show the sudden failure of a beam without stirrups.', h: 'Press "No stirrups", or set the stirrup strength to 0 and load past 1.0 V<sub>cr</sub>.', ok: () => C.st.k === 0 && C.st.V > 1 },
+    { t: 'Put in so many stirrups that the web crushes before they yield. At what V<sub>ext</sub> does the beam fail?', h: 'The crushing limit sits at V<sub>s</sub> ≈ 3.9 V<sub>cr</sub>. Use any V<sub>s,y</sub> above it, then load to failure.', ok: () => cc().mode === 'crush' && cc().stage === 4 },
+    { t: 'In the stirrup counter, find the largest spacing for which no lower d/2 of a crack can miss every stirrup.', h: 'Watch "fewest anywhere" in the readouts while you widen s. Table 9.7.6.2.2 gives the answer directly.', ok: () => N.st.s === N.D / 2 }
+  ];
+  const host = $('chal'), prog = $('chal-prog'), done = new Set();
+  host.innerHTML = LIST.map((c, i) => `<li><span class="tick">${i + 1}</span><div class="txt">${c.t}<small>${c.h}</small></div><button class="btn" type="button" aria-expanded="false">Hint</button></li>`).join('');
+  const lis = [...host.children];
+  lis.forEach(li => { const b = li.querySelector('button'); b.addEventListener('click', () => { const on = li.classList.toggle('hint'); b.textContent = on ? 'Hide' : 'Hint'; b.setAttribute('aria-expanded', on); }); });
+  const upd = () => { prog.textContent = `${done.size} / ${LIST.length} done`; };
+  window.__chalCheck = () => {
+    LIST.forEach((c, i) => {
+      if (done.has(i) || !c.ok()) return;
+      done.add(i); lis[i].classList.add('done'); lis[i].querySelector('.tick').textContent = '✓';
+      toast(done.size === LIST.length ? 'All five challenges done. Well done!' : `Challenge ${i + 1} done ✓`);
+    });
+    upd();
+  };
+  upd();
 })();
 </script>
 <script>
@@ -2021,6 +2349,25 @@ const lab = (function labModule() {
     if (sMin < 75 && !r.fail) w.push(`The smallest spacing is ${fmt(sMin)} mm, below about 100 mm, which is hard to build. Try a larger bar, more legs, or a bigger section.`);
     const nHalf = r.pos.length, nTot = r.pos.length * 2 - (r.pos.some(x => Math.abs(x - r.half * 1e3) < 1e-6) ? 1 : 0);
     $('lab-layout').innerHTML = `Per half span: ${SHEAR.layoutText(r)}${nHalf ? ` → <b>${nTot}</b> stirrups (${p.legs}-leg φ${p.db}) in the beam` : ''}`;
+    // Stirrup steel take-off. Cut length per stirrup, measured on the bar centreline:
+    // 40 mm clear cover (20.5.1.3.1, consistent with d = h − 65), closed hoops with two 135° hooks,
+    // each adding its extension max(6db, 75 mm) (Table 25.3.2). 3 legs = hoop + one crosstie;
+    // 4 legs = outer hoop + inner hoop around the middle legs (legs equally spaced).
+    const COVER = 40, ext = Math.max(6 * p.db, 75);
+    const wc = p.bw - 2 * COVER - p.db, hc = p.h - 2 * COVER - p.db;
+    const hoop = w => 2 * (w + hc) + 2 * ext;
+    const cut = wc > 0 && hc > 0 ? (p.legs === 2 ? hoop(wc) : p.legs === 3 ? hoop(wc) + hc + 2 * ext : hoop(wc) + hoop(wc / 3)) : NaN;
+    const kgm = Math.PI * p.db * p.db / 4 * 7850e-9 * 1e3;            // kg per metre of bar
+    const nBeam = nHalf ? nTot : 0, totL = nBeam * cut / 1e3, mass = totL * kgm;
+    const steelOk = !r.fail && nBeam > 0 && Number.isFinite(cut), none = !r.fail && nBeam === 0;
+    $('lab-steel').innerHTML = [
+      [`stirrups in the beam`, steelOk || none ? `${nBeam}` : '–'],
+      [`cut length each (${p.legs === 2 ? 'hoop' : p.legs === 3 ? 'hoop + crosstie' : '2 hoops'})`, steelOk ? `${fmt(cut / 1e3, 2)} m` : '–'],
+      [`total stirrup weight`, steelOk ? `<em style="font-style:normal;color:var(--primary)">${fmt(mass, 1)} kg</em>` : none ? '0 kg' : '–']
+    ].map(([a, b]) => `<div class="ro"><span>${a}</span><b>${b}</b></div>`).join('');
+    $('lab-steel-note').innerHTML = steelOk
+      ? `${fmt(totL, 1)} m of φ${p.db} at ${fmt(kgm, 3)} kg/m (7850 kg/m³) = ${fmt(mass / r.ln, 1)} kg per metre of span. <span class="assume" title="Cut length on the bar centreline with 40 mm clear cover (ACI 318-25 20.5.1.3.1, matching d = h − 65) and two 135° hooks per hoop or crosstie, each extending max(6db, 75 mm) beyond the bend (Table 25.3.2). Bend allowances and waste are ignored, so order a few percent more.">Assumption</span>`
+      : '';
     if (r.fail) {
       res.className = 'result bad';
       res.innerHTML = `<div class="verdict">✕ Section inadequate</div><small>V<sub>u</sub> at the critical section (${fmt(r.crit.Vu, 1)} kN) exceeds φ(V<sub>c</sub> + 0.66√f'c b<sub>w</sub>d) = ${fmt(r.adequacy, 1)} kN, Eq. (22.5.1.2). More stirrups cannot help: the limit controls diagonal cracking and web crushing. Increase b<sub>w</sub>, h or f'c.</small>`;
